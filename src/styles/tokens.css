@@ -15,6 +15,7 @@
   /* Cores: paleta tirada da referência do Simon Corry */
   --primitive-gray-50: #F8F8F8;   /* página */
   --primitive-gray-100: #E9E6E7;  /* cinza quente */
+  --primitive-gray-150: #DEDADC;  /* cinza quente, hover */
   --primitive-gray-300: #C5C8D0;  /* metadado sobre fundo escuro */
   --primitive-gray-600: #606067;  /* cinza médio */
   --primitive-slate-300: #A2A9B9; /* ardósia clara (hover) */
@@ -76,6 +77,7 @@
   /* Fundos e superfícies */
   --color-bg: var(--primitive-gray-50);
   --color-surface: var(--primitive-gray-100);
+  --color-surface-hover: var(--primitive-gray-150);
   --color-surface-accent: var(--primitive-slate-400);   /* bloco ardósia */
   --color-surface-accent-hover: var(--primitive-slate-300);
   --color-surface-inverse: var(--primitive-slate-800);  /* painel/card escuro */
@@ -189,23 +191,16 @@
 
   --case-card-padding: var(--primitive-space-10);
   --case-card-radius: var(--radius-block);
-  --case-card-dark-bg: var(--color-surface-inverse);
-  --case-card-dark-fg: var(--color-text-on-inverse);
-  --case-card-dark-number: var(--color-accent);
-  --case-card-light-bg: var(--color-surface-accent);
-  --case-card-light-fg: var(--color-text-on-accent);
+  --case-card-bg: var(--color-surface);
+  --case-card-fg: var(--color-text);
+  --case-card-bg-hover: var(--color-surface-hover);
 
   --header-height: 72px;
   --divider: 1px solid var(--color-border);
   --divider-strong: 1px solid var(--color-border-strong);
 
   --case-card-text-size: 16px;
-  --case-card-accent-number: var(--color-text);
   --case-card-radius-outer: var(--primitive-radius-7);
-  --case-card-dark-bg-hover: var(--color-surface-inverse-subtle);
-  --case-card-light-bg-hover: var(--color-surface-accent-hover);
-  --case-card-dark-visual: var(--color-surface-accent);
-  --case-card-light-visual: var(--color-surface-inverse);
 
   --client-strip-name-size: 22px;
 

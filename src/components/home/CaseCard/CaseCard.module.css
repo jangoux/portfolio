@@ -5,27 +5,16 @@
   gap: var(--space-stack-md);
   padding: var(--space-stack-md);
   border-radius: var(--case-card-radius-outer);
+  background: var(--case-card-bg);
+  color: var(--case-card-fg);
   transition: background-color var(--motion-ui), transform var(--motion-enter);
 }
 
+/* Hover/foco: o card sobe e escurece um pouco, a cena se mexe, o botão acende */
 .card[data-active] {
+  background: var(--case-card-bg-hover);
   transform: translateY(calc(var(--space-stack-sm) * -1));
 }
-
-.card[data-variant='dark'] {
-  background: var(--case-card-dark-bg);
-  color: var(--case-card-dark-fg);
-  --color-focus-ring: var(--color-focus-ring-on-inverse);
-}
-
-.card[data-variant='accent'] {
-  background: var(--case-card-light-bg);
-  color: var(--case-card-light-fg);
-}
-
-/* Hover/foco: o card clareia, a ilustração se mexe e o botão inverte */
-.card[data-variant='dark'][data-active] { background: var(--case-card-dark-bg-hover); }
-.card[data-variant='accent'][data-active] { background: var(--case-card-light-bg-hover); }
 
 .visual {
   border-radius: var(--radius-block);
@@ -48,17 +37,8 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--text-label-tracking);
   text-transform: uppercase;
+  color: var(--color-text-muted);
 }
-
-.card[data-variant='dark'] .meta { color: var(--color-text-on-inverse-muted); }
-
-.description {
-  max-width: 30em;
-  font-size: var(--text-body-size);
-  line-height: 1.5;
-}
-
-.card[data-variant='dark'] .description { color: var(--color-surface); }
 
 .title {
   font-family: var(--font-display);
@@ -67,6 +47,12 @@
   line-height: 0.9;
   letter-spacing: 0;
   text-transform: uppercase;
+}
+
+.description {
+  max-width: 30em;
+  font-size: var(--text-body-size);
+  line-height: 1.5;
 }
 
 .link {
@@ -90,38 +76,27 @@
   outline-offset: 4px;
 }
 
-/* Botão largo que inverte no hover */
+/* Mesmo botão primário do site; no hover acende em pêssego */
 .cta {
-  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-stack-sm);
+  margin-top: auto;
   min-height: calc(var(--button-height) + var(--space-stack-sm));
   border-radius: var(--radius-control);
+  background: var(--button-bg);
+  color: var(--button-fg);
   font-size: var(--text-label-size);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--text-label-tracking);
   text-transform: uppercase;
-  transition: background-color var(--motion-ui), color var(--motion-ui), border-color var(--motion-ui);
+  transition: background-color var(--motion-ui), color var(--motion-ui);
 }
 
-.card[data-variant='dark'] .cta {
-  background: var(--color-surface-inverse-subtle);
-}
-
-.card[data-variant='dark'][data-active] .cta {
-  background: var(--color-bg);
-  color: var(--color-text);
-}
-
-.card[data-variant='accent'] .cta {
-  border: 1.5px solid var(--color-text);
-}
-
-.card[data-variant='accent'][data-active] .cta {
-  background: var(--color-text);
-  color: var(--color-bg);
+.card[data-active] .cta {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
 }
 
 .arrow {

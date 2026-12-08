@@ -5,7 +5,6 @@ import styles from './CaseCard.module.css'
 
 export interface CaseCardProps {
   to: string
-  variant: 'dark' | 'accent'
   /** "01 · SEFA/PA" */
   kicker: string
   /** "2024 — hoje" */
@@ -23,7 +22,6 @@ export interface CaseCardProps {
 /** Card de case: ilustração no topo, resultado e nome embaixo. O card inteiro é o link. */
 export function CaseCard({
   to,
-  variant,
   kicker,
   period,
   description,
@@ -39,7 +37,6 @@ export function CaseCard({
   return (
     <article
       className={styles.card}
-      data-variant={variant}
       data-active={active || undefined}
       onPointerEnter={on}
       onPointerLeave={off}

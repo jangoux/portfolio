@@ -33,13 +33,12 @@ export function CaseGrid({ id, cases, locale }: CaseGridProps) {
             <li key={c.slug}>
               <CaseCard
                 to={`/${locale}/cases/${c.slug}`}
-                variant={c.variant}
                 kicker={`${pad(i + 1)} · ${t(`${copy}.kicker`)}`}
                 period={period}
                 description={t(`${copy}.description`)}
                 title={t(`${copy}.title`)}
                 cta={t('home.cases.cta')}
-                illustration={(active) => sceneFor(c.slug, { active, tone: c.variant === 'dark' ? 'accent' : 'surface' })}
+                illustration={(active) => sceneFor(c.slug, { active })}
                 illustrationAlt={t(`${copy}.illustrationAlt`)}
               />
             </li>
