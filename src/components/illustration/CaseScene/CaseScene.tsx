@@ -7,7 +7,7 @@ export interface CaseSceneProps {
   /** Peça da frente, sobreposta no canto. */
   front: ReactNode
   /** Cor do bloco atrás das telas. */
-  tone?: 'accent' | 'inverse'
+  tone?: 'accent' | 'inverse' | 'surface'
   /** `true` inclina a peça da frente (o card controla via hover/foco). */
   active?: boolean
 }

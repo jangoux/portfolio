@@ -8,6 +8,7 @@
 
 .scene[data-tone='accent'] { background: var(--color-surface-accent); }
 .scene[data-tone='inverse'] { background: var(--color-surface-inverse); }
+.scene[data-tone='surface'] { background: var(--color-surface); }
 
 /* 1em de todas as telas = 1.45% da largura do bloco */
 .stage {

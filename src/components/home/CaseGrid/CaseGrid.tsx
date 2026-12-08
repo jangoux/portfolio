@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { formatHighlight, type CaseSummary } from '../../../content/cases'
+import type { CaseSummary } from '../../../content/cases'
 import { Section } from '../../ui/Section'
 import { CaseCard } from '../CaseCard'
 import { sceneFor } from '../caseScenes'
@@ -36,11 +36,10 @@ export function CaseGrid({ id, cases, locale }: CaseGridProps) {
                 variant={c.variant}
                 kicker={`${pad(i + 1)} · ${t(`${copy}.kicker`)}`}
                 period={period}
-                highlight={formatHighlight(c.highlight, locale)}
-                description={t(`${copy}.highlight`)}
+                description={t(`${copy}.description`)}
                 title={t(`${copy}.title`)}
                 cta={t('home.cases.cta')}
-                illustration={(active) => sceneFor(c.slug, { active, tone: c.variant === 'dark' ? 'accent' : 'inverse' })}
+                illustration={(active) => sceneFor(c.slug, { active, tone: c.variant === 'dark' ? 'accent' : 'surface' })}
                 illustrationAlt={t(`${copy}.illustrationAlt`)}
               />
             </li>

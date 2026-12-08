@@ -42,14 +42,14 @@
       "busca-legislacao": {
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
-        "highlight": "de retours vers l’ancien site chez les agents, sur quatre mois de mesure.",
-        "illustrationAlt": "Écran d’accueil de Busca Legislação, avec le formulaire de recherche et les catégories, et le Ctrl+F du site qui surligne « Estadual » dans les résultats."
+        "illustrationAlt": "Écran d’accueil de Busca Legislação, avec le formulaire de recherche et les catégories, et le Ctrl+F du site qui surligne « Estadual » dans les résultats.",
+        "description": "Comment mesurer l’usage et concevoir pour le Ctrl+F a fait abandonner l’ancien site aux agents."
       },
       "antichaos": {
         "kicker": "Design system",
         "title": "Antichaos",
-        "highlight": "de lisibilité pour les agents IA, contre 40 % avant. Fini le même bouton construit de quatre façons différentes.",
-        "illustrationAlt": "Catalogue de composants d’Antichaos et, au premier plan, l’éditeur où l’IA consulte le design system et génère un bouton conforme."
+        "illustrationAlt": "Catalogue de composants d’Antichaos et, au premier plan, l’éditeur où l’IA consulte le design system et génère un bouton conforme.",
+        "description": "Comment un design system lisible par l’IA a mis fin au même bouton construit de quatre façons."
       }
     },
     "about": {
@@ -74,9 +74,11 @@
       "client": "Client",
       "role": "Rôle",
       "team": "Équipe",
-      "period": "Période"
+      "period": "Période",
+      "tools": "Outils"
     },
-    "notFound": "Nous n’avons pas trouvé ce projet."
+    "notFound": "Nous n’avons pas trouvé ce projet.",
+    "metrics": "Résultats clés"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux",

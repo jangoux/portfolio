@@ -48,35 +48,15 @@
 
 .card[data-variant='dark'] .meta { color: var(--color-text-on-inverse-muted); }
 
-.result {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-stack-sm) var(--space-stack-md);
-}
-
-.number {
-  font-family: var(--font-display);
-  font-size: var(--case-card-number-size);
-  line-height: var(--text-display-line);
-  letter-spacing: 0;
-}
-
-.card[data-variant='dark'] .number { color: var(--case-card-dark-number); }
-.card[data-variant='accent'] .number { color: var(--case-card-accent-number); }
-
 .description {
-  flex: 1 1 14em;
-  max-width: 22em;
-  padding-bottom: var(--space-stack-sm);
-  font-size: var(--case-card-text-size);
+  max-width: 30em;
+  font-size: var(--text-body-size);
   line-height: 1.5;
 }
 
 .card[data-variant='dark'] .description { color: var(--color-surface); }
 
 .title {
-  margin-top: auto;
   font-family: var(--font-display);
   font-weight: var(--font-weight-regular);
   font-size: var(--text-display-title-size);
@@ -108,6 +88,7 @@
 
 /* Botão largo que inverte no hover */
 .cta {
+  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: center;

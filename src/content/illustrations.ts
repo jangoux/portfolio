@@ -34,10 +34,9 @@ export const designSystemMock = {
   variants: ['Primary', 'Secondary', 'Ghost'],
 } as const
 
-/** Peça da frente do case 2: a IA consultando o design system via MCP no editor. */
+/** Case 2: o editor com a IA consultando o design system pelo servidor MCP. */
 export const editorMock = {
   file: 'cadastro.component.html',
-  tool: 'antichaos_get_component("button")',
   code: [
     ['<', 'ac-button'],
     ['  variant=', '"primary"'],
@@ -45,5 +44,19 @@ export const editorMock = {
     ['  Salvar'],
     ['</', 'ac-button', '>'],
   ],
-  check: '✓ conforme ao design system',
+  chatTitle: 'MCP · antichaos',
+  prompt: 'Crie o botão de salvar do cadastro',
+  calls: [
+    { tool: 'antichaos_search_components', arg: '"salvar"' },
+    { tool: 'antichaos_get_component', arg: '"button"' },
+    { tool: 'antichaos_get_tokens', arg: '"color.action"' },
+  ],
+} as const
+
+/** Peça da frente do case 2: o componente que saiu, com a nota de conformidade. */
+export const complianceMock = {
+  label: 'ac-button · primary',
+  button: 'Salvar',
+  checks: ['Componente do design system', 'Tokens de cor', 'datatestId'],
+  status: '✓ conforme',
 } as const

@@ -42,14 +42,14 @@
       "busca-legislacao": {
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
-        "highlight": "fewer staff going back to the old site, over four months of tracking.",
-        "illustrationAlt": "Busca Legislação home screen, with the search form and categories, and the site's own Ctrl+F highlighting “Estadual” in the results."
+        "illustrationAlt": "Busca Legislação home screen, with the search form and categories, and the site's own Ctrl+F highlighting “Estadual” in the results.",
+        "description": "How measuring real use and designing for Ctrl+F got staff to let go of the old site."
       },
       "antichaos": {
         "kicker": "Design system",
         "title": "Antichaos",
-        "highlight": "AI-agent readability, up from 40%. No more of the same button built four different ways.",
-        "illustrationAlt": "Antichaos component catalog and, in front, the editor where AI queries the design system and generates a compliant button."
+        "illustrationAlt": "Antichaos component catalog and, in front, the editor where AI queries the design system and generates a compliant button.",
+        "description": "How a design system AI can read put an end to the same button built four different ways."
       }
     },
     "about": {
@@ -74,9 +74,11 @@
       "client": "Client",
       "role": "Role",
       "team": "Team",
-      "period": "Timeline"
+      "period": "Timeline",
+      "tools": "Tools"
     },
-    "notFound": "We couldn't find this case study."
+    "notFound": "We couldn't find this case study.",
+    "metrics": "Key results"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux",

@@ -1,0 +1,68 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  padding: 1.1em;
+  border-radius: 0.8em;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7em;
+  padding: 1em;
+  border-radius: 0.5em;
+  background: var(--color-surface);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  color: var(--color-text-muted);
+}
+
+.button {
+  padding: 0.6em 1.6em;
+  border-radius: var(--radius-control);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.9em;
+  font-weight: var(--font-weight-semibold);
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8em;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.tick {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 0.2em;
+  background: var(--color-surface-inverse);
+}
+
+.status {
+  align-self: flex-start;
+  padding: 0.35em 0.8em;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 0.8em;
+  font-weight: var(--font-weight-semibold);
+}

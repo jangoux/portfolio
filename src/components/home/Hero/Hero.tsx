@@ -3,7 +3,7 @@ import { CaseScene } from '../../illustration/CaseScene'
 import { Button } from '../../ui/Button'
 import { Container } from '../../ui/Container'
 import { Label } from '../../ui/Label'
-import { editorFront, searchBack } from '../caseScenes'
+import { mcpBack, findFront } from '../caseScenes'
 import styles from './Hero.module.css'
 
 export interface HeroProps {
@@ -33,7 +33,7 @@ export function Hero({ casesHref }: HeroProps) {
         </div>
 
         <div className={styles.illustration} role="img" aria-label={t('home.hero.illustrationAlt')}>
-          <CaseScene back={searchBack} front={editorFront} />
+          <CaseScene back={mcpBack} front={findFront} />
         </div>
       </section>
     </Container>

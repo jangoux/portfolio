@@ -10,9 +10,7 @@ export interface CaseCardProps {
   kicker: string
   /** "2024 — hoje" */
   period: string
-  /** Número de destaque já formatado: "−30%". */
-  highlight: string
-  /** Frase que explica o número. */
+  /** Uma frase: o problema que o case resolveu. */
   description: string
   title: string
   cta: string
@@ -28,7 +26,6 @@ export function CaseCard({
   variant,
   kicker,
   period,
-  highlight,
   description,
   title,
   cta,
@@ -58,16 +55,13 @@ export function CaseCard({
           <span>{kicker}</span>
           <span>{period}</span>
         </div>
-        <p className={styles.result}>
-          <span className={styles.number}>{highlight}</span>
-          <span className={styles.description}>{description}</span>
-        </p>
         <h3 className={styles.title}>
           <Link to={to} className={styles.link}>
             {title}
             <VisuallyHidden>{` — ${cta}`}</VisuallyHidden>
           </Link>
         </h3>
+        <p className={styles.description}>{description}</p>
         <span className={styles.cta} aria-hidden="true">
           {cta}
           <span className={styles.arrow}>→</span>

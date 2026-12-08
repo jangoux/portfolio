@@ -192,7 +192,6 @@
 
   --case-card-text-size: 16px;
   --case-card-accent-number: var(--color-text);
-  --case-card-number-size: 120px;
   --case-card-radius-outer: var(--primitive-radius-7);
   --case-card-dark-bg-hover: var(--color-surface-inverse-subtle);
   --case-card-light-bg-hover: var(--color-surface-accent-hover);
@@ -234,6 +233,5 @@
     --device-gap: 16px;
     --mock-unit: 7px;
     --tetris-cell: 22px;
-    --case-card-number-size: 96px;
   }
 }

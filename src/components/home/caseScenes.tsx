@@ -1,8 +1,8 @@
-import { designSystemMock, editorMock, findMock, searchMock } from '../../content/illustrations'
+import { complianceMock, editorMock, findMock, searchMock } from '../../content/illustrations'
 import type { CaseSummary } from '../../content/cases'
 import { CaseScene, type CaseSceneProps } from '../illustration/CaseScene'
 import { DeviceFrame } from '../illustration/DeviceFrame'
-import { MockComponentsScreen } from '../illustration/MockComponentsScreen'
+import { MockComplianceCard } from '../illustration/MockComplianceCard'
 import { MockEditorScreen } from '../illustration/MockEditorScreen'
 import { MockFindPanel } from '../illustration/MockFindPanel'
 import { MockSearchScreen } from '../illustration/MockSearchScreen'
@@ -15,23 +15,20 @@ export const searchBack = (
 
 export const findFront = <MockFindPanel {...findMock} />
 
-export const catalogBack = (
-  <DeviceFrame bar={`${designSystemMock.title} · ${designSystemMock.heading}`}>
-    <MockComponentsScreen {...designSystemMock} />
+/** O MCP em ação: o editor com a IA consultando o design system. */
+export const mcpBack = (
+  <DeviceFrame tone="dark" bar={editorMock.file}>
+    <MockEditorScreen code={editorMock.code} chatTitle={editorMock.chatTitle} prompt={editorMock.prompt} calls={editorMock.calls} />
   </DeviceFrame>
 )
 
-export const editorFront = (
-  <DeviceFrame tone="dark" bar={editorMock.file}>
-    <MockEditorScreen tool={editorMock.tool} code={editorMock.code} check={editorMock.check} />
-  </DeviceFrame>
-)
+export const complianceFront = <MockComplianceCard {...complianceMock} />
 
 /** A cena de cada case: a tela do produto ao fundo e a peça que conta a história na frente. */
 export function sceneFor(slug: CaseSummary['slug'], props: Pick<CaseSceneProps, 'active' | 'tone'>) {
   return slug === 'busca-legislacao' ? (
     <CaseScene back={searchBack} front={findFront} {...props} />
   ) : (
-    <CaseScene back={catalogBack} front={editorFront} {...props} />
+    <CaseScene back={mcpBack} front={complianceFront} {...props} />
   )
 }

@@ -43,14 +43,14 @@
       "busca-legislacao": {
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
-        "highlight": "no regresso ao site antigo entre funcionários, em quatro meses de medição.",
-        "illustrationAlt": "Ecrã inicial do Busca Legislação, com formulário de pesquisa e categorias, e o Ctrl+F do site a destacar o termo “Estadual” nos resultados."
+        "illustrationAlt": "Ecrã inicial do Busca Legislação, com formulário de pesquisa e categorias, e o Ctrl+F do site a destacar o termo “Estadual” nos resultados.",
+        "description": "Como medir a utilização e desenhar a favor do Ctrl+F fez os funcionários largarem o site antigo."
       },
       "antichaos": {
         "kicker": "Design system",
         "title": "Antichaos",
-        "highlight": "de legibilidade para agentes de IA, face a 40% antes. Acabou o mesmo botão feito de quatro formas diferentes.",
-        "illustrationAlt": "Catálogo de componentes do Antichaos e, à frente, o editor em que a IA consulta o design system e gera um botão conforme."
+        "illustrationAlt": "Catálogo de componentes do Antichaos e, à frente, o editor em que a IA consulta o design system e gera um botão conforme.",
+        "description": "Como um design system que a IA consegue ler acabou com o mesmo botão feito de quatro formas."
       }
     },
     "about": {
@@ -75,9 +75,11 @@
       "client": "Cliente",
       "role": "Função",
       "team": "Equipa",
-      "period": "Período"
+      "period": "Período",
+      "tools": "Ferramentas"
     },
-    "notFound": "Não encontrámos este caso."
+    "notFound": "Não encontrámos este caso.",
+    "metrics": "Resultados em destaque"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux",
