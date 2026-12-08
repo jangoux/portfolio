@@ -134,6 +134,52 @@ Tem que ser divertida. É um mini Tetris jogável.
 - Com `prefers-reduced-motion`: a peça não cai sozinha e só se move por comando.
 - Componentes: `NotFoundPage`, `interactive/TetrisBoard` (lógica num hook `useTetris`, sem dependências externas), reaproveitando Button e Label.
 
+## Micro interações
+
+Acrescentam-se por cima do que já existe, componente por componente. Implementação em quatro partes (A, B, C, D).
+
+### Regras
+
+- Motion (`motion/react`) para interação e layout; GSAP + ScrollTrigger só para o que é ligado ao scroll.
+- Duração entre 150 e 400 ms nas micro interações; até 900 ms em entradas de seção. Usar os tokens `--motion-*` de `tokens.css` e, no Motion, as mesmas curvas e durações exportadas de um único arquivo: `src/motion/presets.ts`.
+- Nada repete em loop. Cada animação de entrada roda uma vez só.
+- Tudo respeita `prefers-reduced-motion` (hook `useReducedMotion`): sem movimento, o estado final aparece direto.
+- Cursor customizado só em dispositivos com mouse (`@media (hover: hover) and (pointer: fine)`). Em toque, nada muda.
+- Acessibilidade: nenhuma informação existe só na animação; foco visível mantido; números animados têm o valor final no texto acessível.
+- Cada micro interação é um componente ou hook reutilizável, em `src/components/motion/` ou `src/hooks/`.
+
+### Parte A · Base (site todo)
+
+- **LinkUnderline:** sublinhado que corre da esquerda para a direita no hover e sai pela direita ao tirar o mouse.
+- **Button:** afunda 1px e escurece levemente no `:active`; no hover, a seta (quando houver) anda 4px.
+- **CountUp:** número que sobe de 0 até o valor quando entra na tela (uma vez), no formato do idioma via `Intl.NumberFormat`, com sinais como "−" e "%".
+- **Reveal:** entrada sutil de seção (opacidade 0→1 e 16px de deslocamento) quando entra na tela.
+- **Troca de idioma:** o texto não pisca; o conteúdo faz fade + 6px de deslocamento rápido (200 ms).
+
+### Parte B · Home
+
+- **ContextCursor:** sobre um CaseCard, o cursor vira uma pílula escura (`--color-surface-inverse-strong`) com "Ver case →", seguindo o mouse com mola suave. Some fora do card.
+- **CaseCard:** na primeira vez em tela, o número grande usa CountUp; no hover, a etiqueta escura (CaseTag) desliza 6px para fora e o painel colorido sobe 4px.
+- **Celulares do hero:** no hover do bloco ardósia (e uma vez ao carregar, se o mouse não estiver lá), o celular do Busca digita "ICMS" letra a letra e três resultados entram em sequência; o do Antichaos liga o toggle e marca o checkbox. Ao sair, volta ao estado inicial.
+- **ClientStrip:** no hover de cada empresa, o nome passa de cinza médio para grafite profundo e aparece um tooltip com uma linha do que o Ivan fez lá (textos nos JSONs de idioma).
+- **FarewellDoodle:** a linha tracejada se desenha conforme o scroll (`stroke-dashoffset` com ScrollTrigger e scrub). No fim, a foto do Ivan sobe 8px, como quem aparece para dar tchau.
+- **Transição card → case:** ao clicar num CaseCard, o painel colorido cresce até virar o topo da página do case e o número de destaque viaja para a mesma posição lá (`layoutId` + `AnimatePresence` nas rotas). Ao voltar, o caminho inverso.
+
+### Parte C · Página do case
+
+- Números do topo com CountUp; o rótulo entra 100 ms depois do número.
+- Citações como balões de chat: três pontinhos de digitação por 600 ms, depois o texto. Uma de cada vez, na ordem, quando entram na tela.
+- Gráficos em SVG desenhados a partir dos JSON em `dados/`: a linha (ou barras) se desenha ao entrar na tela; no hover, tooltip com o valor do mês. PNGs só como fallback de impressão.
+- Timeline flutuante (`dados/timeline.json`): coluna fixa à esquerda no desktop, barra fina no topo no celular. Marco atual em pêssego, preenchimento acompanha a leitura, marcos clicáveis rolam até a seção.
+
+### Parte D · Ctrl+F de verdade no case
+
+- Na página do case, Ctrl+F / Cmd+F abre o `CaseFind` (`src/interactive/CaseFind`): caixa fixa no topo à direita, campo, contador "3 de 12", setas anterior/próxima, Enter avança, Shift+Enter volta, Esc fecha e devolve o foco.
+- Busca no texto do case inteiro, destaca todas as ocorrências (fundo pêssego) e rola suavemente até a atual. Se a ocorrência estiver num bloco recolhido ("ver mais"), ele se expande sozinho.
+- Dica discreta perto do título "Desenhar para o Ctrl+F": "Experimente: aperte Ctrl+F nesta página."
+- Ctrl+F duas vezes seguidas abre o Ctrl+F do navegador.
+- Acessível: `role="search"`, `aria-live` no contador, funciona só com teclado.
+
 ## Regras de conteúdo
 
 - Não usar prints reais de sistemas antigos da SEFA, para não expor o trabalho de colegas.
