@@ -7,6 +7,7 @@ import { useLocaleSync } from '../hooks/useLocaleSync'
 import { LocaleFade } from '../components/motion/LocaleFade'
 import { CasePage } from '../pages/CasePage'
 import { HomePage } from '../pages/HomePage'
+import { LayoutLabPage } from '../pages/LayoutLabPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 
 /** `/` → idioma rápido (URL, escolha salva, navegador, pt-BR) e dispara a consulta de IP. */
@@ -38,6 +39,7 @@ export function AppRoutes() {
       <Route path=":locale" element={<LocaleLayout />}>
         <Route index element={<HomePage />} />
         <Route path="cases/:slug" element={<CasePage />} />
+        <Route path="lab" element={<LayoutLabPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
