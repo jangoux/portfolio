@@ -1,0 +1,19 @@
+.mark {
+  position: relative;
+  z-index: 0;
+}
+
+.mark::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8% -2px 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-ui);
+}
+
+.mark[data-on]::before {
+  transform: scaleX(1);
+}

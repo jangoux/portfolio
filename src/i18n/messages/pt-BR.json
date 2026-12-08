@@ -28,8 +28,10 @@
       "firstName": "Ivan",
       "lastName": "Jangoux",
       "lead": "Design de produto · Design systems · IA",
-      "cta": "Ver cases",
-      "illustrationAlt": "Colagem de telas e artefatos de produto: post-its de discovery, arquitetura de informação, a busca do Busca Legislação, mapa de calor, gráfico de uso, o MCP do Antichaos no editor e um teste de QA."
+      "highlight": "Design",
+      "cursorName": "Ivan",
+      "cursorNote": "Prazer! É isso que eu faço ↓",
+      "cta": "Ver cases"
     },
     "clients": {
       "title": "Já colaborei com"

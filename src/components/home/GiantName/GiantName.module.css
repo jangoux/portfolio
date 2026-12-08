@@ -1,0 +1,31 @@
+/* font-size vem do useFitText (inline); aqui só a forma */
+.name {
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+  line-height: 0.82;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+.line {
+  display: inline-flex;
+  gap: 0.16em; /* espaço entre nome e sobrenome */
+}
+
+/* Máscara só embaixo: as letras sobem da linha de base sem cortar nas laterais */
+.word {
+  display: inline-flex;
+  clip-path: inset(-0.3em -0.3em 0 -0.3em);
+}
+
+.word[data-settled] {
+  clip-path: none;
+}
+
+.slot,
+.char {
+  display: inline-block;
+}

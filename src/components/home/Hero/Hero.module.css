@@ -1,51 +1,42 @@
-/* Texto à esquerda, um recorte do trabalho à direita, sobre o bloco ardósia */
+/* Nome gigante na largura toda; embaixo, rótulo · frase · botão sobre um fio */
 .hero {
-  padding-block: var(--space-section);
+  position: relative;
+  padding-block: var(--space-stack-lg) var(--space-stack-md);
+  overflow-x: clip;
 }
 
-.grid {
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+}
+
+.row {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: var(--space-section);
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-stack-lg);
-}
-
-.heading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-stack-sm);
-}
-
-.title {
-  font-size: var(--text-heading-lg-size);
-  white-space: nowrap;
+  gap: var(--space-stack-md);
+  padding-bottom: var(--space-stack-lg);
+  border-bottom: var(--divider-strong);
 }
 
 .lead {
-  font-size: var(--text-heading-sm-size);
+  font-size: var(--text-body-lg-size);
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.01em;
-  color: var(--color-text-muted);
 }
 
-.art {
-  margin: 0;
+.cta {
+  justify-self: end;
 }
 
-@media (max-width: 960px) {
-  .grid {
+@media (max-width: 860px) {
+  .row {
     grid-template-columns: 1fr;
+    align-items: start;
   }
-}
 
-@media (max-width: 420px) {
-  .title {
-    white-space: normal;
+  .cta {
+    justify-self: start;
   }
 }

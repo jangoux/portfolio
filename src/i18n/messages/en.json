@@ -28,8 +28,10 @@
       "firstName": "Ivan",
       "lastName": "Jangoux",
       "lead": "Product design · Design systems · AI",
-      "cta": "See work",
-      "illustrationAlt": "Collage of product screens and artifacts: discovery sticky notes, information architecture, Busca Legislação search, a heatmap, a usage chart, Antichaos MCP in the editor and a QA test."
+      "highlight": "Design",
+      "cursorName": "Ivan",
+      "cursorNote": "Hi! This is what I do ↓",
+      "cta": "See work"
     },
     "clients": {
       "title": "I've worked with"

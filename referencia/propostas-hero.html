@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propostas de hero · Ivan Jangoux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=League+Gothic&display=swap" rel="stylesheet">
+<style>
+  /* Rascunho fora do app: valores da paleta copiados de tokens.css */
+  :root {
+    --page: #F8F8F8; --warm: #E9E6E7; --warm-2: #DEDADC; --mid: #606067;
+    --slate: #8B94A7; --slate-light: #A2A9B9; --graphite-light: #3A4354;
+    --graphite: #2F3745; --ink: #1C2028; --peach: #F0D0B0; --white: #fff;
+    --blue: #1F4FA0; --blue-100: #E3ECFA; --mark: #F7C948;
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --sans: 'Archivo', system-ui, sans-serif;
+    --display: 'League Gothic', Impact, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--sans); background: var(--page); color: var(--ink); }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .muted { color: var(--mid); }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  /* Barra de escolha */
+  .switch { position: sticky; top: 0; z-index: 50; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 12px 24px; background: var(--ink); color: var(--white); }
+  .switch span { margin-right: auto; }
+  .switch button { padding: 8px 14px; border: 1px solid var(--graphite-light); border-radius: 999px; background: none; color: var(--white); }
+  .switch button[aria-pressed="true"] { background: var(--peach); color: var(--ink); border-color: var(--peach); }
+  .note { max-width: 1280px; margin: 0 auto; padding: 20px 48px 0; font-size: 14px; line-height: 1.5; color: var(--mid); }
+  .note b { color: var(--ink); }
+  [hidden] { display: none !important; }
+
+  .fakeHeader { display: flex; justify-content: space-between; align-items: center; max-width: 1280px; margin: 0 auto; padding: 24px 48px; }
+  .fakeHeader nav { display: flex; gap: 28px; }
+  .replay { border: 1px solid var(--ink); background: none; border-radius: 999px; padding: 6px 12px; font-size: 12px; }
+  .cta { display: inline-flex; gap: 12px; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: var(--white);
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+
+  /* ═════════ A · Processo ═════════ */
+  .a { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; max-width: 1280px; margin: 0 auto; padding: 24px 48px 96px; min-height: 80vh; }
+  .a h1 { font-size: clamp(56px, 6vw, 84px); letter-spacing: -.03em; line-height: .95; font-weight: 600; margin: 16px 0 20px; }
+  .a .lead { font-size: 20px; color: var(--mid); margin-bottom: 32px; }
+  .board { position: relative; aspect-ratio: 1 / 1.02; border-radius: 12px; background: var(--slate); overflow: hidden; }
+  .stage { position: absolute; inset: 0; }
+  .frame { position: absolute; left: 22%; top: 9%; width: 56%; height: 82%; border-radius: 28px; border: 2px dashed transparent;
+    transition: all .6s var(--ease-enter); }
+  .board[data-step="3"] .frame { border-color: var(--warm); }
+  .board[data-step="4"] .frame { border: 10px solid var(--ink); background: var(--white); }
+  .el { position: absolute; display: grid; place-items: center; text-align: center; padding: 6px; font-size: 13px; line-height: 1.25;
+    transition: left .7s var(--ease-enter), top .7s var(--ease-enter), width .7s var(--ease-enter), height .7s var(--ease-enter),
+      background-color .5s var(--ease), border-color .5s var(--ease), border-radius .7s var(--ease-enter), transform .7s var(--ease-enter), opacity .4s var(--ease);
+    will-change: transform; }
+  .el > span { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px; opacity: 0; transition: opacity .3s var(--ease); }
+  .board[data-step="1"] .el > .s1, .board[data-step="2"] .el > .s2,
+  .board[data-step="3"] .el > .s3, .board[data-step="4"] .el > .s4 { opacity: 1; transition-delay: .35s; }
+  /* passo 1: post-its */
+  .board[data-step="1"] .el { background: var(--warm); border: 1px solid transparent; border-radius: 2px; font-family: 'Archivo'; font-style: italic; }
+  .board[data-step="1"] .e1 { left: 12%; top: 14%; width: 30%; height: 24%; background: var(--peach); transform: rotate(-4deg); }
+  .board[data-step="1"] .e2 { left: 52%; top: 10%; width: 30%; height: 24%; transform: rotate(3deg); }
+  .board[data-step="1"] .e3 { left: 20%; top: 52%; width: 30%; height: 24%; background: var(--white); transform: rotate(2deg); }
+  .board[data-step="1"] .e4 { left: 58%; top: 48%; width: 30%; height: 24%; background: var(--peach); transform: rotate(-3deg); }
+  .board[data-step="1"] .e5, .board[data-step="1"] .e6 { left: 45%; top: 45%; width: 10%; height: 10%; opacity: 0; }
+  /* passo 2: mapa */
+  .board[data-step="2"] .el { background: var(--white); border: 1px solid var(--ink); border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .board[data-step="2"] .e1 { left: 38%; top: 18%; width: 24%; height: 11%; background: var(--ink); color: var(--white); }
+  .board[data-step="2"] .e2 { left: 8%; top: 46%; width: 24%; height: 11%; }
+  .board[data-step="2"] .e3 { left: 38%; top: 46%; width: 24%; height: 11%; }
+  .board[data-step="2"] .e4 { left: 68%; top: 46%; width: 24%; height: 11%; }
+  .board[data-step="2"] .e5 { left: 8%; top: 70%; width: 24%; height: 9%; opacity: .7; }
+  .board[data-step="2"] .e6 { left: 68%; top: 70%; width: 24%; height: 9%; opacity: .7; }
+  .links { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s var(--ease); }
+  .links path { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .board[data-step="2"] .links { opacity: 1; transition-delay: .4s; }
+  /* passo 3 e 4: tela (mesmas posições; 3 = contorno, 4 = cor) */
+  .board[data-step="3"] .el, .board[data-step="4"] .el { border-radius: 8px; font-size: 11px; text-align: left; }
+  .board[data-step="3"] .el { background: transparent; border: 1.5px dashed var(--warm); color: var(--warm); }
+  .board[data-step="3"] .e5, .board[data-step="4"] .e5 { left: 26%; top: 13%; width: 48%; height: 6%; }
+  .board[data-step="3"] .e1, .board[data-step="4"] .e1 { left: 26%; top: 22%; width: 48%; height: 9%; }
+  .board[data-step="3"] .e6, .board[data-step="4"] .e6 { left: 26%; top: 34%; width: 48%; height: 6%; }
+  .board[data-step="3"] .e2, .board[data-step="4"] .e2 { left: 26%; top: 43%; width: 48%; height: 14%; }
+  .board[data-step="3"] .e3, .board[data-step="4"] .e3 { left: 26%; top: 60%; width: 48%; height: 14%; }
+  .board[data-step="3"] .e4, .board[data-step="4"] .e4 { left: 26%; top: 77%; width: 48%; height: 9%; opacity: .6; }
+  .board[data-step="4"] .el { border: 1px solid var(--warm-2); background: var(--white); color: var(--ink); }
+  .board[data-step="4"] .e5 { border: 0; background: none; font-weight: 600; color: var(--blue); }
+  .board[data-step="4"] .e1 { background: var(--blue-100); border-color: var(--blue); }
+  .board[data-step="4"] .e6 { border: 0; background: none; }
+  .el mark { background: var(--mark); padding: 0 2px; }
+  .chips { display: flex; gap: 4px; }
+  .chips i { font-style: normal; padding: 2px 6px; border-radius: 999px; background: var(--blue-100); color: var(--blue); font-size: 10px; }
+  .badge { position: absolute; right: 6%; bottom: 7%; padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--peach);
+    font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: 0; transform: translateY(8px);
+    transition: opacity .4s var(--ease), transform .4s var(--ease-enter); }
+  .board[data-step="4"] .badge { opacity: 1; transform: none; transition-delay: .7s; }
+  .steps { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .steps li { list-style: none; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--slate);
+    transition: color .3s var(--ease); }
+  .steps li[aria-current="step"] { color: var(--ink); }
+  .steps li + li::before { content: '→ '; color: var(--slate); }
+  .steps { padding: 0; }
+
+  /* ═════════ B · Nome gigante ═════════ */
+  .b { max-width: 1440px; margin: 0 auto; padding: 4vh 32px 0; }
+  .giant { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .8; letter-spacing: -.005em;
+    font-size: 23.4vw; white-space: nowrap; display: flex; justify-content: space-between; color: var(--ink); }
+  .giant .w { display: flex; overflow: hidden; padding-top: .04em; }
+  .giant .ch { display: inline-block; transform: translateY(105%); transition: transform .9s var(--ease-enter); will-change: transform; }
+  .giant.in .ch { transform: translateY(0); }
+  .giant .ch.p { will-change: transform; }
+  .bRow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; padding: 28px 0 40px; border-bottom: 2px solid var(--ink);
+    opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease-enter) .5s, transform .6s var(--ease-enter) .5s; }
+  .bRow.in { opacity: 1; transform: none; }
+  .bRow .lead { font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; }
+  .bRow .right { justify-self: end; }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 48px 0 96px; }
+  .fakeCard { aspect-ratio: 4/3; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .fakeCard.dark { background: var(--graphite); color: var(--white); }
+  .fakeCard.dark .num { color: var(--peach); }
+  .fakeCard.acc { background: var(--slate); color: var(--ink); }
+  .fakeCard .num { font-family: var(--display); font-size: clamp(80px, 10vw, 160px); line-height: .85; }
+
+  /* ═════════ C · Nome gigante + Ctrl+F ═════════ */
+  .c { position: relative; }
+  .c .giant { color: var(--ink); }
+  .c .hl { position: relative; z-index: 0; }
+  .c .hl::before { content: ''; position: absolute; z-index: -1; inset: 8% -1% 2%; background: var(--peach); transform: scaleX(0); transform-origin: left;
+    transition: transform .35s var(--ease-enter); }
+  .c .hl.on::before { transform: scaleX(1); }
+  .c .hl.current::before { background: var(--mark); }
+  .find { position: absolute; right: 32px; top: -8px; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px;
+    background: var(--white); border: 1px solid var(--warm-2); border-radius: 10px; box-shadow: 0 1px 0 var(--warm-2);
+    opacity: 0; transform: translateY(-6px); transition: opacity .25s var(--ease), transform .25s var(--ease); font-size: 14px; }
+  .find.in { opacity: 1; transform: none; }
+  .find .q { min-width: 120px; font-weight: 500; }
+  .find .q::after { content: ''; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -2px; background: var(--ink); }
+  .find .q.done::after { display: none; }
+  .find .count { color: var(--mid); font-size: 12px; min-width: 52px; text-align: right; }
+  .find .kbd { font-size: 11px; color: var(--mid); border: 1px solid var(--warm-2); border-radius: 4px; padding: 2px 6px; }
+  .cRow .lead span { white-space: nowrap; }
+
+
+  /* C: variações do elemento que aparece */
+  .cvar { display: inline-flex; gap: 6px; margin-left: 8px; }
+  .cvar button { border: 1px solid var(--warm-2); background: var(--white); border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+  .cvar button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .c [data-actor] { position: absolute; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .25s var(--ease); }
+  .c [data-actor].in { opacity: 1; }
+  /* cursor multiplayer */
+  .mp { left: 0; top: 0; transition: opacity .25s var(--ease), transform .7s var(--ease-enter); }
+  .mp svg { display: block; }
+  .mp .tag { display: inline-block; margin: 2px 0 0 14px; padding: 3px 8px; border-radius: 4px 999px 999px 999px; background: var(--peach); color: var(--ink);
+    font-size: 12px; font-weight: 600; }
+  .mp .bubble { position: absolute; left: 14px; top: 46px; width: max-content; max-width: 240px; padding: 10px 14px; border-radius: 4px 14px 14px 14px;
+    background: var(--ink); color: var(--white); font-size: 14px; opacity: 0; transform: translateY(6px); transition: opacity .25s var(--ease), transform .3s var(--ease-enter); }
+  .mp .bubble.in { opacity: 1; transform: none; }
+  /* inspecionar */
+  .insp { inset: 0; }
+  .insp .box { position: absolute; border: 1px dashed var(--blue); transition: opacity .25s var(--ease); }
+  .insp .spec { position: absolute; padding: 4px 8px; background: var(--blue); color: var(--white); font: 500 12px/1.3 ui-monospace, Menlo, monospace; white-space: nowrap; border-radius: 3px; }
+  .insp .gap { position: absolute; border-left: 1px solid #E5484D; }
+  .insp .gap span { position: absolute; left: 6px; top: 50%; translate: 0 -50%; padding: 1px 5px; background: #E5484D; color: #fff; font: 500 11px ui-monospace, monospace; border-radius: 3px; }
+  /* prompt de IA */
+  .ai { right: 32px; top: -12px; width: min(380px, 90vw); }
+  .ai .ask, .ai .ans { padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+  .ai .ask { margin-left: auto; width: fit-content; background: var(--warm); border-bottom-right-radius: 4px; }
+  .ai .ask::after { content: ''; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -2px; background: var(--ink); }
+  .ai .ask.done::after { display: none; }
+  .ai .ans { margin-top: 8px; width: fit-content; background: var(--ink); color: var(--white); border-bottom-left-radius: 4px; opacity: 0; transition: opacity .3s var(--ease); }
+  .ai .ans.in { opacity: 1; }
+  .dots i { display: inline-block; width: 5px; height: 5px; margin: 0 2px; border-radius: 50%; background: var(--peach); }
+
+  @media (max-width: 800px) {
+    .a { grid-template-columns: 1fr; padding: 16px 20px 64px; }
+    .fakeHeader, .note { padding-inline: 20px; }
+    .fakeHeader nav { display: none; }
+    .bRow { grid-template-columns: 1fr; }
+    .bRow .right { justify-self: start; }
+    .cases { grid-template-columns: 1fr; }
+    .find { position: static; margin-bottom: 12px; width: fit-content; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="switch" role="toolbar" aria-label="Propostas">
+  <span class="label">Propostas de hero</span>
+  <button type="button" data-show="a" aria-pressed="true">A · Processo</button>
+  <button type="button" data-show="b" aria-pressed="false">B · Nome gigante</button>
+  <button type="button" data-show="c" aria-pressed="false">C · Nome gigante + visitante</button>
+</div>
+
+<!-- ═════════ A ═════════ -->
+<section id="a">
+  <p class="note"><b>A · Processo.</b> Uma única peça se transforma: post-its do discovery → mapa → wireframe → produto, com o Antichaos aplicando os componentes no fim. Roda uma vez e para no produto; depois o mouse faz parallax (cada peça numa profundidade). <button class="replay" data-replay="a">Rever</button></p>
+  <header class="fakeHeader"><strong>Ivan Jangoux</strong><nav class="label"><span>Cases</span><span>Sobre</span><span>CV</span><span>Contato</span></nav></header>
+  <div class="a">
+    <div>
+      <p class="label muted">Product Designer · Belém, PA</p>
+      <h1>Ivan Jangoux</h1>
+      <p class="lead">Design de produto · Design systems · IA</p>
+      <a class="cta" href="#">Ver cases <span aria-hidden="true">→</span></a>
+    </div>
+    <div>
+      <div class="board" data-step="1" id="board" role="img" aria-label="Um produto sendo construído: post-its de discovery viram um mapa do site, depois um wireframe e, por fim, a tela de busca pronta.">
+        <div class="stage" aria-hidden="true">
+          <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M50 29 V38 H20 V46 M50 38 V46 M50 38 H80 V46 M20 57 V70 M80 57 V70"/>
+          </svg>
+          <div class="frame" data-depth="6"></div>
+          <div class="el e5" data-depth="14"><span class="s1"></span><span class="s2">Atos</span><span class="s3">cabeçalho</span><span class="s4">Busca Legislação</span></div>
+          <div class="el e1" data-depth="22"><span class="s1">“não acho a lei”</span><span class="s2">Início</span><span class="s3">campo de busca</span><span class="s4">ICMS</span></div>
+          <div class="el e6" data-depth="10"><span class="s1"></span><span class="s2">Glossário</span><span class="s3">filtros</span><span class="s4"><span class="chips"><i>Lei</i><i>Decreto</i><i>2024</i></span></span></div>
+          <div class="el e2" data-depth="18"><span class="s1">“busco pelo número”</span><span class="s2">Busca</span><span class="s3">resultado</span><span class="s4">Lei 5.530 · dispõe sobre o <mark>ICMS</mark> nas operações…</span></div>
+          <div class="el e3" data-depth="12"><span class="s1">“leio no PDF”</span><span class="s2">Resultados</span><span class="s3">resultado</span><span class="s4">Decreto 4.676 · regulamenta o <mark>ICMS</mark>…</span></div>
+          <div class="el e4" data-depth="8"><span class="s1">“uso o Ctrl+F”</span><span class="s2">Ato</span><span class="s3">resultado</span><span class="s4">Instrução 12 · <mark>ICMS</mark> substituição…</span></div>
+          <div class="badge" data-depth="26">Antichaos · componentes aplicados</div>
+        </div>
+      </div>
+      <ol class="steps" id="steps" aria-hidden="true">
+        <li>Discovery</li><li>Estrutura</li><li>Wireframe</li><li>Produto</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ B ═════════ -->
+<section id="b" hidden>
+  <p class="note"><b>B · Nome gigante.</b> Tipografia faz o trabalho todo. As letras sobem de uma máscara uma vez; depois cada letra desloca poucos pixels seguindo o mouse, em profundidades diferentes (o parallax fica na tipografia, não em ilustração). Os cases vêm logo abaixo. <button class="replay" data-replay="b">Rever</button></p>
+  <header class="fakeHeader"><strong>Ivan Jangoux</strong><nav class="label"><span>Cases</span><span>Sobre</span><span>CV</span><span>Contato</span></nav></header>
+  <div class="b">
+    <h1 class="giant" id="giantB" aria-label="Ivan Jangoux"></h1>
+    <div class="bRow" id="rowB">
+      <p class="label muted">Product Designer · Belém, PA</p>
+      <p class="lead">Design de produto · Design systems · IA</p>
+      <a class="cta right" href="#">Ver cases <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cases">
+      <div class="fakeCard dark"><span class="label">01 · SEFA/PA</span><span class="num">−30%</span><span class="label">Busca Legislação</span></div>
+      <div class="fakeCard acc"><span class="label">02 · Antichaos</span><span class="num">48</span><span class="label">Design system agêntico</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ C ═════════ -->
+<section id="c" hidden>
+  <p class="note"><b>C · Nome gigante + um elemento que aparece.</b> Depois que o nome sobe, alguma coisa “entra” no hero e marca as palavras-chave. Três versões:
+    <span class="cvar" role="group" aria-label="Versão">
+      <button type="button" data-cvar="cursor" aria-pressed="true">Cursor</button>
+      <button type="button" data-cvar="inspect" aria-pressed="false">Inspecionar</button>
+      <button type="button" data-cvar="ai" aria-pressed="false">Prompt</button>
+    </span>
+    <button class="replay" data-replay="c">Rever</button></p>
+  <header class="fakeHeader"><strong>Ivan Jangoux</strong><nav class="label"><span>Cases</span><span>Sobre</span><span>CV</span><span>Contato</span></nav></header>
+  <div class="b c" id="cWrap">
+    <div class="mp" data-actor="cursor" aria-hidden="true">
+      <svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1 L1 18 L6 13.5 L9.5 21 L12.5 19.6 L9 12.3 L16 12.3 Z" fill="#F0D0B0" stroke="#1C2028" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span class="tag">Ivan</span>
+      <div class="bubble" id="mpBubble">Prazer! É isso que eu faço ↓</div>
+    </div>
+    <div class="insp" data-actor="inspect" aria-hidden="true" id="insp"></div>
+    <div class="ai" data-actor="ai" aria-hidden="true">
+      <div class="ask" id="aiAsk"></div>
+      <div class="ans" id="aiAns"></div>
+    </div>
+    <h1 class="giant" id="giantC" aria-label="Ivan Jangoux"></h1>
+    <div class="bRow cRow" id="rowC">
+      <p class="label muted">Product <span class="hl">Design</span>er · Belém, PA</p>
+      <p class="lead"><span class="hl">Design</span> de produto · <span class="hl">Design</span> systems · IA</p>
+      <a class="cta right" href="#">Ver cases <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cases">
+      <div class="fakeCard dark"><span class="label">01 · SEFA/PA</span><span class="num">−30%</span><span class="label">Busca Legislação</span></div>
+      <div class="fakeCard acc"><span class="label">02 · Antichaos</span><span class="num">48</span><span class="label">Design system agêntico</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms))
+  let run = 0 // cancela animações antigas ao trocar/rever
+
+  /* ── troca de proposta ── */
+  const buttons = document.querySelectorAll('[data-show]')
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.show)))
+  document.querySelectorAll('[data-replay]').forEach((b) => b.addEventListener('click', () => show(b.dataset.replay)))
+  function show(id) {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === id)))
+    ;['a', 'b', 'c'].forEach((k) => (document.getElementById(k).hidden = k !== id))
+    run++
+    ;({ a: playA, b: () => playGiant('giantB', 'rowB'), c: playC })[id]()
+  }
+
+  /* ── parallax genérico: elementos com data-depth seguem o mouse ── */
+  function parallax(container, items, strength = 1) {
+    if (reduced || !finePointer) return
+    container.addEventListener('pointermove', (e) => {
+      const r = container.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width - 0.5
+      const y = (e.clientY - r.top) / r.height - 0.5
+      items.forEach((el) => {
+        const d = Number(el.dataset.depth || 10) * strength
+        el.style.translate = `${(-x * d).toFixed(1)}px ${(-y * d).toFixed(1)}px`
+      })
+    })
+    container.addEventListener('pointerleave', () => items.forEach((el) => (el.style.translate = '0 0')))
+  }
+
+  /* ── A ── */
+  const board = document.getElementById('board')
+  const steps = [...document.querySelectorAll('#steps li')]
+  const setStep = (n) => {
+    board.dataset.step = n
+    steps.forEach((li, i) => (i + 1 === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')))
+  }
+  async function playA() {
+    const me = run
+    if (reduced) return setStep(4)
+    setStep(1); await wait(1100); if (me !== run) return
+    setStep(2); await wait(1100); if (me !== run) return
+    setStep(3); await wait(1000); if (me !== run) return
+    setStep(4)
+  }
+  board.querySelectorAll('[data-depth]').forEach((el) => (el.style.transition += ', translate .5s cubic-bezier(0.2,0,0,1)'))
+  parallax(board, [...board.querySelectorAll('[data-depth]')])
+
+  /* ── B/C: nome gigante ── */
+  function buildGiant(id) {
+    const h = document.getElementById(id)
+    h.innerHTML = ''
+    ;['IVAN', 'JANGOUX'].forEach((word) => {
+      const w = document.createElement('span')
+      w.className = 'w'
+      w.setAttribute('aria-hidden', 'true')
+      ;[...word].forEach((ch, i) => {
+        const outer = document.createElement('span')
+        outer.className = 'ch p'
+        outer.textContent = ch
+        outer.dataset.depth = String(4 + ((i * 7) % 5) * 3)
+        w.append(outer)
+      })
+      h.append(w)
+    })
+    return h
+  }
+  async function playGiant(id, rowId) {
+    const me = run
+    const h = buildGiant(id)
+    const row = document.getElementById(rowId)
+    row.classList.remove('in')
+    h.classList.remove('in')
+    const chars = [...h.querySelectorAll('.ch')]
+    chars.forEach((c, i) => (c.style.transitionDelay = reduced ? '0s' : `${i * 35}ms`))
+    void h.offsetWidth
+    h.classList.add('in')
+    row.classList.add('in')
+    await wait(900 + chars.length * 35)
+    if (me !== run) return
+    chars.forEach((c) => { c.style.transitionDelay = '0s'; c.style.transition = 'transform .9s var(--ease-enter), translate .5s var(--ease)' })
+    // ouvinte por seção, uma vez só; lê as letras atuais a cada movimento
+    const sec = h.closest('section')
+    if (!sec.dataset.px) { sec.dataset.px = '1'; parallax(sec, { forEach: (fn) => sec.querySelectorAll('.giant .ch').forEach(fn) }, 1.2) }
+  }
+
+  /* ── C: Ctrl+F que se digita sozinho ── */
+  let cVar = 'cursor'
+  document.querySelectorAll('[data-cvar]').forEach((b) => b.addEventListener('click', () => {
+    cVar = b.dataset.cvar
+    document.querySelectorAll('[data-cvar]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+    show('c')
+  }))
+
+  const wrapC = document.getElementById('cWrap')
+  const rel = (el) => { const a = el.getBoundingClientRect(), w = wrapC.getBoundingClientRect(); return { x: a.left - w.left, y: a.top - w.top, w: a.width, h: a.height } }
+
+  async function playC() {
+    const me = run
+    const hits = [...document.querySelectorAll('#rowC .hl')]
+    hits.forEach((h) => h.classList.remove('on', 'current'))
+    wrapC.querySelectorAll('[data-actor]').forEach((a) => a.classList.remove('in'))
+    playGiant('giantC', 'rowC')
+    await wait(1500); if (me !== run) return
+    await ({ cursor: actCursor, inspect: actInspect, ai: actAi })[cVar](me, hits)
+  }
+
+  /* Cursor multiplayer: entra pela direita, seleciona as palavras, deixa um recado */
+  async function actCursor(me, hits) {
+    const mp = wrapC.querySelector('.mp'), bubble = document.getElementById('mpBubble')
+    bubble.classList.remove('in')
+    const start = rel(document.getElementById('giantC'))
+    mp.style.transition = 'none'
+    mp.style.transform = `translate(${start.x + start.w * 0.92}px, ${start.y + start.h * 0.35}px)`
+    void mp.offsetWidth; mp.style.transition = ''
+    mp.classList.add('in')
+    for (const h of hits) {
+      const r = rel(h)
+      mp.style.transform = `translate(${r.x + r.w - 4}px, ${r.y + r.h * 0.6}px)`
+      await wait(650); if (me !== run) return
+      h.classList.add('on')
+      await wait(150)
+    }
+    bubble.classList.add('in')
+  }
+
+  /* Inspecionar: como o modo dev do Figma, medidas e tokens sobre o próprio hero */
+  async function actInspect(me, hits) {
+    const box = document.getElementById('insp')
+    box.innerHTML = ''
+    box.classList.add('in')
+    const g = document.getElementById('giantC'), lead = document.querySelector('#rowC .lead')
+    const add = (html) => { const t = document.createElement('div'); t.innerHTML = html; const el = t.firstElementChild; el.style.opacity = 0; box.append(el); requestAnimationFrame(() => (el.style.opacity = 1)); return el }
+    const r = rel(g)
+    add(`<div class="box" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px"></div>`)
+    await wait(250); if (me !== run) return
+    add(`<div class="spec" style="left:${r.x}px;top:${r.y - 26}px">h1 · League Gothic · ${Math.round(parseFloat(getComputedStyle(g).fontSize))}px · --color-text</div>`)
+    await wait(600); if (me !== run) return
+    const l = rel(lead)
+    add(`<div class="gap" style="left:${l.x + l.w / 2}px;top:${r.y + r.h}px;height:${l.y - (r.y + r.h)}px"><span>${Math.round(l.y - (r.y + r.h))}</span></div>`)
+    await wait(500); if (me !== run) return
+    add(`<div class="box" style="left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px"></div>`)
+    add(`<div class="spec" style="left:${l.x}px;top:${l.y + l.h + 6}px">p.lead · Archivo 500 · --text-body-lg</div>`)
+    for (const h of hits) { await wait(140); if (me !== run) return; h.classList.add('on') }
+  }
+
+  /* Prompt: alguém pergunta, a resposta marca as palavras */
+  async function actAi(me, hits) {
+    const ask = document.getElementById('aiAsk'), ans = document.getElementById('aiAns')
+    ask.textContent = ''; ask.classList.remove('done'); ans.classList.remove('in'); ans.innerHTML = ''
+    wrapC.querySelector('.ai').classList.add('in')
+    for (const ch of 'o que o Ivan faz?') { ask.textContent += ch; await wait(55); if (me !== run) return }
+    ask.classList.add('done')
+    ans.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'
+    ans.classList.add('in')
+    await wait(700); if (me !== run) return
+    ans.textContent = 'Design. De produto, de sistemas e com IA, em Belém.'
+    for (const h of hits) { await wait(160); if (me !== run) return; h.classList.add('on') }
+  }
+
+  playA()
+</script>
+</body>
+</html>
