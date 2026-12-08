@@ -94,9 +94,33 @@
   transition: background-color var(--motion-ui), color var(--motion-ui);
 }
 
-.card[data-active] .cta {
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
+.cta {
+  position: relative;
+}
+
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--button-ring-offset) * -1);
+  border-radius: calc(var(--radius-control) + var(--button-ring-offset));
+  border: var(--button-ring-width) solid var(--button-ring-color);
+  mask: conic-gradient(from 270deg, var(--color-text) var(--ring-sweep), transparent 0);
+  transition: --ring-sweep var(--motion-reveal);
+  pointer-events: none;
+}
+
+.card[data-active] .cta::after {
+  --ring-sweep: 360deg;
+}
+
+.card[data-active] .arrow {
+  transform: translateX(var(--space-stack-sm));
+}
+
+@property --ring-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
 }
 
 .arrow {
