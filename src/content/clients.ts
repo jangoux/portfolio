@@ -12,6 +12,6 @@ export const clients: readonly Client[] = [
   { name: 'FADESP · SEFA/PA' },
   { name: 'OdontoPrev' },
   { name: 'Paguru' },
-  { name: 'Encibra' },
+  { name: 'Encibra', logo: 'clients/encibra.svg' }, // site oficial (encibra.com.br)
   { name: '2GoBank' },
 ]
