@@ -1,0 +1,13 @@
+{
+  "titulo": "Destaques já levam 29% dos acessos aos atos, quase o mesmo que a busca",
+  "subtitulo": "Origem dos 14.322 acessos a atos, outubro a dezembro de 2026",
+  "fonte": "Relatório PostHog de out–dez de 2026",
+  "unidade": "%",
+  "nota": "Link direto reúne favoritos do navegador, atalhos e links colados. Outros caminhos somam categorias, Teams, portal da SEFA e outros sites.",
+  "itens": [
+    { "id": "link", "nome": "Link direto", "valor": 30.3, "destaque": false },
+    { "id": "destaques", "nome": "Destaques da home", "valor": 29.2, "destaque": true },
+    { "id": "busca", "nome": "Busca", "valor": 28.7, "destaque": false },
+    { "id": "outros", "nome": "Outros caminhos", "valor": 11.7, "destaque": false }
+  ]
+}

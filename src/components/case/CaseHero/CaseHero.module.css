@@ -45,3 +45,43 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.metrics {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  gap: var(--space-stack-md);
+  margin: 0 0 var(--space-stack-lg);
+  padding-bottom: var(--space-stack-lg);
+  border-bottom: var(--divider-strong);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-stack-sm);
+}
+
+.metricValue {
+  font-size: var(--text-heading-md-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-heading-tracking);
+  line-height: 1;
+}
+
+.metric:first-child .metricValue {
+  font-size: var(--text-heading-lg-size);
+}
+
+.metricLabel {
+  max-width: 18em;
+  font-size: var(--case-card-text-size);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 960px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

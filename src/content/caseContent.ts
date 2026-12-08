@@ -1,14 +1,24 @@
 import type { MDXContent } from 'mdx/types'
 import { DEFAULT_LOCALE, type Locale } from '../i18n/locales'
 
-/** Bloco de metadados no topo de cada `case.<idioma>.mdx`. */
+/** Bloco de metadados no topo de cada `case.<idioma>.mdx` (mesmo formato do case.md dos pacotes). */
+export interface CaseMetric {
+  valor: string
+  rotulo: string
+}
+
 export interface CaseFrontmatter {
-  title: string
-  summary?: string
-  client?: string
-  role?: string
-  team?: string
-  period?: string
+  id: string
+  titulo: string
+  subtitulo?: string
+  resumo?: string
+  cliente?: string
+  papel?: string
+  time_atual?: string
+  time_lancamento?: string
+  periodo?: string
+  ferramentas?: string[]
+  metricas_destaque?: CaseMetric[]
 }
 
 export interface CaseModule {

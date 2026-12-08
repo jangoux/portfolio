@@ -18,14 +18,15 @@ function CaseArticle({ source }: { source: CaseSource }) {
   const { t } = useTranslation()
   const { locale, locales } = useLocale()
   const { default: Content, frontmatter: fm } = use(source.module)
-  useDocumentTitle(`${fm.title} · ${t('meta.title')}`)
+  useDocumentTitle(`${fm.titulo} · ${t('meta.title')}`)
 
   const meta: CaseMetaItem[] = (
     [
-      ['client', fm.client],
-      ['role', fm.role],
-      ['team', fm.team],
-      ['period', fm.period],
+      ['client', fm.cliente],
+      ['role', fm.papel],
+      ['team', fm.time_atual],
+      ['period', fm.periodo],
+      ['tools', fm.ferramentas?.join(', ')],
     ] as const
   ).flatMap(([key, value]) => (value ? [{ label: t(`case.meta.${key}`), value }] : []))
 
@@ -38,7 +39,13 @@ function CaseArticle({ source }: { source: CaseSource }) {
           <p lang={locale}>{t('case.missingTranslation', { language })}</p>
         </Callout>
       )}
-      <CaseHero title={fm.title} summary={fm.summary} meta={meta} />
+      <CaseHero
+        title={fm.titulo}
+        summary={fm.resumo}
+        metrics={fm.metricas_destaque?.map((m) => ({ value: m.valor.replace('-', '\u2212'), label: m.rotulo }))}
+        metricsLabel={t('case.metrics')}
+        meta={meta}
+      />
       <Container width="narrow">
         <CaseBody>
           <MDXProvider components={mdxComponents}>

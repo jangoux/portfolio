@@ -1,0 +1,30 @@
+{
+  "titulo": "Volta ao site antigo cai 30% entre servidores e 42% entre externos",
+  "subtitulo": "% dos usuários da página inicial que clicaram em \"Acessar site antigo\", por mês de 2026",
+  "fonte": "Relatórios PostHog de ago–set e out–dez de 2026",
+  "unidade": "%",
+  "series": [
+    {
+      "id": "internos",
+      "nome": "Servidores",
+      "destaque": true,
+      "pontos": [
+        { "mes": "Ago", "valor": 15.2 },
+        { "mes": "Set", "valor": 15.9 },
+        { "mes": "Out", "valor": 12.0 },
+        { "mes": "Nov", "valor": 10.7 }
+      ]
+    },
+    {
+      "id": "externos",
+      "nome": "Externos",
+      "destaque": false,
+      "pontos": [
+        { "mes": "Ago", "valor": 4.8 },
+        { "mes": "Set", "valor": 4.8 },
+        { "mes": "Out", "valor": 2.9 },
+        { "mes": "Nov", "valor": 2.8 }
+      ]
+    }
+  ]
+}
