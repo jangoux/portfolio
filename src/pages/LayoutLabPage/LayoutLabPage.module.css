@@ -142,3 +142,32 @@
   .pair, .strip, .split, .splitReverse { grid-template-columns: 1fr; }
   .splitReverse .splitText { order: 0; }
 }
+
+/* ── D: A refinada ────────────────────── */
+/* Uma grade só: índice (3) | texto (6) | destaques (3). Nada além disso muda de lugar. */
+.d {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-inline-gap);
+}
+.dToc { grid-column: 1 / 3; }
+.dBody { grid-column: 3 / 13; display: flex; flex-direction: column; gap: var(--space-section); }
+.dSection { display: flex; flex-direction: column; gap: var(--space-stack-lg); scroll-margin-top: var(--space-stack-lg); }
+.dSection h2 { font-size: var(--text-heading-md-size); max-width: 16ch; }
+.dBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  column-gap: var(--space-stack-lg);
+  align-items: start;
+}
+.dText { max-width: 40em; }
+.dText > * + * { margin-top: var(--space-stack-md); }
+.dAside { padding-top: var(--space-stack-sm); border-top: var(--divider-strong); }
+.dWide { width: 100%; }
+
+@media (max-width: 900px) {
+  .d, .dBlock { grid-template-columns: 1fr; }
+  .dToc { display: none; }
+  .dBody { grid-column: 1 / -1; }
+  .dAside { margin-top: var(--space-stack-md); }
+}

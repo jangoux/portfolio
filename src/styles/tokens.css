@@ -205,6 +205,15 @@
   --divider-strong: 1px solid var(--color-border-strong);
 
   --case-card-text-size: 16px;
+
+  /* Gráficos e índice dos cases */
+  --chart-bg: var(--primitive-white);
+  --chart-bar-height: 32px;
+  --chart-bar-radius: var(--primitive-radius-2);
+  --chart-gap-xs: var(--primitive-space-1);
+  --chart-gap-sm: var(--primitive-space-2);
+  --chart-gap-md: var(--primitive-space-3);
+  --toc-top: var(--primitive-space-24);
   --case-card-radius-outer: var(--primitive-radius-7);
 
   --client-strip-name-size: 22px;

@@ -1,0 +1,31 @@
+.tip {
+  position: absolute;
+  z-index: 2;
+  translate: -50% calc(-100% - var(--chart-gap-md));
+  min-width: max-content;
+  max-width: 260px;
+  padding: var(--chart-gap-sm) var(--chart-gap-md);
+  border-radius: var(--radius-block);
+  background: var(--color-surface-inverse-strong);
+  color: var(--color-text-on-inverse);
+  font-size: var(--text-label-size);
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  translate: -50% 0;
+  border: 5px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--color-surface-inverse-strong);
+}
+
+.tip strong {
+  display: block;
+  font-size: var(--case-card-text-size);
+  font-weight: var(--font-weight-semibold);
+}

@@ -1,0 +1,35 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  padding: var(--space-stack-md);
+  border-radius: var(--radius-block);
+  background: var(--chart-bg);
+}
+
+.head { display: flex; flex-direction: column; gap: var(--chart-gap-xs); }
+.title { font-weight: var(--font-weight-semibold); font-size: var(--text-heading-sm-size); line-height: 1.25; }
+.sub, .foot { font-size: var(--text-label-size); color: var(--color-text-muted); }
+.foot { font-size: var(--case-card-text-size); }
+
+.plot { position: relative; }
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.grid { stroke: var(--color-border); stroke-width: 1; transition: stroke var(--motion-hover); }
+.grid[data-active] { stroke: var(--color-surface-accent); }
+.axis { fill: var(--color-text-muted); font-size: 12px; }
+
+.line { fill: none; stroke: var(--color-surface-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dot { fill: var(--chart-bg); stroke: var(--color-surface-accent); stroke-width: 2.5; transition: r var(--motion-hover); }
+.end { fill: var(--color-text-muted); font-size: 13px; }
+
+.series[data-highlight] .line { stroke: var(--color-surface-inverse); }
+.series[data-highlight] .dot { stroke: var(--color-surface-inverse); }
+.series[data-highlight] .end { fill: var(--color-text); font-weight: var(--font-weight-semibold); }
+
+.hits { position: absolute; inset-block: 0; display: flex; }
+.hit { flex: 1; outline-offset: -2px; border-radius: var(--radius-block); }
+/* centra cada faixa no seu mês: primeira e última pela metade */
+.hit:first-child, .hit:last-child { flex: 0.5; }
+
+.tipRow { display: block; }
