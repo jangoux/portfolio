@@ -4,7 +4,7 @@
   gap: 0.7em;
   padding: 1em 1.1em;
   border-radius: 0.8em;
-  background: var(--color-surface-accent);
+  background: var(--color-bg);
   color: var(--color-text);
 }
 
