@@ -190,8 +190,8 @@
   --button-fg: var(--color-text-on-inverse);
   --button-height: 44px;
   --button-radius: var(--radius-control);
-  --button-ring-offset: 5px;
-  --button-ring-width: 1.5px;
+  --button-ring-offset: 6px;
+  --button-ring-width: 3px;
   --button-ring-color: var(--color-text);
 
   --case-card-padding: var(--primitive-space-10);

@@ -1,24 +1,21 @@
-/* O hero ocupa a largura toda; a colagem fica no fundo e o texto por cima */
+/* Texto à esquerda, um recorte do trabalho à direita, sobre o bloco ardósia */
 .hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: min(82vh, 760px);
-  margin-top: calc(var(--header-height) * -1);
-  padding-top: var(--header-height);
-  overflow: hidden;
-}
-
-.intro {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-stack-lg);
-  max-width: 34em;
   padding-block: var(--space-section);
 }
 
-/* Nome e linha de atuação juntos, como um bloco só */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-section);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-lg);
+}
+
 .heading {
   display: flex;
   flex-direction: column;
@@ -35,6 +32,16 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.01em;
   color: var(--color-text-muted);
+}
+
+.art {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 420px) {

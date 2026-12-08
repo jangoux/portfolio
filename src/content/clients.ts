@@ -9,7 +9,8 @@ export interface Client {
 }
 
 export const clients: readonly Client[] = [
-  { name: 'FADESP · SEFA/PA' },
+  { name: 'FADESP' },
+  { name: 'SEFA/PA' },
   { name: 'OdontoPrev' },
   { name: 'Paguru' },
   { name: 'Encibra', logo: 'clients/encibra.svg' }, // site oficial (encibra.com.br)

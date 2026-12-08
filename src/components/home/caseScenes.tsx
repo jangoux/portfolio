@@ -79,3 +79,8 @@ export const heroPieces: readonly CollagePiece[] = [
   { id: 'compliance', node: complianceFront, x: 85, y: 70, width: 12, rotate: 4, depth: 0.9 },
   { id: 'test', node: testExtra, x: 87, y: 32, width: 12, rotate: -5, depth: 0.7 },
 ]
+
+/** Hero: um recorte só, juntando os dois cases (o MCP, a busca e o resultado de uso). */
+export function heroScene(active: boolean) {
+  return <CaseScene back={mcpBack} front={findFront} extra={trendExtra} tone="accent" active={active} />
+}
