@@ -1,0 +1,18 @@
+/* O traço é um fundo: cresce a partir da esquerda, encolhe em direção à direita */
+.link {
+  text-decoration: none;
+}
+
+.line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  transition: background-size var(--motion-ui);
+}
+
+.link:hover .line {
+  background-position: left bottom;
+  background-size: 100% 2px;
+}

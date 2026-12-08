@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 import { links, publicAsset } from '../../../content/links'
 import { useLocale } from '../../../hooks/useLocale'
+import { LinkUnderline } from '../../motion/LinkUnderline'
 import { Container } from '../../ui/Container'
 import { LanguageMenu } from '../../ui/LanguageMenu'
 import styles from './SiteHeader.module.css'
@@ -36,17 +37,17 @@ export function SiteHeader({ variant = 'solid' }: SiteHeaderProps) {
 
   const home = `/${locale}`
   const nav = [
-    { key: 'cases', node: <Link to={`${home}#cases`}>{t('nav.cases')}</Link> },
-    { key: 'about', node: <Link to={`${home}#about`}>{t('nav.about')}</Link> },
+    { key: 'cases', node: <LinkUnderline to={`${home}#cases`}>{t('nav.cases')}</LinkUnderline> },
+    { key: 'about', node: <LinkUnderline to={`${home}#about`}>{t('nav.about')}</LinkUnderline> },
     links.cv && {
       key: 'cv',
       node: (
-        <a href={publicAsset(links.cv)} target="_blank" rel="noreferrer">
+        <LinkUnderline href={publicAsset(links.cv)} target="_blank" rel="noreferrer">
           {t('nav.cv')}
-        </a>
+        </LinkUnderline>
       ),
     },
-    { key: 'contact', node: <Link to={`${home}#contact`}>{t('nav.contact')}</Link> },
+    { key: 'contact', node: <LinkUnderline to={`${home}#contact`}>{t('nav.contact')}</LinkUnderline> },
   ].filter((item) => !!item)
 
   const languageProps = {

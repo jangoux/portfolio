@@ -14,7 +14,16 @@
   text-decoration: none;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color var(--motion-hover), color var(--motion-hover), border-color var(--motion-hover);
+  position: relative;
+  transition: background-color var(--motion-hover), color var(--motion-hover), border-color var(--motion-hover),
+    transform var(--motion-hover), filter var(--motion-hover);
+}
+
+/* Hover: uma borda com folga dá a volta no botão, desenhada a partir da esquerda */
+@property --ring-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
 }
 
 .button[data-size='lg'] {
@@ -27,8 +36,25 @@
   color: var(--button-fg);
 }
 
-.button[data-variant='primary']:hover {
-  background: var(--color-surface-inverse);
+.button[data-variant='primary']::after,
+.button[data-variant='secondary']::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--button-ring-offset) * -1);
+  border-radius: calc(var(--button-radius) + var(--button-ring-offset));
+  border: var(--button-ring-width) solid var(--button-ring-color);
+  mask: conic-gradient(from 270deg, var(--color-text) var(--ring-sweep), transparent 0);
+  transition: --ring-sweep var(--motion-reveal);
+  pointer-events: none;
+}
+
+.button[data-variant='primary']:hover::after,
+.button[data-variant='secondary']:hover::after {
+  --ring-sweep: 360deg;
+}
+
+.button[data-variant='primary']:hover .arrow {
+  transform: translateX(var(--space-stack-sm));
 }
 
 .button[data-variant='secondary'] {
@@ -45,8 +71,14 @@
   padding-inline: 0;
 }
 
-.button[data-variant='ghost']:hover .arrow {
-  transform: translateX(var(--space-stack-sm));
+.button:hover .arrow {
+  transform: translateX(var(--motion-nudge));
+}
+
+/* Afunda 1px e escurece de leve ao apertar */
+.button:active:not(:disabled) {
+  transform: translateY(var(--motion-press));
+  filter: brightness(0.92);
 }
 
 .button:disabled {

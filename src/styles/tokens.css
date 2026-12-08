@@ -149,6 +149,8 @@
   --motion-enter: var(--primitive-duration-500) var(--primitive-ease-enter);
   --motion-exit: var(--primitive-duration-300) var(--primitive-ease-exit);
   --motion-reveal: var(--primitive-duration-800) var(--primitive-ease-enter);
+  --motion-nudge: var(--primitive-space-1);   /* seta do botão no hover */
+  --motion-press: 1px;                        /* botão afundando no :active */
 }
 
 @media (max-width: 720px) {
@@ -188,6 +190,9 @@
   --button-fg: var(--color-text-on-inverse);
   --button-height: 44px;
   --button-radius: var(--radius-control);
+  --button-ring-offset: 5px;
+  --button-ring-width: 1.5px;
+  --button-ring-color: var(--color-text);
 
   --case-card-padding: var(--primitive-space-10);
   --case-card-radius: var(--radius-block);
@@ -203,6 +208,57 @@
   --case-card-radius-outer: var(--primitive-radius-7);
 
   --client-strip-name-size: 22px;
+
+  /* Card de case: moldura + painel + etiqueta (CaseCard, CaseTag) */
+  --case-frame-bg: var(--color-surface);
+  --case-frame-bg-hover: var(--color-surface-hover);
+  --case-frame-padding: 14px;
+  --case-frame-padding-bottom: 52px;       /* espaço para a etiqueta sair pela borda */
+  --case-panel-radius: 18px;
+  --case-panel-min-height: 400px;
+  --case-panel-dark-bg: var(--color-surface-inverse);
+  --case-panel-dark-fg: var(--color-text-on-inverse);
+  --case-panel-dark-meta: var(--color-text-on-inverse-muted);
+  --case-panel-dark-number: var(--color-accent);
+  --case-panel-accent-bg: var(--color-surface-accent);
+  --case-panel-accent-fg: var(--color-text-on-accent);
+  --case-tag-bg: var(--color-surface-inverse-strong);
+  --case-tag-fg: var(--color-text-on-inverse);
+  --case-tag-muted: var(--color-text-on-inverse-muted);
+  --case-tag-radius: 16px;
+  --case-tag-title-size: 24px;
+  --case-tag-shadow: 0 12px 24px rgb(28 32 40 / 0.18);
+
+  /* Sobre em dois lados (AboutSide) e fotos (Photo) */
+  --about-side-title-size: 26px;
+  --about-photo-width: 380px;
+  --photo-radius: 28px;
+  --photo-placeholder-bg: var(--color-surface-accent);
+  --photo-placeholder-fg: var(--color-text-on-accent);
+  --photo-placeholder-inverse-bg: var(--color-surface-inverse);
+  --photo-placeholder-inverse-fg: var(--color-text-on-inverse-muted);
+
+  /* Contato em pílula (ContactCard) */
+  --contact-card-bg: var(--color-surface-inverse-strong);
+  --contact-card-fg: var(--color-text-on-inverse);
+  --contact-card-radius: 48px;
+  --contact-card-shadow: 0 16px 32px rgb(28 32 40 / 0.2);
+  --contact-card-title-size: 34px;
+  --contact-button-height: 56px;
+  --contact-button-size: 17px;
+  --contact-button-primary-bg: var(--color-bg);
+  --contact-button-primary-fg: var(--color-text);
+  --contact-button-bg: var(--color-surface-inverse-subtle);
+  --contact-button-fg: var(--color-text-on-inverse);
+  --contact-button-border: var(--color-text-muted);
+
+  /* Despedida (FarewellDoodle) */
+  --farewell-line: var(--color-surface-accent);
+  --farewell-line-width: 1.6;
+  --farewell-doodle-width: 300px;
+  --farewell-photo-width: 460px;
+  --farewell-photo-height: 220px;
+  --farewell-title-size: 26px;
 
   /* Ilustração: aparelhos flat */
   --device-phone-width: 190px;
@@ -250,5 +306,11 @@
     --device-gap: 16px;
     --mock-unit: 7px;
     --tetris-cell: 22px;
+    --case-panel-min-height: 340px;
+    --contact-card-radius: 32px;
+    --contact-card-title-size: 26px;
+    --about-photo-width: 100%;
+    --farewell-doodle-width: 200px;
+    --farewell-photo-height: 160px;
   }
 }

@@ -4,6 +4,7 @@ import { startGeoDetection } from '../i18n/geoSwitch'
 import { isLocale } from '../i18n/paths'
 import { useGeoLocaleSwitch } from '../hooks/useGeoLocaleSwitch'
 import { useLocaleSync } from '../hooks/useLocaleSync'
+import { LocaleFade } from '../components/motion/LocaleFade'
 import { CasePage } from '../pages/CasePage'
 import { HomePage } from '../pages/HomePage'
 import { NotFoundPage } from '../pages/NotFoundPage'
@@ -23,7 +24,11 @@ function LocaleLayout() {
 function KnownLocale({ locale }: { locale: Parameters<typeof useLocaleSync>[0] }) {
   useLocaleSync(locale)
   useGeoLocaleSwitch()
-  return <Outlet />
+  return (
+    <LocaleFade locale={locale}>
+      <Outlet />
+    </LocaleFade>
+  )
 }
 
 export function AppRoutes() {

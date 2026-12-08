@@ -4,6 +4,7 @@ import { CaseGrid } from '../../components/home/CaseGrid'
 import { ClientStrip } from '../../components/home/ClientStrip'
 import { ContactBlock, type ContactLink } from '../../components/home/ContactBlock'
 import { Hero } from '../../components/home/Hero'
+import { Reveal } from '../../components/motion/Reveal'
 import { PageLayout } from '../../components/layout/PageLayout'
 import { cases } from '../../content/cases'
 import { clients } from '../../content/clients'
@@ -32,19 +33,27 @@ export function HomePage() {
     <PageLayout header="overlay">
       <div className={styles.stack}>
         <Hero casesHref={`#${HOME_SECTIONS.cases}`} />
-        <ClientStrip title={t('home.clients.title')} clients={clients} />
-        <CaseGrid id={HOME_SECTIONS.cases} cases={cases} locale={locale} />
-        <About
-          id={HOME_SECTIONS.about}
-          title={t('home.about.title')}
-          paragraphs={t('home.about.paragraphs', { returnObjects: true })}
-        />
-        <ContactBlock
-          id={HOME_SECTIONS.contact}
-          title={t('home.contact.title')}
-          links={contactLinks}
-          newTabLabel={t('home.contact.newTab')}
-        />
+        <Reveal>
+          <ClientStrip title={t('home.clients.title')} clients={clients} />
+        </Reveal>
+        <Reveal>
+          <CaseGrid id={HOME_SECTIONS.cases} cases={cases} locale={locale} />
+        </Reveal>
+        <Reveal>
+          <About
+            id={HOME_SECTIONS.about}
+            title={t('home.about.title')}
+            paragraphs={t('home.about.paragraphs', { returnObjects: true })}
+          />
+        </Reveal>
+        <Reveal>
+          <ContactBlock
+            id={HOME_SECTIONS.contact}
+            title={t('home.contact.title')}
+            links={contactLinks}
+            newTabLabel={t('home.contact.newTab')}
+          />
+        </Reveal>
       </div>
     </PageLayout>
   )

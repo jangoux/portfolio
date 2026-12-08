@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { LinkUnderline } from '../../motion/LinkUnderline'
 import { Container } from '../../ui/Container'
 import { VisuallyHidden } from '../../ui/VisuallyHidden'
 import styles from './ContactBlock.module.css'
@@ -29,10 +30,10 @@ export function ContactBlock({ id, title, links, newTabLabel }: ContactBlockProp
         <ul role="list" className={styles.links}>
           {links.map((l) => (
             <li key={l.key}>
-              <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+              <LinkUnderline href={l.href} {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
                 {l.label}
                 {l.external && <VisuallyHidden> {newTabLabel}</VisuallyHidden>}
-              </a>
+              </LinkUnderline>
             </li>
           ))}
         </ul>
