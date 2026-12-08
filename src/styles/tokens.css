@@ -25,6 +25,15 @@
   --primitive-peach-200: #F0D0B0; /* pêssego */
   --primitive-white: #FFFFFF;
 
+  /* Paleta do produto Busca Legislação: só nas ilustrações desse case */
+  --primitive-busca-blue-700: #1F4FA0;
+  --primitive-busca-blue-100: #E3ECFA;
+  --primitive-busca-blue-50: #F3F6FB;
+  --primitive-busca-gray-200: #D5DBE5;
+  --primitive-busca-gray-600: #5B6472;
+  --primitive-busca-ink: #1E2633;
+  --primitive-busca-mark: #F7C948;
+
   /* Famílias */
   --primitive-font-archivo: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --primitive-font-league-gothic: 'League Gothic', 'Archivo Narrow', Impact, sans-serif;
@@ -221,6 +230,19 @@
   --tetris-piece: var(--color-accent);
   --tetris-ghost: var(--color-text-muted);
   --kbd-size: 32px;
+}
+
+/* Ilustrações do Busca Legislação, nas cores do próprio produto */
+:root {
+  --busca-surface: var(--primitive-white);
+  --busca-panel: var(--primitive-busca-blue-50);
+  --busca-primary: var(--primitive-busca-blue-700);
+  --busca-primary-soft: var(--primitive-busca-blue-100);
+  --busca-on-primary: var(--primitive-white);
+  --busca-border: var(--primitive-busca-gray-200);
+  --busca-text: var(--primitive-busca-ink);
+  --busca-muted: var(--primitive-busca-gray-600);
+  --busca-mark: var(--primitive-busca-mark);
 }
 
 /* Componentes que encolhem no celular (depois da camada 3 para valer) */

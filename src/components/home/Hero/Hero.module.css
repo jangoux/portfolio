@@ -21,6 +21,13 @@
 
 .title {
   font-size: var(--text-heading-lg-size);
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .title {
+    white-space: normal;
+  }
 }
 
 .lead {

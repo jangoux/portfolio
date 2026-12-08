@@ -60,3 +60,16 @@ export const complianceMock = {
   checks: ['Componente do design system', 'Tokens de cor', 'datatestId'],
   status: '✓ conforme',
 } as const
+
+/** Terceira peça do case 2: o QA usando o datatestId que saiu do design system. */
+export const testMock = {
+  file: 'QA · cadastro.spec.ts',
+  lines: ["getByTestId('btn-salvar')", '  .click()', "expect(toast).toBeVisible()"],
+  status: '✓ 12 testes passaram',
+} as const
+
+/** Terceira peça do case 1: o título do gráfico de volta ao site antigo (dados reais em dados/*.json). */
+export const trendMock = {
+  title: 'Volta ao site antigo · servidores',
+  delta: '\u221230%',
+} as const

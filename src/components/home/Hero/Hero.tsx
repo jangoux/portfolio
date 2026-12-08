@@ -21,9 +21,7 @@ export function Hero({ casesHref }: HeroProps) {
           <Label as="p" tone="muted">{t('home.hero.eyebrow')}</Label>
           <div className={styles.heading}>
             <h1 id="hero-title" className={styles.title}>
-              {t('home.hero.firstName')}
-              <br />
-              {t('home.hero.lastName')}
+              {t('home.hero.firstName')} {t('home.hero.lastName')}
             </h1>
             <p className={styles.lead}>{t('home.hero.lead')}</p>
           </div>

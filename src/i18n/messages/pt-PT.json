@@ -2,7 +2,7 @@
   "_review": "PENDENTE DE REVISÃO: tradução para português europeu feita sem revisão nativa. Rever com alguém de Portugal antes de publicar. (JSON não aceita comentários; esta chave não é usada pela interface.)",
   "meta": {
     "title": "Ivan Jangoux · Product Designer",
-    "description": "Portfólio de Ivan Jangoux, Product Designer e front-end em Belém, no Pará. Casos de sistemas públicos e design system.",
+    "description": "Portfólio de Ivan Jangoux, Product Designer em Belém, no Brasil. Casos de sistemas públicos e de design system.",
     "notFoundTitle": "Página não encontrada · Ivan Jangoux"
   },
   "a11y": {
@@ -28,7 +28,7 @@
       "eyebrow": "Product Designer · Belém, Brasil",
       "firstName": "Ivan",
       "lastName": "Jangoux",
-      "lead": "Design systems · IA · Front-end",
+      "lead": "Design de produto · Design systems · IA",
       "cta": "Ver casos",
       "illustrationAlt": "Dois ecrãs dos casos: a pesquisa do Busca Legislação no navegador e, à frente, o editor em que a IA consulta o design system Antichaos."
     },

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ivan Jangoux · Product Designer",
-    "description": "Portfolio of Ivan Jangoux, Product Designer and front-end developer based in Belém, Brazil. Case studies on public-sector systems and a design system.",
+    "description": "Portfolio of Ivan Jangoux, Product Designer based in Belém, Brazil. Case studies on public-sector systems and a design system.",
     "notFoundTitle": "Page not found · Ivan Jangoux"
   },
   "a11y": {
@@ -27,7 +27,7 @@
       "eyebrow": "Product Designer · Belém, Brazil",
       "firstName": "Ivan",
       "lastName": "Jangoux",
-      "lead": "Design systems · AI · Front-end",
+      "lead": "Product design · Design systems · AI",
       "cta": "See work",
       "illustrationAlt": "Two screens from the case studies: Busca Legislação search in the browser and, in front, the editor where AI queries the Antichaos design system."
     },

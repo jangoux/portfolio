@@ -5,7 +5,11 @@
   gap: var(--space-stack-md);
   padding: var(--space-stack-md);
   border-radius: var(--case-card-radius-outer);
-  transition: background-color var(--motion-ui);
+  transition: background-color var(--motion-ui), transform var(--motion-enter);
+}
+
+.card[data-active] {
+  transform: translateY(calc(var(--space-stack-sm) * -1));
 }
 
 .card[data-variant='dark'] {

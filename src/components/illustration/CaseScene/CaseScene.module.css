@@ -19,29 +19,41 @@
 }
 
 .back,
-.front {
+.front,
+.extra {
   position: absolute;
   transition: transform var(--motion-enter);
 }
 
 .back {
-  top: 8%;
-  left: 6%;
-  width: 78%;
+  top: 10%;
+  left: 5%;
+  width: 72%;
+}
+
+.extra {
+  top: 5%;
+  right: 4%;
+  width: 34%;
+  transform: rotate(2deg);
 }
 
 .front {
-  right: 5%;
-  bottom: -6%;
+  right: 7%;
+  bottom: -8%;
   width: 46%;
-  transform: rotate(0deg);
+  transform: rotate(-1deg);
 }
 
-/* Hover/foco no card: a peça da frente se solta e gira um pouco, o fundo recua */
-.scene[data-active] .front {
-  transform: translate(-2%, -6%) rotate(-3deg);
-}
-
+/* Hover/foco: as três peças se separam com vontade, a peça da frente salta */
 .scene[data-active] .back {
-  transform: translate(-1%, 1%) rotate(1deg) scale(0.98);
+  transform: translate(-3%, 3%) rotate(-2deg) scale(0.96);
+}
+
+.scene[data-active] .extra {
+  transform: translate(4%, -6%) rotate(6deg) scale(1.06);
+}
+
+.scene[data-active] .front {
+  transform: translate(-6%, -16%) rotate(-6deg) scale(1.08);
 }

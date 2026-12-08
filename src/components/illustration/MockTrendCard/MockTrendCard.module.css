@@ -1,0 +1,51 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 1em 1.1em;
+  border-radius: 0.8em;
+  background: var(--busca-surface);
+  color: var(--busca-text);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6em;
+}
+
+.title {
+  font-size: 0.8em;
+  font-weight: var(--font-weight-semibold);
+  color: var(--busca-muted);
+}
+
+.delta {
+  font-size: 1.6em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-heading-tracking);
+  color: var(--busca-primary);
+}
+
+.chart {
+  width: 100%;
+  height: 4.5em;
+  overflow: visible;
+}
+
+.chart polyline {
+  fill: none;
+  stroke: var(--busca-primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7em;
+  color: var(--busca-muted);
+}
