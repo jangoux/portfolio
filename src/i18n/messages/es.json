@@ -46,10 +46,10 @@
         "description": "Cómo medir el uso y diseñar a favor del Ctrl+F hizo que los funcionarios dejaran el sitio antiguo."
       },
       "antichaos": {
-        "kicker": "Design system",
+        "kicker": "Design system agéntico",
         "title": "Antichaos",
         "illustrationAlt": "Catálogo de componentes de Antichaos y, delante, el editor donde la IA consulta el design system y genera un botón conforme.",
-        "description": "Cómo un design system que la IA puede leer acabó con el mismo botón hecho de cuatro formas."
+        "description": "El design system dejó de ser cosa de diseñadores y se volvió real cuando empezó a servir a dev, QA, producto y a los agentes de IA que programan con el equipo."
       }
     },
     "about": {

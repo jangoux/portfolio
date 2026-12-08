@@ -46,10 +46,10 @@
         "description": "How measuring real use and designing for Ctrl+F got staff to let go of the old site."
       },
       "antichaos": {
-        "kicker": "Design system",
+        "kicker": "Agentic design system",
         "title": "Antichaos",
         "illustrationAlt": "Antichaos component catalog and, in front, the editor where AI queries the design system and generates a compliant button.",
-        "description": "How a design system AI can read put an end to the same button built four different ways."
+        "description": "The design system stopped being a designer thing and became real once it started serving dev, QA, product and the AI agents coding alongside the team."
       }
     },
     "about": {
