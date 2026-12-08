@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { CaseScene } from '../../illustration/CaseScene'
+import { ProductCollage } from '../../illustration/ProductCollage'
 import { Button } from '../../ui/Button'
 import { Container } from '../../ui/Container'
 import { Label } from '../../ui/Label'
-import { mcpBack, findFront } from '../caseScenes'
+import { VisuallyHidden } from '../../ui/VisuallyHidden'
+import { heroPieces } from '../caseScenes'
 import styles from './Hero.module.css'
 
 export interface HeroProps {
@@ -15,8 +16,10 @@ export function Hero({ casesHref }: HeroProps) {
   const { t } = useTranslation()
 
   return (
-    <Container>
-      <section className={styles.hero} aria-labelledby="hero-title">
+    <section className={styles.hero} aria-labelledby="hero-title">
+      <ProductCollage pieces={heroPieces} />
+      <VisuallyHidden>{t('home.hero.illustrationAlt')}</VisuallyHidden>
+      <Container>
         <div className={styles.intro}>
           <Label as="p" tone="muted">{t('home.hero.eyebrow')}</Label>
           <div className={styles.heading}>
@@ -29,11 +32,7 @@ export function Hero({ casesHref }: HeroProps) {
             <Button to={casesHref}>{t('home.hero.cta')}</Button>
           </div>
         </div>
-
-        <div className={styles.illustration} role="img" aria-label={t('home.hero.illustrationAlt')}>
-          <CaseScene back={mcpBack} front={findFront} />
-        </div>
-      </section>
-    </Container>
+      </Container>
+    </section>
   )
 }

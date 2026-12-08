@@ -1,15 +1,21 @@
+/* O hero ocupa a largura toda; a colagem fica no fundo e o texto por cima */
 .hero {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-stack-lg);
-  padding-block: var(--space-stack-lg) var(--space-stack-sm);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(82vh, 760px);
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: var(--header-height);
+  overflow: hidden;
 }
 
 .intro {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: var(--space-stack-lg);
+  max-width: 34em;
+  padding-block: var(--space-section);
 }
 
 /* Nome e linha de atuação juntos, como um bloco só */
@@ -24,12 +30,6 @@
   white-space: nowrap;
 }
 
-@media (max-width: 420px) {
-  .title {
-    white-space: normal;
-  }
-}
-
 .lead {
   font-size: var(--text-heading-sm-size);
   font-weight: var(--font-weight-medium);
@@ -37,14 +37,8 @@
   color: var(--color-text-muted);
 }
 
-.illustration {
-  align-self: center;
-}
-
-/* Celular e tablet: empilha */
-@media (max-width: 960px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: var(--space-stack-md) var(--space-stack-lg);
+@media (max-width: 420px) {
+  .title {
+    white-space: normal;
   }
 }

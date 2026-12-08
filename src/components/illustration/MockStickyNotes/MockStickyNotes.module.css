@@ -1,0 +1,35 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 1em;
+  border-radius: 0.8em;
+  background: var(--color-bg);
+}
+
+.label {
+  font-size: 0.75em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.note {
+  padding: 0.8em;
+  border-radius: 0.2em;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 0.9em;
+  line-height: 1.25;
+}
+
+.note[data-index='1'] {
+  margin-left: 1.2em;
+  transform: rotate(2deg);
+  background: var(--color-surface);
+}
+
+.note[data-index='2'] {
+  transform: rotate(-1.5deg);
+}

@@ -1,0 +1,62 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 1em;
+  border-radius: 0.8em;
+  background: var(--color-bg);
+}
+
+.label {
+  font-size: 0.75em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 0.8em;
+  border-radius: 0.4em;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.bar {
+  height: 0.8em;
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+}
+
+.bar[data-w='title'] { width: 50%; margin-inline: auto; }
+.bar[data-w='form'] { height: 2em; border-radius: 0.3em; }
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4em;
+}
+
+.row > span {
+  height: 1.6em;
+  border-radius: 0.3em;
+  background: var(--color-bg);
+}
+
+/* manchas de calor: pêssego forte no centro, sumindo nas bordas */
+.spot {
+  position: absolute;
+  width: 5em;
+  height: 5em;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+  mix-blend-mode: multiply;
+}
+
+.spot[data-spot='a'] { top: 1.2em; left: 10%; }
+.spot[data-spot='b'] { top: 1.6em; left: 45%; width: 4em; height: 4em; }
+.spot[data-spot='c'] { bottom: -1em; left: 5%; width: 6em; height: 6em; }

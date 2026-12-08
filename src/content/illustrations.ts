@@ -73,3 +73,25 @@ export const trendMock = {
   title: 'Volta ao site antigo · servidores',
   delta: '\u221230%',
 } as const
+
+/** Discovery: o que os usuários diziam (citações do case 1, sem nomes). */
+export const notesMock = {
+  label: 'Discovery',
+  notes: ['“Não conseguimos encontrar.”', '“Não sabemos usar a busca.”', '“Queria que fosse igual ao ChatGPT.”'],
+} as const
+
+/** Análise de uso: mapa de calor da home. */
+export const heatmapMock = {
+  label: 'Mapa de calor · home',
+} as const
+
+/** Arquitetura de informação em três níveis, como no discovery do case 1. */
+export const sitemapMock = {
+  label: 'Arquitetura de informação',
+  root: 'Atos',
+  branches: [
+    { name: 'Federal', leaves: ['Lei', 'Resolução'] },
+    { name: 'Estadual', leaves: ['Decreto', 'Portaria'] },
+    { name: 'CGIBS', leaves: ['Ato'] },
+  ],
+} as const

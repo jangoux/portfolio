@@ -1,0 +1,58 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8em;
+  padding: 1em;
+  border-radius: 0.8em;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.label {
+  align-self: flex-start;
+  font-size: 0.75em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.root,
+.node,
+.leaf {
+  padding: 0.4em 0.8em;
+  border-radius: 0.3em;
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.root {
+  background: var(--color-surface-inverse);
+  color: var(--color-text-on-inverse);
+  font-weight: var(--font-weight-semibold);
+}
+
+.branches {
+  display: flex;
+  gap: 0.6em;
+  padding-top: 0.8em;
+  border-top: 0.12em solid var(--color-surface-accent);
+}
+
+.branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.node {
+  background: var(--color-surface-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.leaf {
+  border: 0.1em solid var(--color-surface);
+  color: var(--color-text-muted);
+}

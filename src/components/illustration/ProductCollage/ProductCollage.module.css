@@ -1,0 +1,32 @@
+.collage {
+  container-type: inline-size;
+  position: absolute;
+  inset: var(--header-height) 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* some sob o texto à esquerda, aparece inteira à direita */
+  mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.18) 30%, rgb(0 0 0 / 0.85) 58%, black 75%);
+}
+
+/* 1em das telas = 0.78% da largura do hero */
+.stage {
+  position: absolute;
+  inset: 0;
+  font-size: 0.78cqi;
+}
+
+.piece {
+  position: absolute;
+  will-change: transform;
+}
+
+@media (max-width: 720px) {
+  .collage {
+    mask-image: none;
+    opacity: 0.22;
+  }
+
+  .stage {
+    font-size: 1.6cqi;
+  }
+}
