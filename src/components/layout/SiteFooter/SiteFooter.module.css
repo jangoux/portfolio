@@ -1,0 +1,17 @@
+.footer {
+  border-top: var(--divider);
+  padding-block: var(--space-stack-lg);
+  font-size: var(--text-label-size);
+  letter-spacing: 0.02em;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-stack-sm) var(--space-inline-gap);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}

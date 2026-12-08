@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Ivan Jangoux · Product Designer",
+    "description": "Portfólio de Ivan Jangoux, Product Designer e front-end em Belém, PA. Cases de sistemas públicos e design system.",
+    "notFoundTitle": "Página não encontrada · Ivan Jangoux"
+  },
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo",
+    "mainNav": "Principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "home": "Ivan Jangoux, página inicial"
+  },
+  "nav": {
+    "cases": "Cases",
+    "about": "Sobre",
+    "cv": "CV",
+    "contact": "Contato"
+  },
+  "language": {
+    "label": "Idioma",
+    "change": "Mudar idioma. Atual: {{language}}",
+    "geoNotice": "O idioma é sugerido pela sua localização aproximada."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Product Designer · Belém, PA",
+      "firstName": "Ivan",
+      "lastName": "Jangoux",
+      "lead": "Design systems · IA · Front-end",
+      "cta": "Ver cases",
+      "illustrationAlt": "Duas telas dos cases: a busca do Busca Legislação no navegador e, na frente, o editor em que a IA consulta o design system Antichaos."
+    },
+    "clients": {
+      "title": "Já colaborei com"
+    },
+    "cases": {
+      "title": "Cases selecionados",
+      "counter": "{{current}} — {{total}}",
+      "ongoing": "{{start}} — hoje",
+      "cta": "Ver case",
+      "busca-legislacao": {
+        "kicker": "SEFA/PA",
+        "title": "Busca Legislação",
+        "highlight": "na volta ao site antigo entre servidores, em quatro meses de medição.",
+        "illustrationAlt": "Tela inicial do Busca Legislação, com formulário de busca e categorias, e o Ctrl+F do site destacando o termo “Estadual” nos resultados."
+      },
+      "antichaos": {
+        "kicker": "Design system",
+        "title": "Antichaos",
+        "highlight": "de legibilidade para agentes de IA, contra 40% antes. Acabou o mesmo botão feito de quatro jeitos diferentes.",
+        "illustrationAlt": "Catálogo de componentes do Antichaos e, na frente, o editor em que a IA consulta o design system e gera um botão conforme."
+      }
+    },
+    "about": {
+      "title": "Sobre mim",
+      "paragraphs": [
+        "Natural do Pará, comecei minha jornada em UX e UI Design em 2020. Porém, minha história com tecnologia começa já quando criança, vendo meu pai brincar com a linguagem de programação Basic. Sou graduado em Ciência da Computação, porém o mundo dá voltas e, assim que saí da faculdade, virei Produtor Musical, profissão que exerci por cerca de 15 anos.",
+        "Além da tecnologia e da música, sou pai de gato, apaixonado por aviação, games e basquete, bem como viajar para estar perto de minhas filhas, de 15 e 17 anos, que moram a 7 mil km, do outro lado do Atlântico."
+      ]
+    },
+    "contact": {
+      "title": "Vamos conversar",
+      "email": "E-mail",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "newTab": "(abre em nova aba)"
+    }
+  },
+  "case": {
+    "missingTranslation": "Este case ainda não está disponível em {{language}}. Você está lendo a versão em português do Brasil.",
+    "backToCases": "Voltar aos cases",
+    "meta": {
+      "client": "Cliente",
+      "role": "Papel",
+      "team": "Time",
+      "period": "Período"
+    },
+    "notFound": "Não encontramos esse case."
+  },
+  "footer": {
+    "rights": "© {{year}} Ivan Jangoux",
+    "builtWith": "Feito com React, sem template."
+  },
+  "notFound": {
+    "eyebrow": "Erro 404 · Página não encontrada",
+    "titleLine1": "Essa página",
+    "titleLine2": "não encaixou.",
+    "lead": "O endereço que você buscou não existe ou mudou de lugar. Mas já que você está aqui: falta uma peça para fechar as duas linhas.",
+    "keys": {
+      "move": "mover",
+      "rotate": "girar",
+      "drop": "descer"
+    },
+    "hint": "Feche uma linha e o caminho de volta aparece. No celular, toque e arraste.",
+    "success": "Boa! Agora sim, encaixou.",
+    "home": "Voltar para a home",
+    "cases": "Ver cases",
+    "game": {
+      "label": "Mini Tetris. Use as setas para jogar quando o tabuleiro estiver em foco.",
+      "score": "Pontos",
+      "lines": "Linhas",
+      "next": "Próxima"
+    }
+  }
+}

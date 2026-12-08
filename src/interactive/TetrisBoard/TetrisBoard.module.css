@@ -1,0 +1,90 @@
+.game {
+  --tetris-preview-cell: calc(var(--tetris-cell) * 0.73);
+  display: flex;
+  gap: var(--space-stack-md);
+  align-items: flex-start;
+  padding: var(--space-stack-md);
+  background: var(--color-surface-accent);
+  border-radius: var(--radius-block);
+  color: var(--color-text-on-accent);
+}
+
+.well {
+  display: grid;
+  grid-template-columns: repeat(12, var(--tetris-cell));
+  grid-template-rows: repeat(16, var(--tetris-cell));
+  flex: none;
+  overflow: hidden;
+  background-color: var(--tetris-well-bg);
+  background-image:
+    linear-gradient(var(--tetris-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tetris-grid-line) 1px, transparent 1px);
+  background-size: var(--tetris-cell) var(--tetris-cell);
+  border-radius: var(--radius-block);
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.well:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+.cell {
+  margin: 1px;
+  border-radius: var(--tetris-block-radius);
+}
+
+.cell[data-kind='ink'] { background: var(--tetris-ink); }
+.cell[data-kind='base'] { background: var(--tetris-base); }
+.cell[data-kind='piece'] { background: var(--tetris-piece); }
+.cell[data-kind='ghost'] { border: 1.5px dashed var(--tetris-ghost); }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  min-width: calc(var(--tetris-cell) * 4);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-stack-sm) / 2);
+}
+
+/* League Gothic nos números, como nos cards */
+.number {
+  font-family: var(--font-display);
+  font-size: var(--text-display-title-size);
+  line-height: 0.9;
+}
+
+.next {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--space-stack-sm);
+}
+
+.next > span {
+  height: var(--tetris-preview-cell);
+}
+
+.next > span[data-filled] {
+  background: var(--tetris-piece);
+  border-radius: var(--tetris-block-radius);
+}
+
+@media (max-width: 720px) {
+  .game {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .panel {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+}

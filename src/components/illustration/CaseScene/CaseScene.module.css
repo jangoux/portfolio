@@ -1,0 +1,46 @@
+.scene {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-block);
+}
+
+.scene[data-tone='accent'] { background: var(--color-surface-accent); }
+.scene[data-tone='inverse'] { background: var(--color-surface-inverse); }
+
+/* 1em de todas as telas = 1.45% da largura do bloco */
+.stage {
+  position: absolute;
+  inset: 0;
+  font-size: 1.45cqi;
+  pointer-events: none;
+}
+
+.back,
+.front {
+  position: absolute;
+  transition: transform var(--motion-enter);
+}
+
+.back {
+  top: 8%;
+  left: 6%;
+  width: 78%;
+}
+
+.front {
+  right: 5%;
+  bottom: -6%;
+  width: 46%;
+  transform: rotate(0deg);
+}
+
+/* Hover/foco no card: a peça da frente se solta e gira um pouco, o fundo recua */
+.scene[data-active] .front {
+  transform: translate(-2%, -6%) rotate(-3deg);
+}
+
+.scene[data-active] .back {
+  transform: translate(-1%, 1%) rotate(1deg) scale(0.98);
+}

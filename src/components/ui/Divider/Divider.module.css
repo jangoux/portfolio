@@ -1,0 +1,17 @@
+.divider {
+  border: 0;
+  flex-shrink: 0;
+}
+
+.divider[data-orientation='horizontal'] {
+  width: 100%;
+  border-top: var(--divider);
+}
+
+.divider[data-orientation='vertical'] {
+  align-self: stretch;
+  border-left: var(--divider);
+}
+
+.divider[data-tone='strong'][data-orientation='horizontal'] { border-top: var(--divider-strong); }
+.divider[data-tone='strong'][data-orientation='vertical'] { border-left: var(--divider-strong); }

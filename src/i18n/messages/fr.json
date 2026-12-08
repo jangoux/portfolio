@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Ivan Jangoux · Product Designer",
+    "description": "Portfolio d’Ivan Jangoux, Product Designer et développeur front-end à Belém, au Brésil. Études de cas sur des systèmes publics et un design system.",
+    "notFoundTitle": "Page introuvable · Ivan Jangoux"
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu",
+    "mainNav": "Principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "home": "Ivan Jangoux, page d’accueil"
+  },
+  "nav": {
+    "cases": "Projets",
+    "about": "À propos",
+    "cv": "CV",
+    "contact": "Contact"
+  },
+  "language": {
+    "label": "Langue",
+    "change": "Changer de langue. Actuelle : {{language}}",
+    "geoNotice": "La langue est suggérée d’après votre position approximative."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Product Designer · Belém, Brésil",
+      "firstName": "Ivan",
+      "lastName": "Jangoux",
+      "lead": "Design systems · IA · Front-end",
+      "cta": "Voir les projets",
+      "illustrationAlt": "Deux écrans des projets : la recherche de Busca Legislação dans le navigateur et, au premier plan, l’éditeur où l’IA consulte le design system Antichaos."
+    },
+    "clients": {
+      "title": "J’ai collaboré avec"
+    },
+    "cases": {
+      "title": "Projets choisis",
+      "counter": "{{current}} — {{total}}",
+      "ongoing": "{{start}} — aujourd’hui",
+      "cta": "Voir le projet",
+      "busca-legislacao": {
+        "kicker": "SEFA/PA",
+        "title": "Busca Legislação",
+        "highlight": "de retours vers l’ancien site chez les agents, sur quatre mois de mesure.",
+        "illustrationAlt": "Écran d’accueil de Busca Legislação, avec le formulaire de recherche et les catégories, et le Ctrl+F du site qui surligne « Estadual » dans les résultats."
+      },
+      "antichaos": {
+        "kicker": "Design system",
+        "title": "Antichaos",
+        "highlight": "de lisibilité pour les agents IA, contre 40 % avant. Fini le même bouton construit de quatre façons différentes.",
+        "illustrationAlt": "Catalogue de composants d’Antichaos et, au premier plan, l’éditeur où l’IA consulte le design system et génère un bouton conforme."
+      }
+    },
+    "about": {
+      "title": "À propos",
+      "paragraphs": [
+        "Originaire du Pará, dans le nord du Brésil, j’ai commencé mon parcours en design UX et UI en 2020. Mais mon histoire avec la technologie remonte à l’enfance, quand je regardais mon père s’amuser avec le langage de programmation Basic. Je suis diplômé en informatique, mais la vie fait des détours : à la sortie de l’université, je suis devenu producteur de musique, un métier que j’ai exercé pendant une quinzaine d’années.",
+        "En dehors de la technologie et de la musique, j’ai un chat et je suis passionné d’aviation, de jeux vidéo et de basket, sans oublier les voyages pour retrouver mes filles, âgées de 15 et 17 ans, qui vivent à 7 000 km, de l’autre côté de l’Atlantique."
+      ]
+    },
+    "contact": {
+      "title": "Discutons",
+      "email": "E-mail",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "newTab": "(s’ouvre dans un nouvel onglet)"
+    }
+  },
+  "case": {
+    "missingTranslation": "Ce projet n’est pas encore disponible en {{language}}. Vous lisez la version en portugais du Brésil.",
+    "backToCases": "Retour aux projets",
+    "meta": {
+      "client": "Client",
+      "role": "Rôle",
+      "team": "Équipe",
+      "period": "Période"
+    },
+    "notFound": "Nous n’avons pas trouvé ce projet."
+  },
+  "footer": {
+    "rights": "© {{year}} Ivan Jangoux",
+    "builtWith": "Fait avec React, sans template."
+  },
+  "notFound": {
+    "eyebrow": "Erreur 404 · Page introuvable",
+    "titleLine1": "Cette page",
+    "titleLine2": "ne s’emboîte pas.",
+    "lead": "L’adresse que vous cherchiez n’existe pas ou a changé de place. Mais puisque vous êtes là : il manque une pièce pour compléter les deux lignes.",
+    "keys": {
+      "move": "déplacer",
+      "rotate": "tourner",
+      "drop": "descendre"
+    },
+    "hint": "Complétez une ligne et le chemin du retour apparaît. Sur mobile, touchez et glissez.",
+    "success": "Bravo ! Cette fois, ça s’emboîte.",
+    "home": "Retour à l’accueil",
+    "cases": "Voir les projets",
+    "game": {
+      "label": "Mini Tetris. Utilisez les flèches pour jouer quand le plateau a le focus.",
+      "score": "Points",
+      "lines": "Lignes",
+      "next": "Suivante"
+    }
+  }
+}

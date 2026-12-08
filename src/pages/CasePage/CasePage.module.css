@@ -1,0 +1,8 @@
+.back {
+  padding-top: var(--space-stack-md);
+}
+
+.missing {
+  padding-block: var(--space-section);
+  font-size: var(--text-body-lg-size);
+}

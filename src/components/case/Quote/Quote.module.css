@@ -1,0 +1,27 @@
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+  margin-block: var(--space-stack-lg);
+  padding-left: var(--space-stack-md);
+  border-left: 3px solid var(--color-accent);
+}
+
+.text {
+  font-size: var(--text-heading-sm-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.text > * + * {
+  margin-top: var(--space-stack-sm);
+}
+
+.cite {
+  font-size: var(--text-label-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}

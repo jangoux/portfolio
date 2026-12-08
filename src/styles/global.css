@@ -1,0 +1,77 @@
+/* Base global: tipografia, links, foco e seleção. Só tokens semânticos. */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-heading-tracking);
+  line-height: var(--text-heading-line);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-semibold);
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--motion-hover);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Foco visível só para teclado, com anel que funciona em fundo claro e escuro */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+/* Alvos de foco programático (seção da âncora, <main>): o leitor de tela anuncia, sem anel na tela */
+[tabindex='-1']:focus {
+  outline: none;
+}

@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Ivan Jangoux · Product Designer",
+    "description": "Portfolio of Ivan Jangoux, Product Designer and front-end developer based in Belém, Brazil. Case studies on public-sector systems and a design system.",
+    "notFoundTitle": "Page not found · Ivan Jangoux"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "home": "Ivan Jangoux, home page"
+  },
+  "nav": {
+    "cases": "Work",
+    "about": "About",
+    "cv": "CV",
+    "contact": "Contact"
+  },
+  "language": {
+    "label": "Language",
+    "change": "Change language. Current: {{language}}",
+    "geoNotice": "The language is suggested based on your approximate location."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Product Designer · Belém, Brazil",
+      "firstName": "Ivan",
+      "lastName": "Jangoux",
+      "lead": "Design systems · AI · Front-end",
+      "cta": "See work",
+      "illustrationAlt": "Two screens from the case studies: Busca Legislação search in the browser and, in front, the editor where AI queries the Antichaos design system."
+    },
+    "clients": {
+      "title": "I've worked with"
+    },
+    "cases": {
+      "title": "Selected work",
+      "counter": "{{current}} — {{total}}",
+      "ongoing": "{{start}} — present",
+      "cta": "See case",
+      "busca-legislacao": {
+        "kicker": "SEFA/PA",
+        "title": "Busca Legislação",
+        "highlight": "fewer staff going back to the old site, over four months of tracking.",
+        "illustrationAlt": "Busca Legislação home screen, with the search form and categories, and the site's own Ctrl+F highlighting “Estadual” in the results."
+      },
+      "antichaos": {
+        "kicker": "Design system",
+        "title": "Antichaos",
+        "highlight": "AI-agent readability, up from 40%. No more of the same button built four different ways.",
+        "illustrationAlt": "Antichaos component catalog and, in front, the editor where AI queries the design system and generates a compliant button."
+      }
+    },
+    "about": {
+      "title": "About me",
+      "paragraphs": [
+        "Born in Pará, in northern Brazil, I started my journey in UX and UI design in 2020. But my story with technology goes back to childhood, watching my dad play around with the BASIC programming language. I have a degree in Computer Science, but life takes turns: right after college I became a music producer, a job I did for about 15 years.",
+        "Beyond technology and music, I'm a cat dad who loves aviation, games and basketball, and travelling to be close to my daughters, aged 15 and 17, who live 7,000 km away on the other side of the Atlantic."
+      ]
+    },
+    "contact": {
+      "title": "Let's talk",
+      "email": "Email",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "newTab": "(opens in a new tab)"
+    }
+  },
+  "case": {
+    "missingTranslation": "This case study isn't available in {{language}} yet. You're reading the Brazilian Portuguese version.",
+    "backToCases": "Back to work",
+    "meta": {
+      "client": "Client",
+      "role": "Role",
+      "team": "Team",
+      "period": "Timeline"
+    },
+    "notFound": "We couldn't find this case study."
+  },
+  "footer": {
+    "rights": "© {{year}} Ivan Jangoux",
+    "builtWith": "Built with React, no template."
+  },
+  "notFound": {
+    "eyebrow": "Error 404 · Page not found",
+    "titleLine1": "This page",
+    "titleLine2": "didn't fit.",
+    "lead": "The address you were looking for doesn't exist or has moved. But since you're here: one piece is missing to clear the last two lines.",
+    "keys": {
+      "move": "move",
+      "rotate": "rotate",
+      "drop": "drop"
+    },
+    "hint": "Clear a line and the way back shows up. On your phone, tap and swipe.",
+    "success": "Nice! Now it fits.",
+    "home": "Back to home",
+    "cases": "See work",
+    "game": {
+      "label": "Mini Tetris. Use the arrow keys to play while the board is focused.",
+      "score": "Score",
+      "lines": "Lines",
+      "next": "Next"
+    }
+  }
+}

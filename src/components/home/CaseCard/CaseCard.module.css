@@ -1,0 +1,149 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  padding: var(--space-stack-md);
+  border-radius: var(--case-card-radius-outer);
+  transition: background-color var(--motion-ui);
+}
+
+.card[data-variant='dark'] {
+  background: var(--case-card-dark-bg);
+  color: var(--case-card-dark-fg);
+  --color-focus-ring: var(--color-focus-ring-on-inverse);
+}
+
+.card[data-variant='accent'] {
+  background: var(--case-card-light-bg);
+  color: var(--case-card-light-fg);
+}
+
+/* Hover/foco: o card clareia, a ilustração se mexe e o botão inverte */
+.card[data-variant='dark'][data-active] { background: var(--case-card-dark-bg-hover); }
+.card[data-variant='accent'][data-active] { background: var(--case-card-light-bg-hover); }
+
+.visual {
+  border-radius: var(--radius-block);
+  overflow: hidden;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  padding: var(--space-stack-sm) calc(var(--space-stack-md) - var(--space-stack-sm)) 0;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-stack-md);
+  font-size: var(--text-label-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+}
+
+.card[data-variant='dark'] .meta { color: var(--color-text-on-inverse-muted); }
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-stack-sm) var(--space-stack-md);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: var(--case-card-number-size);
+  line-height: var(--text-display-line);
+  letter-spacing: 0;
+}
+
+.card[data-variant='dark'] .number { color: var(--case-card-dark-number); }
+.card[data-variant='accent'] .number { color: var(--case-card-accent-number); }
+
+.description {
+  flex: 1 1 14em;
+  max-width: 22em;
+  padding-bottom: var(--space-stack-sm);
+  font-size: var(--case-card-text-size);
+  line-height: 1.5;
+}
+
+.card[data-variant='dark'] .description { color: var(--color-surface); }
+
+.title {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-display-title-size);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* O link cobre o card inteiro; o anel de foco aparece no card */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--case-card-radius-outer);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+/* Botão largo que inverte no hover */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-stack-sm);
+  min-height: calc(var(--button-height) + var(--space-stack-sm));
+  border-radius: var(--radius-control);
+  font-size: var(--text-label-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  transition: background-color var(--motion-ui), color var(--motion-ui), border-color var(--motion-ui);
+}
+
+.card[data-variant='dark'] .cta {
+  background: var(--color-surface-inverse-subtle);
+}
+
+.card[data-variant='dark'][data-active] .cta {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.card[data-variant='accent'] .cta {
+  border: 1.5px solid var(--color-text);
+}
+
+.card[data-variant='accent'][data-active] .cta {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--motion-ui);
+}
+
+.card[data-active] .arrow {
+  transform: translateX(var(--space-stack-sm));
+}

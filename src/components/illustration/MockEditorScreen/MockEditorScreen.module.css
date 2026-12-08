@@ -1,0 +1,64 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  height: 100%;
+  padding: 1em 1.2em 1.2em;
+  background: var(--color-surface-inverse);
+  color: var(--color-text-on-inverse);
+}
+
+.tool {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.8em;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-inverse-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+
+.toolDot {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.code {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  line-height: 1.35;
+  white-space: pre;
+}
+
+.line {
+  display: block;
+}
+
+.gutter {
+  display: inline-block;
+  width: 1.8em;
+  color: var(--color-text-on-inverse-muted);
+  opacity: 0.6;
+}
+
+.code [data-token='value'] {
+  color: var(--color-accent);
+}
+
+.check {
+  align-self: flex-start;
+  padding: 0.35em 0.8em;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 0.8em;
+  font-weight: var(--font-weight-semibold);
+}

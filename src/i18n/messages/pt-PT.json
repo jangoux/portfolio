@@ -1,0 +1,107 @@
+{
+  "_review": "PENDENTE DE REVISÃO: tradução para português europeu feita sem revisão nativa. Rever com alguém de Portugal antes de publicar. (JSON não aceita comentários; esta chave não é usada pela interface.)",
+  "meta": {
+    "title": "Ivan Jangoux · Product Designer",
+    "description": "Portfólio de Ivan Jangoux, Product Designer e front-end em Belém, no Pará. Casos de sistemas públicos e design system.",
+    "notFoundTitle": "Página não encontrada · Ivan Jangoux"
+  },
+  "a11y": {
+    "skipToContent": "Saltar para o conteúdo",
+    "mainNav": "Principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "home": "Ivan Jangoux, página inicial"
+  },
+  "nav": {
+    "cases": "Casos",
+    "about": "Sobre",
+    "cv": "CV",
+    "contact": "Contacto"
+  },
+  "language": {
+    "label": "Idioma",
+    "change": "Mudar idioma. Atual: {{language}}",
+    "geoNotice": "O idioma é sugerido pela sua localização aproximada."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Product Designer · Belém, Brasil",
+      "firstName": "Ivan",
+      "lastName": "Jangoux",
+      "lead": "Design systems · IA · Front-end",
+      "cta": "Ver casos",
+      "illustrationAlt": "Dois ecrãs dos casos: a pesquisa do Busca Legislação no navegador e, à frente, o editor em que a IA consulta o design system Antichaos."
+    },
+    "clients": {
+      "title": "Já colaborei com"
+    },
+    "cases": {
+      "title": "Casos selecionados",
+      "counter": "{{current}} — {{total}}",
+      "ongoing": "{{start}} — presente",
+      "cta": "Ver caso",
+      "busca-legislacao": {
+        "kicker": "SEFA/PA",
+        "title": "Busca Legislação",
+        "highlight": "no regresso ao site antigo entre funcionários, em quatro meses de medição.",
+        "illustrationAlt": "Ecrã inicial do Busca Legislação, com formulário de pesquisa e categorias, e o Ctrl+F do site a destacar o termo “Estadual” nos resultados."
+      },
+      "antichaos": {
+        "kicker": "Design system",
+        "title": "Antichaos",
+        "highlight": "de legibilidade para agentes de IA, face a 40% antes. Acabou o mesmo botão feito de quatro formas diferentes.",
+        "illustrationAlt": "Catálogo de componentes do Antichaos e, à frente, o editor em que a IA consulta o design system e gera um botão conforme."
+      }
+    },
+    "about": {
+      "title": "Sobre mim",
+      "paragraphs": [
+        "Natural do Pará, no Brasil, comecei o meu percurso em UX e UI Design em 2020. Mas a minha história com a tecnologia começa ainda em criança, a ver o meu pai brincar com a linguagem de programação Basic. Sou licenciado em Ciência da Computação, mas o mundo dá voltas e, mal saí da faculdade, tornei-me Produtor Musical, profissão que exerci durante cerca de 15 anos.",
+        "Para além da tecnologia e da música, tenho um gato e sou apaixonado por aviação, videojogos e basquetebol, e também por viajar para estar perto das minhas filhas, de 15 e 17 anos, que vivem a 7 mil km, do outro lado do Atlântico."
+      ]
+    },
+    "contact": {
+      "title": "Vamos conversar",
+      "email": "E-mail",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "newTab": "(abre num novo separador)"
+    }
+  },
+  "case": {
+    "missingTranslation": "Este caso ainda não está disponível em {{language}}. Está a ler a versão em português do Brasil.",
+    "backToCases": "Voltar aos casos",
+    "meta": {
+      "client": "Cliente",
+      "role": "Função",
+      "team": "Equipa",
+      "period": "Período"
+    },
+    "notFound": "Não encontrámos este caso."
+  },
+  "footer": {
+    "rights": "© {{year}} Ivan Jangoux",
+    "builtWith": "Feito em React, sem modelo pronto."
+  },
+  "notFound": {
+    "eyebrow": "Erro 404 · Página não encontrada",
+    "titleLine1": "Esta página",
+    "titleLine2": "não encaixou.",
+    "lead": "O endereço que procurou não existe ou mudou de sítio. Mas, já que está aqui: falta uma peça para fechar as duas linhas.",
+    "keys": {
+      "move": "mover",
+      "rotate": "rodar",
+      "drop": "descer"
+    },
+    "hint": "Feche uma linha e o caminho de volta aparece. No telemóvel, toque e arraste.",
+    "success": "Boa! Agora sim, encaixou.",
+    "home": "Voltar à página inicial",
+    "cases": "Ver casos",
+    "game": {
+      "label": "Mini Tetris. Use as setas para jogar quando o tabuleiro estiver em foco.",
+      "score": "Pontos",
+      "lines": "Linhas",
+      "next": "Seguinte"
+    }
+  }
+}

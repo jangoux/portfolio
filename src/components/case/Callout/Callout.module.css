@@ -1,0 +1,25 @@
+.callout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+  margin-block: var(--space-stack-md);
+  padding: var(--space-stack-md);
+  border-radius: var(--radius-block);
+}
+
+.callout[data-tone='note'] {
+  background: var(--color-surface);
+}
+
+.callout[data-tone='highlight'] {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.body {
+  font-size: var(--case-card-text-size);
+}
+
+.body > * + * {
+  margin-top: var(--space-stack-sm);
+}

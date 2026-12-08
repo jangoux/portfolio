@@ -1,0 +1,14 @@
+.label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-label-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.label[data-tone='default'] { color: var(--color-text); }
+.label[data-tone='muted'] { color: var(--color-text-muted); }
+.label[data-tone='inverse'] { color: var(--color-text-on-inverse-muted); }
+.label[data-tone='accent'] { color: var(--color-accent); }

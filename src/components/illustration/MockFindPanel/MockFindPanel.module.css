@@ -1,0 +1,87 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  padding: 1em;
+  border-radius: 0.8em;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.find {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding-bottom: 0.8em;
+  border-bottom: 0.1em solid var(--color-surface);
+}
+
+.input {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55em 0.8em;
+  border: 0.15em solid var(--color-surface-inverse);
+  border-radius: 0.4em;
+  font-size: 1em;
+}
+
+.count {
+  font-size: 0.8em;
+  color: var(--color-text-muted);
+}
+
+.scopes {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  font-size: 0.8em;
+  color: var(--color-text-muted);
+}
+
+.scope {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--color-text);
+}
+
+.check {
+  width: 1em;
+  height: 1em;
+  border-radius: 0.2em;
+  background: var(--color-surface-inverse);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  padding: 0.7em 0.8em;
+  border: 0.1em solid var(--color-surface);
+  border-radius: 0.4em;
+}
+
+.result[data-current] {
+  border-color: var(--color-surface-inverse);
+}
+
+.resultTitle {
+  font-size: 0.85em;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ementa {
+  font-size: 0.8em;
+  color: var(--color-text-muted);
+}
+
+.hit {
+  padding: 0 0.15em;
+  border-radius: 0.15em;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}

@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Ivan Jangoux · Product Designer",
+    "description": "Portafolio de Ivan Jangoux, Product Designer y front-end en Belém, Brasil. Casos de sistemas públicos y de un design system.",
+    "notFoundTitle": "Página no encontrada · Ivan Jangoux"
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido",
+    "mainNav": "Principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "home": "Ivan Jangoux, página de inicio"
+  },
+  "nav": {
+    "cases": "Casos",
+    "about": "Sobre mí",
+    "cv": "CV",
+    "contact": "Contacto"
+  },
+  "language": {
+    "label": "Idioma",
+    "change": "Cambiar idioma. Actual: {{language}}",
+    "geoNotice": "El idioma se sugiere según tu ubicación aproximada."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Product Designer · Belém, Brasil",
+      "firstName": "Ivan",
+      "lastName": "Jangoux",
+      "lead": "Design systems · IA · Front-end",
+      "cta": "Ver casos",
+      "illustrationAlt": "Dos pantallas de los casos: la búsqueda de Busca Legislação en el navegador y, delante, el editor donde la IA consulta el design system Antichaos."
+    },
+    "clients": {
+      "title": "He colaborado con"
+    },
+    "cases": {
+      "title": "Casos seleccionados",
+      "counter": "{{current}} — {{total}}",
+      "ongoing": "{{start}} — hoy",
+      "cta": "Ver caso",
+      "busca-legislacao": {
+        "kicker": "SEFA/PA",
+        "title": "Busca Legislação",
+        "highlight": "en el regreso al sitio antiguo entre los funcionarios, en cuatro meses de medición.",
+        "illustrationAlt": "Pantalla de inicio de Busca Legislação, con el formulario de búsqueda y las categorías, y el Ctrl+F del sitio resaltando “Estadual” en los resultados."
+      },
+      "antichaos": {
+        "kicker": "Design system",
+        "title": "Antichaos",
+        "highlight": "de legibilidad para agentes de IA, frente al 40% de antes. Se acabó el mismo botón hecho de cuatro formas distintas.",
+        "illustrationAlt": "Catálogo de componentes de Antichaos y, delante, el editor donde la IA consulta el design system y genera un botón conforme."
+      }
+    },
+    "about": {
+      "title": "Sobre mí",
+      "paragraphs": [
+        "Nacido en Pará, en el norte de Brasil, empecé mi camino en diseño UX y UI en 2020. Pero mi historia con la tecnología comienza de niño, viendo a mi padre jugar con el lenguaje de programación Basic. Me gradué en Ciencias de la Computación, pero la vida da vueltas y, nada más salir de la universidad, me hice productor musical, profesión que ejercí durante unos 15 años.",
+        "Además de la tecnología y la música, tengo un gato y me apasionan la aviación, los videojuegos y el baloncesto, y también viajar para estar cerca de mis hijas, de 15 y 17 años, que viven a 7.000 km, al otro lado del Atlántico."
+      ]
+    },
+    "contact": {
+      "title": "Hablemos",
+      "email": "Correo",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "newTab": "(se abre en una pestaña nueva)"
+    }
+  },
+  "case": {
+    "missingTranslation": "Este caso aún no está disponible en {{language}}. Estás leyendo la versión en portugués de Brasil.",
+    "backToCases": "Volver a los casos",
+    "meta": {
+      "client": "Cliente",
+      "role": "Rol",
+      "team": "Equipo",
+      "period": "Periodo"
+    },
+    "notFound": "No encontramos este caso."
+  },
+  "footer": {
+    "rights": "© {{year}} Ivan Jangoux",
+    "builtWith": "Hecho con React, sin plantilla."
+  },
+  "notFound": {
+    "eyebrow": "Error 404 · Página no encontrada",
+    "titleLine1": "Esta página",
+    "titleLine2": "no encajó.",
+    "lead": "La dirección que buscabas no existe o ha cambiado de lugar. Pero ya que estás aquí: falta una pieza para cerrar las dos líneas.",
+    "keys": {
+      "move": "mover",
+      "rotate": "girar",
+      "drop": "bajar"
+    },
+    "hint": "Cierra una línea y aparece el camino de vuelta. En el móvil, toca y desliza.",
+    "success": "¡Bien! Ahora sí encaja.",
+    "home": "Volver al inicio",
+    "cases": "Ver casos",
+    "game": {
+      "label": "Mini Tetris. Usa las flechas para jugar cuando el tablero tenga el foco.",
+      "score": "Puntos",
+      "lines": "Líneas",
+      "next": "Siguiente"
+    }
+  }
+}

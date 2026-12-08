@@ -1,0 +1,43 @@
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-stack-lg);
+  padding-block: var(--space-stack-lg) var(--space-stack-sm);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-stack-lg);
+}
+
+/* Nome e linha de atuação juntos, como um bloco só */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+}
+
+.title {
+  font-size: var(--text-heading-lg-size);
+}
+
+.lead {
+  font-size: var(--text-heading-sm-size);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.01em;
+  color: var(--color-text-muted);
+}
+
+.illustration {
+  align-self: center;
+}
+
+/* Celular e tablet: empilha */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-stack-md) var(--space-stack-lg);
+  }
+}

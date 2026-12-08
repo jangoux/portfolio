@@ -1,0 +1,70 @@
+/* Medidas em em: 1em = tamanho de fonte de quem usa (a cena escala tudo junto) */
+.frame {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.frame[data-tone='light'] { background: var(--color-surface); }
+.frame[data-tone='dark'] { background: var(--color-surface-inverse-strong); }
+
+.frame[data-kind='browser'] {
+  border-radius: 0.8em;
+}
+
+.frame[data-kind='phone'] {
+  width: var(--device-phone-width);
+  height: var(--device-phone-height);
+  padding: var(--device-bezel);
+  border-radius: var(--device-radius);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  height: 2.6em;
+  padding-inline: 1em;
+  flex: none;
+}
+
+.dots {
+  display: flex;
+  gap: 0.45em;
+}
+
+.dots > span {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--color-surface-accent);
+}
+
+.frame[data-tone='dark'] .dots > span { background: var(--color-surface-inverse-subtle); }
+
+.address {
+  flex: 1;
+  max-width: 24em;
+  padding: 0.3em 0.9em;
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frame[data-tone='dark'] .address {
+  background: var(--color-surface-inverse);
+  color: var(--color-text-on-inverse-muted);
+}
+
+.screen {
+  flex: 1;
+  overflow: hidden;
+}
+
+.frame[data-kind='phone'] .screen {
+  border-radius: var(--device-screen-radius);
+}

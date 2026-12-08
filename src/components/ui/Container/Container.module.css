@@ -1,0 +1,13 @@
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--space-page-gutter);
+}
+
+.container[data-width='default'] {
+  max-width: calc(var(--layout-max-width) + 2 * var(--space-page-gutter));
+}
+
+.container[data-width='narrow'] {
+  max-width: calc(72ch + 2 * var(--space-page-gutter));
+}

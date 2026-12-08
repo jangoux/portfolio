@@ -1,0 +1,239 @@
+/*
+ * Tokens do portfólio, em três camadas.
+ *
+ * 1. Primitivos: os valores crus (cores, tamanhos, tempos). Ninguém usa direto.
+ * 2. Semânticos: o papel de cada valor (fundo, texto, acento, borda...).
+ *    Componentes e páginas usam SÓ esta camada.
+ * 3. Componentes: atalhos para peças que se repetem (card, botão, cabeçalho),
+ *    sempre apontando para os semânticos.
+ *
+ * Trocar o visual = mexer nos semânticos (ou num [data-theme]), nunca nos componentes.
+ */
+
+/* ───────────────────────── 1. PRIMITIVOS ───────────────────────── */
+:root {
+  /* Cores: paleta tirada da referência do Simon Corry */
+  --primitive-gray-50: #F8F8F8;   /* página */
+  --primitive-gray-100: #E9E6E7;  /* cinza quente */
+  --primitive-gray-300: #C5C8D0;  /* metadado sobre fundo escuro */
+  --primitive-gray-600: #606067;  /* cinza médio */
+  --primitive-slate-300: #A2A9B9; /* ardósia clara (hover) */
+  --primitive-slate-400: #8B94A7; /* ardósia */
+  --primitive-slate-600: #3A4354; /* grafite claro (blocos dentro de mockups) */
+  --primitive-slate-800: #2F3745; /* grafite */
+  --primitive-slate-900: #1C2028; /* grafite profundo */
+  --primitive-peach-200: #F0D0B0; /* pêssego */
+  --primitive-white: #FFFFFF;
+
+  /* Famílias */
+  --primitive-font-archivo: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --primitive-font-league-gothic: 'League Gothic', 'Archivo Narrow', Impact, sans-serif;
+  --primitive-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Escala de espaço (base 4) */
+  --primitive-space-1: 4px;
+  --primitive-space-2: 8px;
+  --primitive-space-3: 12px;
+  --primitive-space-4: 16px;
+  --primitive-space-5: 20px;
+  --primitive-space-6: 24px;
+  --primitive-space-8: 32px;
+  --primitive-space-10: 40px;
+  --primitive-space-12: 48px;
+  --primitive-space-16: 64px;
+  --primitive-space-24: 96px;
+
+  /* Raios */
+  --primitive-radius-2: 4px;
+  --primitive-radius-3: 6px;
+  --primitive-radius-4: 10px;
+  --primitive-radius-6: 22px;
+  --primitive-radius-7: 30px;
+  --primitive-radius-full: 999px;
+
+  /* Tempo e curvas */
+  --primitive-duration-100: 120ms;
+  --primitive-duration-200: 200ms;
+  --primitive-duration-300: 320ms;
+  --primitive-duration-500: 560ms;
+  --primitive-duration-800: 900ms;
+  --primitive-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --primitive-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --primitive-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+/* ───────────────────────── 2. SEMÂNTICOS ───────────────────────── */
+:root {
+  /* Fundos e superfícies */
+  --color-bg: var(--primitive-gray-50);
+  --color-surface: var(--primitive-gray-100);
+  --color-surface-accent: var(--primitive-slate-400);   /* bloco ardósia */
+  --color-surface-accent-hover: var(--primitive-slate-300);
+  --color-surface-inverse: var(--primitive-slate-800);  /* painel/card escuro */
+  --color-surface-inverse-strong: var(--primitive-slate-900);
+  --color-surface-inverse-subtle: var(--primitive-slate-600);
+
+  /* Texto */
+  --color-text: var(--primitive-slate-900);
+  --color-text-muted: var(--primitive-gray-600);
+  --color-text-on-inverse: var(--primitive-gray-50);
+  --color-text-on-inverse-muted: var(--primitive-gray-300);
+  /* Sobre a ardósia, texto pequeno SEMPRE em --color-text (branco fica ~3:1) */
+  --color-text-on-accent: var(--primitive-slate-900);
+
+  /* Acento */
+  --color-accent: var(--primitive-peach-200);
+  --color-accent-contrast: var(--primitive-slate-900);
+
+  /* Bordas e foco */
+  --color-border: var(--primitive-gray-100);
+  --color-border-strong: var(--primitive-slate-900);
+  --color-focus-ring: var(--primitive-slate-900);
+  --color-focus-ring-on-inverse: var(--primitive-peach-200);
+
+  /* Tipografia: papéis */
+  --font-sans: var(--primitive-font-archivo);
+  --font-display: var(--primitive-font-league-gothic); /* SÓ números e títulos dos cards */
+  --font-mono: var(--primitive-font-mono);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Escala de texto (Archivo) */
+  --text-label-size: 12px;           /* rótulos em caixa alta: CASES, SOBRE MIM */
+  --text-label-tracking: 0.14em;
+  --text-body-size: 18px;
+  --text-body-line: 1.55;
+  --text-body-lg-size: 20px;
+  --text-heading-sm-size: 20px;
+  --text-heading-md-size: clamp(40px, 4.5vw, 56px); /* "Vamos conversar" */
+  --text-heading-lg-size: clamp(56px, 6vw, 84px);   /* nome no hero */
+  --text-heading-tracking: -0.03em;
+  --text-heading-line: 0.95;
+
+  /* Escala display (League Gothic, dentro dos cards) */
+  --text-display-title-size: 56px;   /* BUSCA LEGISLAÇÃO */
+  --text-display-number-size: 160px; /* −30%, 48 */
+  --text-display-line: 0.88;
+
+  /* Espaço com papel */
+  --space-inline-gap: var(--primitive-space-6);
+  --space-stack-sm: var(--primitive-space-3);
+  --space-stack-md: var(--primitive-space-6);
+  --space-stack-lg: var(--primitive-space-12);
+  --space-section: var(--primitive-space-24);
+  --space-page-gutter: var(--primitive-space-12);
+  --layout-max-width: 1280px;
+
+  /* Raios com papel */
+  --radius-block: var(--primitive-radius-3);
+  --radius-control: var(--primitive-radius-full);
+  --radius-device: var(--primitive-radius-7);
+  --radius-device-screen: var(--primitive-radius-6);
+
+  /* Motion com papel */
+  --motion-hover: var(--primitive-duration-100) var(--primitive-ease-standard);
+  --motion-ui: var(--primitive-duration-200) var(--primitive-ease-standard);
+  --motion-enter: var(--primitive-duration-500) var(--primitive-ease-enter);
+  --motion-exit: var(--primitive-duration-300) var(--primitive-ease-exit);
+  --motion-reveal: var(--primitive-duration-800) var(--primitive-ease-enter);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --space-page-gutter: var(--primitive-space-5);
+    --space-section: var(--primitive-space-16);
+    --text-display-number-size: 120px;
+    --text-display-title-size: 48px;
+  }
+}
+
+/* Sem motion: tudo vira troca instantânea */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-hover: 0ms linear;
+    --motion-ui: 0ms linear;
+    --motion-enter: 0ms linear;
+    --motion-exit: 0ms linear;
+    --motion-reveal: 0ms linear;
+  }
+}
+
+/* Gancho para um tema futuro (ex.: escuro). Só redefine semânticos. */
+[data-theme='dark'] {
+  --color-bg: var(--primitive-slate-900);
+  --color-surface: var(--primitive-slate-800);
+  --color-text: var(--primitive-gray-50);
+  --color-text-muted: var(--primitive-gray-300);
+  --color-border: var(--primitive-slate-600);
+  --color-border-strong: var(--primitive-gray-50);
+  --color-focus-ring: var(--primitive-peach-200);
+}
+
+/* ───────────────────────── 3. COMPONENTES ───────────────────────── */
+:root {
+  --button-bg: var(--color-surface-inverse-strong);
+  --button-fg: var(--color-text-on-inverse);
+  --button-height: 44px;
+  --button-radius: var(--radius-control);
+
+  --case-card-padding: var(--primitive-space-10);
+  --case-card-radius: var(--radius-block);
+  --case-card-dark-bg: var(--color-surface-inverse);
+  --case-card-dark-fg: var(--color-text-on-inverse);
+  --case-card-dark-number: var(--color-accent);
+  --case-card-light-bg: var(--color-surface-accent);
+  --case-card-light-fg: var(--color-text-on-accent);
+
+  --header-height: 72px;
+  --divider: 1px solid var(--color-border);
+  --divider-strong: 1px solid var(--color-border-strong);
+
+  --case-card-text-size: 16px;
+  --case-card-accent-number: var(--color-text);
+  --case-card-number-size: 120px;
+  --case-card-radius-outer: var(--primitive-radius-7);
+  --case-card-dark-bg-hover: var(--color-surface-inverse-subtle);
+  --case-card-light-bg-hover: var(--color-surface-accent-hover);
+  --case-card-dark-visual: var(--color-surface-accent);
+  --case-card-light-visual: var(--color-surface-inverse);
+
+  --client-strip-name-size: 22px;
+
+  /* Ilustração: aparelhos flat */
+  --device-phone-width: 190px;
+  --device-phone-height: 380px;
+  --device-bezel: 9px;
+  --device-offset: 56px; /* o segundo celular desce um pouco */
+  --device-gap: 28px;
+  --device-radius: var(--radius-device);
+  --device-screen-radius: var(--radius-device-screen);
+  /* Telas mock medem tudo em em: 1em = --mock-unit, e encolhem juntas */
+  --mock-unit: 10px;
+
+  /* 404: mini Tetris */
+  --tetris-cell: 30px;
+  --tetris-block-radius: var(--primitive-radius-2);
+  --tetris-grid-line: var(--color-bg);
+  --tetris-well-bg: var(--color-surface);
+  --tetris-ink: var(--color-surface-inverse);
+  --tetris-base: var(--color-surface-accent);
+  --tetris-piece: var(--color-accent);
+  --tetris-ghost: var(--color-text-muted);
+  --kbd-size: 32px;
+}
+
+/* Componentes que encolhem no celular (depois da camada 3 para valer) */
+@media (max-width: 720px) {
+  :root {
+    --device-phone-width: 132px;
+    --device-phone-height: 264px;
+    --device-bezel: 6px;
+    --device-offset: 32px;
+    --device-gap: 16px;
+    --mock-unit: 7px;
+    --tetris-cell: 22px;
+    --case-card-number-size: 96px;
+  }
+}

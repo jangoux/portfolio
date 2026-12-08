@@ -1,0 +1,99 @@
+.root {
+  position: relative;
+  display: inline-block;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-stack-sm);
+  min-height: var(--button-height);
+  padding-inline: var(--space-stack-sm);
+  font-size: var(--text-label-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  color: var(--color-text);
+  border-radius: var(--radius-control);
+}
+
+.caret {
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform var(--motion-ui);
+}
+
+.caret[data-open='true'] {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + var(--space-stack-sm) / 2);
+  z-index: 10;
+  min-width: max-content;
+  margin: 0;
+  padding: calc(var(--space-stack-sm) / 2);
+  list-style: none;
+  background: var(--color-bg);
+  border: var(--divider-strong);
+  border-radius: var(--radius-block);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline-gap);
+  padding: var(--space-stack-sm) var(--space-stack-sm);
+  font-size: var(--text-body-size);
+  line-height: 1.2;
+  border-radius: var(--radius-block);
+  cursor: pointer;
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--color-surface);
+}
+
+.item:focus-visible {
+  outline-offset: -2px;
+}
+
+.item[aria-checked='true'] {
+  font-weight: var(--font-weight-semibold);
+}
+
+.item[aria-checked='true']::after {
+  content: '';
+  width: var(--space-stack-sm);
+  height: var(--space-stack-sm);
+  border-radius: var(--radius-control);
+  background: var(--color-accent-contrast);
+}
+
+/* Variante inline (menu do celular): os cinco códigos lado a lado */
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space-stack-sm) / 2);
+}
+
+.inlineItem {
+  min-height: var(--button-height);
+  padding-inline: var(--space-stack-sm);
+  font-size: var(--text-label-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  border: var(--divider);
+  border-radius: var(--radius-control);
+}
+
+.inlineItem[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+}

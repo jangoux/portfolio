@@ -1,0 +1,81 @@
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-stack-lg);
+  padding-block: var(--space-stack-lg) var(--space-section);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  max-width: 520px;
+}
+
+.title {
+  font-size: var(--text-heading-lg-size);
+}
+
+.lead {
+  color: var(--color-text-muted);
+}
+
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+  padding-block: var(--space-stack-md);
+  border-block: var(--divider);
+  font-size: var(--case-card-text-size);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-stack-sm) var(--space-stack-md);
+  margin: 0;
+}
+
+.keys li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-sm);
+}
+
+.keys kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kbd-size);
+  height: var(--kbd-size);
+  padding-inline: var(--space-stack-sm);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-block);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+.success {
+  font-weight: var(--font-weight-semibold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-stack-md);
+}
+
+/* Celular: o texto vem antes do jogo (ordem do DOM), o poço centraliza */
+@media (max-width: 720px) {
+  .layout {
+    justify-content: center;
+  }
+}

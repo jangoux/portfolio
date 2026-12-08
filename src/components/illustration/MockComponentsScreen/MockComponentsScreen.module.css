@@ -1,0 +1,109 @@
+.screen {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: 1.4em 0.8em;
+  background: var(--color-surface);
+}
+
+.brand {
+  margin-bottom: 0.6em;
+  font-size: 1.1em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.navItem {
+  padding: 0.4em 0.6em;
+  border-radius: 0.3em;
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+}
+
+.navItem[data-active] {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+  padding: 1.6em 1.8em;
+}
+
+.heading {
+  font-size: 1.8em;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-heading-tracking);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+
+.button {
+  padding: 0.6em 1.2em;
+  border: 0.12em solid var(--color-text);
+  border-radius: var(--radius-control);
+  font-size: 0.85em;
+  font-weight: var(--font-weight-semibold);
+}
+
+.button[data-variant='primary'] { background: var(--color-text); color: var(--color-bg); }
+.button[data-variant='ghost'] { border-color: transparent; text-decoration: underline; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.input {
+  flex: 1;
+  height: 2.4em;
+  border: 0.12em solid var(--color-surface);
+  border-radius: 0.4em;
+}
+
+.toggle {
+  width: 2.8em;
+  height: 1.5em;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+}
+
+.checkbox {
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 0.3em;
+  background: var(--color-text);
+}
+
+.tokens {
+  display: flex;
+  gap: 0.5em;
+}
+
+.tokens > span {
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 0.4em;
+}
+
+.tokens > [data-token='ink'] { background: var(--color-surface-inverse-strong); }
+.tokens > [data-token='surface'] { background: var(--color-surface); }
+.tokens > [data-token='accent'] { background: var(--color-accent); }
+.tokens > [data-token='slate'] { background: var(--color-surface-accent); }
