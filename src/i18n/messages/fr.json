@@ -43,7 +43,7 @@
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
         "illustrationAlt": "Écran d’accueil de Busca Legislação, avec le formulaire de recherche et les catégories, et le Ctrl+F du site qui surligne « Estadual » dans les résultats.",
-        "description": "Comment mesurer l’usage et concevoir pour le Ctrl+F a fait abandonner l’ancien site aux agents."
+        "description": "Une nouvelle recherche que les utilisateurs n’adoptaient pas, deux ans à mesurer l’usage et trois refontes avant qu’ils lâchent l’ancien site."
       },
       "antichaos": {
         "kicker": "Design system agentique",

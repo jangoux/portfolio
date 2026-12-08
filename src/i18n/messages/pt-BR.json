@@ -43,7 +43,7 @@
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
         "illustrationAlt": "Tela inicial do Busca Legislação, com formulário de busca e categorias, e o Ctrl+F do site destacando o termo “Estadual” nos resultados.",
-        "description": "Como medir o uso e desenhar a favor do Ctrl+F fez os servidores largarem o site antigo."
+        "description": "Uma busca nova que os usuários não adotaram, dois anos medindo o uso e três redesenhos até as pessoas largarem o site antigo."
       },
       "antichaos": {
         "kicker": "Design system agêntico",
