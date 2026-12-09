@@ -16,6 +16,11 @@
   color: var(--color-accent-contrast);
 }
 
+.callout[data-tone='beige'] {
+  padding: var(--space-stack-lg);
+  background: var(--callout-beige-bg);
+}
+
 .body {
   font-size: var(--case-text-sm-size);
 }

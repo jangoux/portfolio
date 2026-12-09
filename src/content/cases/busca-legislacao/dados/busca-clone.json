@@ -28,11 +28,7 @@
     "ordenacao": "Ordenação:",
     "recentes": "Mais recentes",
     "antigos": "Mais antigos",
-    "pdf": "PDF",
-    "verMais": "Ver mais",
-    "verMenos": "Ver menos",
     "salvar": "Salvar ato",
-    "removerFiltro": "Remover filtro",
     "vazio": "Nenhum ato encontrado com esses filtros.",
     "abas": [
       "Atos em Destaque",
@@ -48,7 +44,36 @@
       "Revogada"
     ],
     "subcategoria": "Subcategoria",
-    "siteAntigoBalao": "Ah não, você também não 😢"
+    "siteAntigoBalao": "Ah não, você também não 😢",
+    "sobreLink": "Sobre o Busca Legislação",
+    "outrosLink": "Outros sites",
+    "abas3": [
+      "Destaques",
+      "Categorias",
+      "Últimas publicações"
+    ],
+    "buscarTipo": "Buscar categoria ou subcategoria",
+    "esferasFiltro": [
+      "Todos",
+      "Federal",
+      "Estadual",
+      "CGIBS"
+    ],
+    "retornou": "Sua busca retornou",
+    "resultadosPara": "resultados para",
+    "filtrosAplicados": "\"filtros aplicados\"",
+    "anterior": "« Anterior",
+    "mais": "Mais »",
+    "verMaisItens": "Ver mais",
+    "itens": "itens",
+    "verMenosItens": "Ver menos",
+    "colData": "Data de Publicação",
+    "colAto": "Ato",
+    "colEsfera": "Esfera",
+    "colTipo": "Tipo de ato",
+    "colSub": "Subcategoria",
+    "verTodas": "Ver todas as publicações recentes …",
+    "abrir": "Abrir ato"
   },
   "esferas": [
     {
@@ -147,11 +172,66 @@
     "STJ"
   ],
   "destaques": [
-    "d1",
-    "d2",
-    "d3"
+    "l0",
+    "l1",
+    "d1"
   ],
   "atos": [
+    {
+      "id": "l0",
+      "tipo": "Lei",
+      "titulo": "LEI Nº 11.797, DE 24 DE NOVEMBRO DE 2026",
+      "numero": "11.797",
+      "data": "2026-11-24",
+      "situacao": "Em vigor",
+      "subcategoria": "Lei Ordinária",
+      "esfera": "Estadual",
+      "ementa": "Autoriza o Poder Executivo a instituir o Programa de Regularização Fiscal (PROREFIS)."
+    },
+    {
+      "id": "l1",
+      "tipo": "Lei",
+      "titulo": "LEI Nº 11.796, DE 23 DE NOVEMBRO DE 2026",
+      "numero": "11.796",
+      "data": "2026-11-24",
+      "situacao": "Em vigor",
+      "subcategoria": "Lei Ordinária",
+      "esfera": "Estadual",
+      "ementa": "Institui diretrizes orientadoras de simplificação administrativa e desburocratização de serviços públicos no âmbito da Administração Pública do Estado do Pará."
+    },
+    {
+      "id": "l2",
+      "tipo": "Lei",
+      "titulo": "LEI Nº 11.793, DE 10 DE NOVEMBRO DE 2026",
+      "numero": "11.793",
+      "data": "2026-11-10",
+      "situacao": "Em vigor",
+      "subcategoria": "Lei Ordinária",
+      "esfera": "Estadual",
+      "ementa": "Altera a Lei Estadual nº 11.666, de 24 de julho de 2026, para disciplinar a destinação de recursos as emendas parlamentares individuais de execução obrigatória no exercício de 2027."
+    },
+    {
+      "id": "l3",
+      "tipo": "Lei",
+      "titulo": "LEI Nº 11.787, DE 6 DE NOVEMBRO DE 2026",
+      "numero": "11.787",
+      "data": "2026-11-09",
+      "situacao": "Em vigor",
+      "subcategoria": "Lei Ordinária",
+      "esfera": "Estadual",
+      "ementa": "Altera a Lei nº 11.141, de 05 de setembro de 2025, que dispõe sobre as diretrizes orçamentárias para o exercício financeiro de 2026."
+    },
+    {
+      "id": "l4",
+      "tipo": "Lei",
+      "titulo": "LEI Nº 11.666, DE 24 DE JULHO DE 2026",
+      "numero": "11.666",
+      "data": "2026-07-24",
+      "situacao": "Em vigor",
+      "subcategoria": "Lei Ordinária",
+      "esfera": "Estadual",
+      "ementa": "Dispõe sobre as diretrizes para a elaboração e a execução da Lei Orçamentária Anual de 2027."
+    },
     {
       "id": "d1",
       "tipo": "Decreto",
@@ -160,7 +240,8 @@
       "data": "2025-12-22",
       "situacao": "Em vigor",
       "ementa": "Divulga os dias de feriados nacionais e estadual e estabelece os pontos facultativos no ano de 2026, no âmbito da Administração direta e indireta do Poder Executivo Estadual.",
-      "subcategoria": "Feriados e pontos facultativos"
+      "subcategoria": "",
+      "esfera": "Estadual"
     },
     {
       "id": "d2",
@@ -170,7 +251,8 @@
       "data": "2025-02-11",
       "situacao": "Em vigor",
       "ementa": "Divulga os dias de feriados nacionais e estadual e estabelece os pontos facultativos no ano de 2025, no âmbito da Administração direta e indireta do Poder Executivo Estadual.",
-      "subcategoria": "Feriados e pontos facultativos"
+      "subcategoria": "",
+      "esfera": "Estadual"
     },
     {
       "id": "d3",
@@ -180,7 +262,8 @@
       "data": "2024-01-11",
       "situacao": "Em vigor",
       "ementa": "Divulga os dias de feriados nacionais e estaduais e estabelece os pontos facultativos no ano de 2024, no âmbito da Administração Direta e Indireta do Poder Executivo Estadual.",
-      "subcategoria": "Feriados e pontos facultativos"
+      "subcategoria": "",
+      "esfera": "Estadual"
     },
     {
       "id": "d4",
@@ -190,7 +273,8 @@
       "data": "2023-01-25",
       "situacao": "Em vigor",
       "ementa": "Divulga os dias de feriados nacionais e estaduais e estabelece os pontos facultativos no ano de 2023, no âmbito da Administração Direta e Indireta do Poder Executivo Estadual.",
-      "subcategoria": "Feriados e pontos facultativos"
+      "subcategoria": "",
+      "esfera": "Estadual"
     },
     {
       "id": "d5",
@@ -200,7 +284,8 @@
       "data": "2022-01-21",
       "situacao": "Em vigor",
       "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2022, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual.",
-      "subcategoria": "Feriados e pontos facultativos"
+      "subcategoria": "",
+      "esfera": "Estadual"
     },
     {
       "id": "d6",
@@ -210,7 +295,8 @@
       "data": "2021-01-21",
       "situacao": "Em vigor",
       "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2021, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual.",
-      "subcategoria": "Feriados e pontos facultativos"
+      "subcategoria": "",
+      "esfera": "Estadual"
     },
     {
       "id": "d7",
@@ -220,7 +306,8 @@
       "data": "2020-10-21",
       "situacao": "Alterada",
       "ementa": "Suspende o ponto facultativo do dia 26 de outubro de 2020, altera e revoga dispositivos do Decreto nº 503, de 13 de janeiro de 2020, que divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2020, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual.",
-      "subcategoria": "Feriados e pontos facultativos"
+      "subcategoria": "",
+      "esfera": "Estadual"
     },
     {
       "id": "d8",
@@ -230,37 +317,355 @@
       "data": "2020-01-14",
       "situacao": "Alterada",
       "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2020, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual.",
-      "subcategoria": "Feriados e pontos facultativos"
+      "subcategoria": "",
+      "esfera": "Estadual"
     },
     {
-      "id": "i1",
-      "tipo": "Instrução Normativa",
-      "titulo": "INSTRUÇÃO NORMATIVA Nº 14, DE 3 DE NOVEMBRO DE 2025",
-      "numero": "14",
-      "data": "2025-11-04",
+      "id": "r1",
+      "tipo": "Resolução",
+      "titulo": "RESOLUÇÃO Nº 037, DE 29 DE OUTUBRO DE 2025.",
+      "numero": "037",
+      "data": "2026-12-04",
       "situacao": "Em vigor",
-      "ementa": "Dispõe sobre o calendário de pagamento do IPVA para o exercício de 2026.",
-      "subcategoria": "IPVA"
+      "subcategoria": "ICMS",
+      "esfera": "Estadual",
+      "ementa": "Aprova normas relativas ao ICMS no âmbito do Estado do Pará."
     },
     {
       "id": "p1",
       "tipo": "Portaria",
-      "titulo": "PORTARIA Nº 301, DE 12 DE MARÇO DE 2025",
-      "numero": "301",
-      "data": "2025-03-13",
+      "titulo": "PORTARIA Nº 855/2026 – SEFA.GS, DE 30 DE NOVEMBRO DE 2026",
+      "numero": "855",
+      "data": "2026-12-01",
       "situacao": "Em vigor",
-      "ementa": "Aprova os modelos de declaração do ITCD nas doações.",
-      "subcategoria": "ITCD"
+      "subcategoria": "SEFA",
+      "esfera": "Estadual",
+      "ementa": "Dispõe sobre procedimentos administrativos no âmbito da Secretaria de Estado da Fazenda."
     },
     {
-      "id": "l1",
-      "tipo": "Lei",
-      "titulo": "LEI Nº 9.876, DE 6 DE JULHO DE 2023",
-      "numero": "9.876",
-      "data": "2023-07-07",
-      "situacao": "Revogada",
-      "ementa": "Institui o programa de regularização de débitos de ICMS.",
-      "subcategoria": "ICMS"
+      "id": "c1",
+      "tipo": "Resolução",
+      "titulo": "RESOLUÇÃO CGIBS Nº 23, DE 02 DE DEZEMBRO DE 2026",
+      "numero": "23",
+      "data": "2026-12-02",
+      "situacao": "Em vigor",
+      "subcategoria": "CGIBS",
+      "esfera": "CGIBS",
+      "ementa": "Dispõe sobre normas do Comitê Gestor do Imposto sobre Bens e Serviços."
     }
+  ],
+  "tiposMenu": [
+    {
+      "esfera": "Federal",
+      "tipos": [
+        [
+          "Constituição",
+          [
+            "Texto Integral",
+            "Emenda Constitucional de Revisão",
+            "Emenda Constitucional"
+          ]
+        ],
+        [
+          "Lei",
+          [
+            "Lei Ordinária",
+            "Lei Complementar",
+            "Decreto-Lei",
+            "Medida Provisória"
+          ]
+        ],
+        [
+          "Resolução",
+          [
+            "Senado Federal"
+          ]
+        ]
+      ]
+    },
+    {
+      "esfera": "Estadual",
+      "tipos": [
+        [
+          "Constituição",
+          [
+            "Texto Integral",
+            "Emenda Constitucional"
+          ]
+        ],
+        [
+          "Lei",
+          [
+            "Lei Ordinária",
+            "Lei Complementar",
+            "Decreto-Lei"
+          ]
+        ],
+        [
+          "Decreto Legislativo",
+          []
+        ],
+        [
+          "Decreto",
+          []
+        ],
+        [
+          "Instrução Normativa",
+          [
+            "Conjunta",
+            "SEFA"
+          ]
+        ],
+        [
+          "Portaria",
+          [
+            "Conjunta",
+            "SEFA",
+            "DFI",
+            "CEEAT IPVA-ITCD",
+            "SEMAS"
+          ]
+        ],
+        [
+          "Resolução",
+          [
+            "SEFA",
+            "CGP/PA",
+            "ICMS",
+            "CONSAT",
+            "CGFDE",
+            "CGPEPa"
+          ]
+        ],
+        [
+          "Consulta",
+          [
+            "Solução de Consulta",
+            "Declaração de Ineficácia"
+          ]
+        ],
+        [
+          "Edital",
+          [
+            "SEFA",
+            "DFI",
+            "OUTROS"
+          ]
+        ],
+        [
+          "Ato",
+          [
+            "COOPERAÇÃO TÉCNICA"
+          ]
+        ]
+      ]
+    },
+    {
+      "esfera": "CGIBS",
+      "tipos": [
+        [
+          "Resolução",
+          [
+            "CGIBS"
+          ]
+        ],
+        [
+          "Ato",
+          [
+            "Conjunto RFB/CGIBS",
+            "TÉCNICO CONJUNTO RFB/CGIBS"
+          ]
+        ],
+        [
+          "Portaria",
+          [
+            "CGIBS",
+            "Conjunta MF/CGIBS"
+          ]
+        ]
+      ]
+    }
+  ],
+  "esferas3": [
+    {
+      "nome": "FEDERAL",
+      "cor": "gold",
+      "itens": [
+        [
+          "Constituição",
+          "constituicao"
+        ],
+        [
+          "Lei",
+          "lei"
+        ],
+        [
+          "Resolução",
+          "resolucao"
+        ]
+      ]
+    },
+    {
+      "nome": "CGIBS",
+      "cor": "teal",
+      "itens": [
+        [
+          "Resolução",
+          "resolucao"
+        ],
+        [
+          "Ato",
+          "lei"
+        ],
+        [
+          "Portaria",
+          "portaria"
+        ]
+      ]
+    },
+    {
+      "nome": "ESTADUAL",
+      "cor": "blue",
+      "itens": [
+        [
+          "Constituição",
+          "constituicao"
+        ],
+        [
+          "Lei",
+          "lei"
+        ],
+        [
+          "Decreto Legislativo",
+          "decreto"
+        ],
+        [
+          "Decreto",
+          "decreto"
+        ],
+        [
+          "Instrução Normativa",
+          "instrucao"
+        ],
+        [
+          "Portaria",
+          "portaria"
+        ],
+        [
+          "Resolução",
+          "resolucao"
+        ],
+        [
+          "Consulta",
+          "consulta"
+        ],
+        [
+          "Edital",
+          "edital"
+        ],
+        [
+          "Ato",
+          "lei"
+        ]
+      ]
+    }
+  ],
+  "destaquesGrupos": [
+    {
+      "titulo": "Leis Estaduais",
+      "total": 12,
+      "itens": [
+        "Lei Nº 5.530, de 13 de janeiro de 1989 – ICMS",
+        "Lei Nº 6.017, de 30 de dezembro de 1996 – IPVA",
+        "Lei Nº 5.529, de 5 de janeiro de 1989 – ITCD"
+      ]
+    },
+    {
+      "titulo": "Decretos",
+      "total": 8,
+      "itens": [
+        "Decreto Nº 4.676, de 18 de junho de 2001 – RICMS Integral",
+        "Decreto Nº 4.676, de 18 de junho de 2001 – RICMS Atual",
+        "Decreto Nº 2.703, de 27 de dezembro de 2006 – RIPVA"
+      ]
+    },
+    {
+      "titulo": "Instruções Normativas",
+      "total": 8,
+      "itens": [
+        "Instrução Normativa Nº 04, de 25 de março de 2015 – IPVA",
+        "Instrução Normativa Nº 20, de 16 de outubro de 2017 – ICMS na importação",
+        "Instrução Normativa Nº 03, de 18 de março de 2015 – ITCD"
+      ]
+    },
+    {
+      "titulo": "Portarias",
+      "total": 6,
+      "itens": [
+        "Portaria Nº 1.726, de 6 de dezembro de 2016 – PMPF refrigerantes",
+        "Portaria Nº 276, de 4 de agosto de 2017 – PMPF cerveja",
+        "Portaria Nº 0354, de 14 de dezembro de 2005 – BPMM"
+      ]
+    },
+    {
+      "titulo": "Reforma Tributária",
+      "total": 3,
+      "itens": [
+        "Emenda Constitucional Nº 132, de 20 de dezembro de 2023",
+        "Lei Complementar Nº 214, de 16 de janeiro de 2025 – IBS, CBS e IS",
+        "Lei Complementar Nº 227, de 13 de janeiro de 2026 – CGIBS"
+      ]
+    }
+  ],
+  "ultimas": [
+    [
+      "04/12/2026",
+      "RESOLUÇÃO Nº 037, DE 29 DE OUTUBRO DE 2025.",
+      "Estadual",
+      "Resolução",
+      "ICMS"
+    ],
+    [
+      "04/12/2026",
+      "DFI – REGIME ESPECIAL – 11/2026",
+      "Estadual",
+      "Edital",
+      "DFI"
+    ],
+    [
+      "03/12/2026",
+      "EMENDA CONSTITUCIONAL Nº 142, DE 3 DE DEZEMBRO DE 2026",
+      "Federal",
+      "Constituição",
+      "Emenda Constitucional"
+    ],
+    [
+      "02/12/2026",
+      "RESOLUÇÃO CGIBS Nº 23, DE 02 DE DEZEMBRO DE 2026",
+      "CGIBS",
+      "Resolução",
+      "CGIBS"
+    ],
+    [
+      "02/12/2026",
+      "ATO CONJUNTO RFB/CGIBS Nº 9, DE 1º DE DEZEMBRO DE 2026.",
+      "CGIBS",
+      "Ato",
+      "Conjunto RFB/CGIBS"
+    ],
+    [
+      "01/12/2026",
+      "PORTARIA CGIBS Nº 14/2026, DE 1º DE DEZEMBRO DE 2026",
+      "CGIBS",
+      "Portaria",
+      "CGIBS"
+    ],
+    [
+      "01/12/2026",
+      "PORTARIA Nº 855/2026 – SEFA.GS, DE 30 DE NOVEMBRO DE 2026",
+      "Estadual",
+      "Portaria",
+      "SEFA"
+    ]
   ]
 }

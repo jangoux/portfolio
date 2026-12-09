@@ -7,6 +7,7 @@ export interface CloneAto {
   data: string
   situacao: string
   subcategoria: string
+  esfera: string
   ementa: string
 }
 
@@ -28,9 +29,26 @@ export type IconName =
   | 'consulta'
   | 'regulamento'
 
+export interface TipoMenuEsfera {
+  esfera: string
+  /** [tipo, subcategorias] */
+  tipos: [string, string[]][]
+}
+
+export interface DestaqueGrupo {
+  titulo: string
+  total: number
+  itens: string[]
+}
+
 export interface BuscaClone {
-  ui: Record<string, string> & { abas: string[]; situacoes: string[] }
+  ui: Record<string, string> & { abas: string[]; abas3: string[]; situacoes: string[]; esferasFiltro: string[] }
   esferas: CloneEsfera[]
+  esferas3: CloneEsfera[]
+  tiposMenu: TipoMenuEsfera[]
+  destaquesGrupos: DestaqueGrupo[]
+  /** [data, ato, esfera, tipo, subcategoria] */
+  ultimas: [string, string, string, string, string][]
   outrosSites: string[]
   destaques: string[]
   atos: CloneAto[]
@@ -55,7 +73,7 @@ export const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').to
 export function applyFilters(atos: CloneAto[], f: Filters) {
   return atos.filter(
     (a) =>
-      (!f.tipo || a.tipo === f.tipo) &&
+      matchTipo(a, f.tipo) &&
       (!f.subcategoria || a.subcategoria === f.subcategoria) &&
       (!f.numero || norm(a.numero).replace(/\./g, '').includes(norm(f.numero).replace(/\./g, ''))) &&
       (!f.ano || a.data.startsWith(f.ano.trim()) || a.titulo.includes(f.ano.trim())) &&
@@ -68,3 +86,21 @@ export function applyFilters(atos: CloneAto[], f: Filters) {
 }
 
 export const brDate = (iso: string) => iso.split('-').reverse().join('/')
+
+/**
+ * Tipo de ato do menu do Modelo 3 vem como "Esfera|Tipo|Subcategoria" (partes vazias valem tudo);
+ * no Modelo 2 vem só o nome do tipo.
+ */
+export function matchTipo(a: CloneAto, value: string) {
+  if (!value) return true
+  if (!value.includes('|')) return a.tipo === value
+  const [esfera, tipo, sub] = value.split('|')
+  return (!esfera || a.esfera === esfera) && (!tipo || a.tipo === tipo) && (!sub || a.subcategoria === sub)
+}
+
+/** Rótulo curto do valor do menu: "Lei | Lei Ordinária". */
+export function tipoLabel(value: string) {
+  if (!value.includes('|')) return value
+  const [, tipo, sub] = value.split('|')
+  return sub ? `${tipo} | ${sub}` : tipo
+}

@@ -6,7 +6,7 @@ export interface CalloutProps {
   children: ReactNode
   title?: ReactNode
   /** `note`: observação neutra. `highlight`: aprendizado ou resultado. */
-  tone?: 'note' | 'highlight'
+  tone?: 'note' | 'highlight' | 'beige'
   /** `status` para avisos que aparecem depois do carregamento. */
   role?: 'note' | 'status'
 }

@@ -35,6 +35,11 @@
   --primitive-busca-ink: #1E2633;
   --primitive-busca-mark: #F7C948;
   --primitive-busca-gray-100: #ECEDEF;
+  --primitive-busca-link: #005FAF;
+  --primitive-busca-link-strong: #0045A4;
+  --primitive-busca-tab-active: #DCE8F7;
+  --primitive-busca-gray-500: #777777;
+  --primitive-busca-gray-75: #F3F4F5;
   --primitive-busca-gray-50: #FAFAFB;
   --primitive-busca-gold: #F2C230;
   --primitive-busca-teal: #2E9E8F;
@@ -302,6 +307,7 @@
   --discovery-mint: var(--primitive-mint-100);
   --discovery-mint-strong: var(--primitive-mint-500);
   --discovery-peach: var(--primitive-peach-100);
+  --callout-beige-bg: var(--primitive-peach-100);
   --discovery-peach-strong: var(--primitive-peach-500);
   --discovery-sky: var(--primitive-sky-100);
   --discovery-sky-strong: var(--primitive-sky-500);
@@ -406,6 +412,12 @@
   --busca-dot-gold: var(--primitive-busca-gold);
   --busca-dot-teal: var(--primitive-busca-teal);
   --busca-font: var(--primitive-font-roboto);
+  --busca-link: var(--primitive-busca-link);
+  --busca-link-strong: var(--primitive-busca-link-strong);
+  --busca-tab-fg: var(--primitive-busca-gray-500);
+  --busca-tab-active-bg: var(--primitive-busca-tab-active);
+  --busca-tab-active-fg: var(--primitive-busca-link-strong);
+  --busca-chip-soft: var(--primitive-busca-gray-75);
 }
 
 /* Componentes que encolhem no celular (depois da camada 3 para valer) */

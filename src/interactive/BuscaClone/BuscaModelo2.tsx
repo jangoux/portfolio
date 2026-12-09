@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
 import { Icon } from './Icon'
 import { Results } from './Results'
+import { OldSiteLink } from './OldSiteLink'
 import { applyFilters, emptyFilters, type Filters } from './types'
 import type { BuscaModeloProps } from './BuscaModelo3'
 import styles from './BuscaClone.module.css'
@@ -24,48 +25,21 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
   const [applied, setApplied] = useState<Filters | null>(null)
   const [advanced, setAdvanced] = useState(false)
   const [tab, setTab] = useState(1)
-  // "Acessar site antigo" não leva a lugar nenhum: só um balão triste por uns segundos
-  const [sad, setSad] = useState(false)
-  const sadTimer = useRef(0)
-  const sulk = () => {
-    setSad(true)
-    window.clearTimeout(sadTimer.current)
-    sadTimer.current = window.setTimeout(() => setSad(false), 2800)
-  }
-  useEffect(() => () => window.clearTimeout(sadTimer.current), [])
   const set = (k: keyof Filters) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }))
   const search = (f: Filters) => {
     setDraft(f)
     setApplied(f)
   }
 
-  const labels: Partial<Record<keyof Filters, string>> = {
-    tipo: ui.categoria,
-    subcategoria: ui.subcategoria,
-    numero: ui.numero,
-    ano: ui.ano,
-    ementa: ui.ementa,
-    texto: ui.texto,
-    situacao: ui.situacao,
-  }
-  const chips = applied
-    ? (Object.keys(labels) as (keyof Filters)[])
-        .filter((k) => applied[k])
-        .map((k) => ({ key: k, label: labels[k] ?? k, value: applied[k].length > 18 ? `${applied[k].slice(0, 18)}…` : applied[k] }))
-    : []
   const destaques = data.destaques.map((id) => atos.find((a) => a.id === id)).filter((a) => !!a)
 
   return (
     <div className={styles.page} lang="pt-BR">
-      <p className={styles.crumbs}>
-        <span className={styles.crumbLink}>{ui.inicio}</span>
-        {applied && (
-          <>
-            {' / '}
-            <b>{ui.resultadosMigalha}</b>
-          </>
-        )}
-      </p>
+      {applied && (
+        <p className={styles.crumbs}>
+          <b>{ui.resultadosMigalha}</b>
+        </p>
+      )}
       <div className={styles.titleRow}>
         {applied && (
           <button type="button" className={styles.backLink} onClick={() => setApplied(null)}>
@@ -77,24 +51,8 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
           {!applied && <p className={styles.subtitle}>{ui.subtitulo}</p>}
         </div>
         {!applied && (
-          <div className={styles.oldSiteWrap}>
-            <button type="button" className={styles.oldSite} onClick={sulk}>
-              {ui.siteAntigo} <Icon name="external" size={16} />
-            </button>
-            <AnimatePresence>
-              {sad && (
-                <motion.span
-                  role="status"
-                  className={styles.sadBubble}
-                  initial={reduced ? false : { opacity: 0, y: 6, scale: 0.85, rotate: -4 }}
-                  animate={{ opacity: 1, y: 0, scale: 1, rotate: -2 }}
-                  exit={reduced ? undefined : { opacity: 0, scale: 0.9 }}
-                  transition={{ type: 'spring', stiffness: 420, damping: 18 }}
-                >
-                  {ui.siteAntigoBalao}
-                </motion.span>
-              )}
-            </AnimatePresence>
+          <div className={styles.oldSiteCell}>
+            <OldSiteLink ui={ui} />
           </div>
         )}
       </div>
@@ -200,12 +158,8 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2, ease: ease.enter }}
           >
-            <Results
-              data={data}
-              list={applyFilters(atos, applied)}
-              chips={chips}
-              onRemoveChip={(k) => search({ ...applied, [k]: '' })}
-            />
+            <div className={styles.divider} />
+            <Results data={data} list={applyFilters(atos, applied)} />
           </motion.div>
         ) : (
           <motion.div
