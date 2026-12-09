@@ -11,8 +11,14 @@
   background: var(--screen-stack-backdrop);
 }
 
-.screen {
+.switch {
   grid-area: 1 / 1;
+  justify-self: center;
+  margin-bottom: var(--space-stack-md);
+}
+
+.screen {
+  grid-area: 2 / 1;
   position: relative;
   width: var(--screen-stack-width);
   justify-self: end;
@@ -25,16 +31,6 @@
 }
 .screen:not([data-front]) { rotate: 2deg; }
 
-.tag {
-  display: inline-block;
-  margin-bottom: var(--space-stack-sm);
-  font-size: var(--text-label-size);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--text-label-tracking);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-.screen[data-front] .tag { color: var(--color-text); }
 
 .shot {
   position: relative;
@@ -54,25 +50,13 @@
 
 /* Tela de trás: apagada, acende e se inclina um pouco no hover, convidando o clique */
 .screen:not([data-front]) .shot {
-  filter: grayscale(0.6) opacity(0.7);
+  filter: opacity(0.85);
   transition:
     filter var(--motion-ui),
     transform var(--motion-ui);
 }
-.screen:not([data-front]):hover .shot,
-.screen:not([data-front]):focus-within .shot {
-  filter: none;
-  transform: translate(6px, -6px) rotate(1deg);
-}
 
-.bring {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-  cursor: pointer;
-}
+
 
 .spot {
   position: absolute;
@@ -122,8 +106,8 @@
   position: absolute;
   top: 50%;
   width: max-content;
-  max-width: 260px;
-  padding: 14px 18px;
+  max-width: 320px;
+  padding: 16px 20px;
   translate: 0 -50%;
   border: 3px solid var(--screen-stack-tip-border);
   border-radius: 18px;
@@ -131,12 +115,36 @@
   box-shadow: var(--polaroid-shadow-lift);
   color: var(--color-text);
   font-weight: var(--font-weight-semibold);
-  font-size: var(--text-body-size);
-  line-height: 1.3;
+  font-size: var(--case-text-sm-size);
+  line-height: 1.25;
   pointer-events: none;
 }
-.tip[data-side='right'] { left: calc(100% + 14px); }
-.tip[data-side='left'] { right: calc(100% + 14px); }
+.tip[data-side='right'] { left: calc(100% + 20px); }
+.tip[data-side='left'] { right: calc(100% + 20px); }
+
+/* Rabinho de balão de cartoon, apontando para a bolinha */
+.tip::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  background: var(--screen-stack-tip-bg);
+  border: 0 solid var(--screen-stack-tip-border);
+  translate: 0 -50%;
+  rotate: 45deg;
+  skew: 12deg 12deg;
+}
+.tip[data-side='right']::before {
+  left: -11px;
+  border-left-width: 3px;
+  border-bottom-width: 3px;
+}
+.tip[data-side='left']::before {
+  right: -11px;
+  border-top-width: 3px;
+  border-right-width: 3px;
+}
 
 .hint {
   display: flex;
@@ -145,7 +153,8 @@
   margin-top: var(--space-stack-sm);
   padding-left: 8%;
   font-size: var(--case-text-sm-size);
-  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+  color: var(--screen-stack-hint);
 }
 
 .doodle {
@@ -155,8 +164,8 @@
 }
 .line,
 .head {
-  stroke: var(--farewell-line);
-  stroke-width: var(--farewell-line-width);
+  stroke: var(--screen-stack-doodle);
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

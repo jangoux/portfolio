@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { motion, useInView } from 'motion/react'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { ease, inViewMargin } from '../../../motion/presets'
+import { SegmentedControl } from '../../ui/SegmentedControl'
 import styles from './ScreenStack.module.css'
 
 export interface Hotspot {
@@ -25,8 +26,8 @@ export interface ScreenStackProps {
   screens: readonly StackScreen[]
   /** Dica manuscrita ao lado do rabisco. */
   hint: string
-  /** Texto do botão invisível que traz a tela de trás (recebe o nome da tela). */
-  bringLabel?: string
+  /** Nome do seletor de telas, para leitores de tela. */
+  switchLabel?: string
 }
 
 /** Rabisco tracejado que sobe enrolando até a pilha, no estilo da despedida da home. */
@@ -37,7 +38,7 @@ const HEAD = 'M104 14 L116 6 L119 21'
  * Prints empilhados: a tela da frente mostra bolinhas nas features (o texto aparece
  * no hover, no foco ou no toque); a de trás espia ao lado e vem para frente no clique.
  */
-export function ScreenStack({ screens, hint, bringLabel = 'Trazer para frente: ' }: ScreenStackProps) {
+export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: ScreenStackProps) {
   const root = useRef<HTMLElement>(null)
   const inView = useInView(root, { once: true, margin: inViewMargin })
   const reduced = useReducedMotion()
@@ -54,6 +55,14 @@ export function ScreenStack({ screens, hint, bringLabel = 'Trazer para frente: '
   return (
     <figure ref={root} className={styles.root} data-wide data-shown={show || undefined}>
       <div className={styles.stack}>
+        <div className={styles.switch}>
+          <SegmentedControl
+            label={switchLabel}
+            value={front}
+            onChange={bring}
+            options={screens.map((s, i) => ({ value: i, label: s.name }))}
+          />
+        </div>
         {screens.map((s, i) => {
           const isFront = i === front
           return (
@@ -65,7 +74,6 @@ export function ScreenStack({ screens, hint, bringLabel = 'Trazer para frente: '
               data-front={isFront || undefined}
               style={{ zIndex: isFront ? 2 : 1 }}
             >
-              <span className={styles.tag}>{s.name}</span>
               <div className={styles.shot} style={{ aspectRatio: String(s.ratio) }}>
                 <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
                 {isFront ? (
@@ -109,14 +117,7 @@ export function ScreenStack({ screens, hint, bringLabel = 'Trazer para frente: '
                       )}
                     </motion.span>
                   ))
-                ) : (
-                  <button type="button" className={styles.bring} onClick={() => bring(i)}>
-                    <span className={styles.visuallyHidden}>
-                      {bringLabel}
-                      {s.name}
-                    </span>
-                  </button>
-                )}
+                ) : null}
               </div>
             </motion.div>
           )

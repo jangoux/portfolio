@@ -261,7 +261,15 @@
   --screen-stack-dot-bg: var(--primitive-sky-300);
   --screen-stack-dot-fg: var(--color-text);
   --screen-stack-backdrop: var(--primitive-sky-100);
-  --screen-stack-tip-bg: var(--color-surface);
+  --screen-stack-tip-bg: var(--primitive-white);
+  --screen-stack-doodle: var(--primitive-sky-500);
+  --screen-stack-hint: var(--primitive-busca-blue-700);
+
+  /* Seletor segmentado (ui/SegmentedControl) */
+  --segmented-bg: var(--primitive-white);
+  --segmented-fg: var(--primitive-busca-blue-700);
+  --segmented-pill: var(--primitive-sky-300);
+  --segmented-fg-active: var(--color-text);
   --screen-stack-tip-border: var(--primitive-sky-500);
   --screen-stack-width: 74%;  /* largura de cada print na pilha */
   --screen-stack-drop: 9%;  /* quanto o print de trás desce */
