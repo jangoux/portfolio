@@ -22,7 +22,7 @@ export function StickyQuotes({ messages, cite }: StickyQuotesProps) {
   const show = inView || reduced
 
   return (
-    <aside ref={root} className={styles.root} data-stat>
+    <aside ref={root} className={styles.root} data-stat="wide">
       <ul role="list" className={styles.board}>
         {messages.map((m, i) => (
           <motion.li

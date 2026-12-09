@@ -3,6 +3,7 @@ import { Children, isValidElement, type ReactNode } from 'react'
 import { AgentReadinessMeter } from '../../interactive/AgentReadinessMeter'
 import { ScreenStack } from './ScreenStack'
 import { StickyQuotes } from './StickyQuotes'
+import { BigNumbers } from './BigNumbers'
 import { BarChart } from './BarChart'
 import { Callout } from './Callout'
 import { sectionId } from './CaseTimeline'
@@ -34,6 +35,7 @@ export const mdxComponents: MDXComponents = {
   Stat,
   ScreenStack,
   StickyQuotes,
+  BigNumbers,
   DiscoverySteps,
   DiscoveryStep,
   BarChart,
