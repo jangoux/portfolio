@@ -245,7 +245,7 @@
 
   /* Mural de polaroids do "sobre" */
   --polaroid-paper: color-mix(in srgb, var(--color-surface) 70%, var(--color-accent) 12%);
-  --polaroid-tape: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --polaroid-tape: color-mix(in srgb, var(--color-surface-muted) 70%, transparent);
   --polaroid-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 18%, transparent),
     0 6px 14px color-mix(in srgb, var(--color-text) 14%, transparent);
   --polaroid-shadow-lift: 0 2px 4px color-mix(in srgb, var(--color-text) 16%, transparent),

@@ -35,12 +35,9 @@
   gap: var(--space-stack-lg);
 }
 
-.image {
-  display: block;
+.media {
   width: 100%;
-  height: auto;
-  border-radius: var(--case-card-radius-outer);
-  transform: translate(32px, -104px) rotate(3deg);
+  transform: translate(32px, -104px);
 }
 
 .about h2 {
@@ -56,9 +53,9 @@
     margin-bottom: 0;
   }
 
-  .image {
+  .media {
     width: min(100%, 790px);
     justify-self: center;
-    transform: translateX(32px) rotate(3deg);
+    transform: none;
   }
 }

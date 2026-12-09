@@ -12,7 +12,8 @@ import { photos } from '../../content/photos'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useLocale } from '../../hooks/useLocale'
 import styles from './HomePage.module.css'
-import aboutCollage from '../../../referencia/about-collage.webp'
+import { aboutPhotos } from '../../content/aboutPhotos'
+import { PolaroidWall } from '../../components/home/PolaroidWall'
 import farewellPhoto from '../../../referencia/farewell-photo.webp'
 
 /** Âncoras usadas pelo cabeçalho (`#/pt-BR#cases`). */
@@ -50,10 +51,16 @@ export function HomePage() {
         <About
           id={HOME_SECTIONS.about}
           title={t('home.about.title')}
-          image={{
-            src: aboutCollage,
-            alt: t('home.about.imageAlt'),
-          }}
+          media={
+            <PolaroidWall
+              hint={t('home.about.photos.hint')}
+              closeLabel={t('home.about.photos.close')}
+              photos={aboutPhotos.map((p, i) => ({
+                ...p,
+                caption: t('home.about.photos.items', { returnObjects: true })[i],
+              }))}
+            />
+          }
           sides={[
             {
               key: 'professional',

@@ -1,0 +1,235 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-stack-sm);
+}
+
+/* Mesma proporção da montagem (3:4) */
+.wall {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+.slot {
+  position: absolute;
+}
+
+.trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  perspective: 900px;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+/* Moldura de polaroid: borda fina em cima e nos lados, mais larga embaixo */
+.frame {
+  position: relative;
+  display: block;
+  padding: 6% 6% 22%;
+  background: var(--polaroid-paper);
+  box-shadow: var(--polaroid-shadow);
+  transform-origin: 0% 100%;
+  transition:
+    transform var(--motion-ui),
+    box-shadow var(--motion-ui);
+}
+
+/* Papel levemente texturizado */
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Canto que levanta no hover: um brilho no canto superior direito */
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    225deg,
+    color-mix(in srgb, var(--color-surface) 70%, transparent) 0%,
+    transparent 22%
+  );
+  transition: opacity var(--motion-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover .frame,
+  .trigger:focus-visible .frame {
+    transform: translateY(-6px) rotateX(7deg) rotateY(-9deg) rotateZ(-1deg);
+    box-shadow: var(--polaroid-shadow-lift);
+  }
+
+  .trigger:hover .frame::after,
+  .trigger:focus-visible .frame::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger:hover .frame,
+  .trigger:focus-visible .frame {
+    transform: none;
+  }
+}
+
+/* Foto com cara de filme: cores lavadas, grão e vinheta */
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.18) saturate(0.88) contrast(0.94) brightness(1.03);
+}
+
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, color-mix(in srgb, var(--color-text) 28%, transparent) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Fita adesiva */
+.tape {
+  position: absolute;
+  z-index: 2;
+  top: -5%;
+  width: 34%;
+  height: 9%;
+  background: var(--polaroid-tape);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 10%, transparent);
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 100% 4%, 96% 50%, 100% 96%, 92% 100%, 86% 90%, 0 100%, 3% 50%);
+}
+
+.tape-left {
+  left: -6%;
+  transform: rotate(-32deg);
+  top: 2%;
+}
+
+.tape-center {
+  left: 33%;
+  transform: rotate(-3deg);
+}
+
+.tape-right {
+  right: -6%;
+  transform: rotate(30deg);
+  top: 2%;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-stack-md);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--polaroid-backdrop);
+  cursor: zoom-out;
+}
+
+.modal {
+  position: relative;
+  width: min(92vw, 78vh, 640px);
+}
+
+.large {
+  padding: 4% 4% 4%;
+}
+
+.large .photo {
+  aspect-ratio: 1;
+}
+
+.caption {
+  display: block;
+  padding: 4% 2% 1%;
+  font-size: var(--polaroid-caption-size);
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface-inverse-strong);
+  color: var(--color-text-on-inverse);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--color-focus-ring-on-inverse);
+  outline-offset: 2px;
+}
+
+.caption {
+  animation: caption-in var(--motion-enter) 0.25s both;
+}
+
+.fade {
+  opacity: 0;
+  transition: opacity var(--motion-ui);
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.close {
+  animation: caption-in var(--motion-ui) 0.3s both;
+}
+
+.large .tape {
+  display: none;
+}
