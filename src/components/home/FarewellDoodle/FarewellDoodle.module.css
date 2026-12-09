@@ -73,7 +73,7 @@
 
 .photo {
   width: var(--farewell-photo-width);
-  height: var(--farewell-photo-height);
+  height: fit-content;
   max-width: 100%;
 }
 
