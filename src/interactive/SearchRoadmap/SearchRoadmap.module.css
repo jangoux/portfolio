@@ -186,14 +186,11 @@
   color: var(--color-text);
 }
 
-/* Painel no visual do Busca Legislação, só com a forma dos campos */
+/* Painel do MVP: os campos direto na página, sem o bloco azul-claro dos modelos seguintes */
 .panel {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 14px;
-  border-radius: 8px;
-  background: var(--busca-panel);
 }
 
 .row {
