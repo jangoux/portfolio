@@ -58,7 +58,12 @@ function CaseArticle({ source, slug }: { source: CaseSource; slug: string }) {
       <div className={styles.layout} data-timeline={milestones ? true : undefined}>
         {milestones && (
           <div className={styles.timeline}>
-            <CaseTimeline milestones={milestones} label={t('case.timeline')} containerId="case-body" />
+            <CaseTimeline
+              milestones={milestones}
+              label={t('case.timeline')}
+              containerId="case-body"
+              nowLabel={t('case.now')}
+            />
           </div>
         )}
         <div id="case-body" className={styles.body}>

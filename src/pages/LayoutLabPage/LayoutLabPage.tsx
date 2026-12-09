@@ -251,7 +251,7 @@ function VariantD() {
 
       <div className={s.d}>
         <aside className={s.dToc}>
-          <CaseTimeline milestones={MARCOS} label="Linha do tempo" containerId="lab-body" />
+          <CaseTimeline milestones={MARCOS} label="Linha do tempo" containerId="lab-body" nowLabel="Hoje" />
         </aside>
 
         <div className={s.dBody} id="lab-body">

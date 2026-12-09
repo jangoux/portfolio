@@ -1,6 +1,5 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { transition } from '../../../motion/presets'
+import { scrollToSection } from './scrollToSection'
 import { sectionId } from './sectionId'
 import styles from './CaseTimeline.module.css'
 
@@ -18,6 +17,8 @@ export interface CaseTimelineProps {
   label: string
   /** Id do corpo do case: de lá saem as seções (h2) e o preenchimento da leitura. */
   containerId: string
+  /** Rótulo grande das seções sem ano ("Em andamento"). */
+  nowLabel: string
 }
 
 interface Section {
@@ -40,13 +41,22 @@ function readSections(container: HTMLElement, milestones: readonly TimelineMiles
   return sections
 }
 
+/** Anos de uma seção, para o rótulo grande: "2024", "2025–26", "Hoje". */
+function yearsOf(ms: readonly TimelineMilestone[], nowLabel: string) {
+  const years = ms.flatMap((m) => m.data.match(/\d{4}/g) ?? []).map(Number)
+  if (!years.length) return ms.length ? nowLabel : ''
+  const min = Math.min(...years)
+  const max = Math.max(...years)
+  return min === max ? String(min) : `${min}–${String(max).slice(2)}`
+}
+
 const dateOf = (m: TimelineMilestone) => (m.aproximada ? `~ ${m.data}` : m.data)
 
 /**
  * Índice + timeline flutuantes. Coluna fixa no desktop, barra fina no topo no celular.
  * A seção em tela abre e mostra seus marcos; o marco cuja seção já foi alcançada fica em pêssego.
  */
-export function CaseTimeline({ milestones, label, containerId }: CaseTimelineProps) {
+export function CaseTimeline({ milestones, label, containerId, nowLabel }: CaseTimelineProps) {
   const [sections, setSections] = useState<Section[]>([])
   const [currentSection, setCurrentSection] = useState<string | null>(null)
   const [currentTarget, setCurrentTarget] = useState<string | null>(null)
@@ -104,7 +114,7 @@ export function CaseTimeline({ milestones, label, containerId }: CaseTimelinePro
   const go = (id: string) => (e: React.MouseEvent) => {
     // HashRouter: o # é da rota, então a rolagem é feita aqui
     e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    scrollToSection(id)
   }
 
   const pct = `${Math.round(progress * 100)}%`
@@ -127,21 +137,14 @@ export function CaseTimeline({ milestones, label, containerId }: CaseTimelinePro
                   aria-current={open ? 'location' : undefined}
                   className={styles.sectionLink}
                 >
-                  <span>{s.label}</span>
-                  {!open && s.milestones.length > 0 && (
-                    <span className={styles.dates}>{s.milestones.map(dateOf).join(' · ')}</span>
-                  )}
+                  {s.milestones.length > 0 && <span className={styles.year}>{yearsOf(s.milestones, nowLabel)}</span>}
+                  <span className={styles.label}>{s.label}</span>
                 </a>
-                <AnimatePresence initial={false}>
-                  {open && s.milestones.length > 0 && (
-                    <motion.ol
-                      role="list"
-                      className={styles.milestones}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={transition.ui}
-                    >
+                {s.milestones.length > 0 && (
+                  // Abre com transição de CSS (grid 0fr → 1fr). Animar `height: auto` no Motion
+                  // chama window.scrollTo para medir e interrompe a rolagem suave do clique.
+                  <div className={styles.reveal} data-open={open || undefined} inert={!open}>
+                    <ol role="list" className={styles.milestones}>
                       {s.milestones.map((m) => {
                         const active = m === activeMilestone
                         return (
@@ -157,9 +160,9 @@ export function CaseTimeline({ milestones, label, containerId }: CaseTimelinePro
                           </li>
                         )
                       })}
-                    </motion.ol>
-                  )}
-                </AnimatePresence>
+                    </ol>
+                  </div>
+                )}
               </li>
             )
           })}
