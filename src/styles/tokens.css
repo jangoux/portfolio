@@ -272,7 +272,7 @@
   --sticky-tape-sheen: var(--primitive-white);
   --sticky-text-size: 21px;
   --sticky-inset: 40px;  /* respiro entre os bilhetes e a borda direita */
-  --sticky-lift: -56px;  /* sobe a pilha de bilhetes na margem */
+  --sticky-lift: 16px;  /* sobe a pilha de bilhetes na margem */
 
   /* Números grandes (case/BigNumbers) */
   --bignum-size: clamp(88px, 8vw, 128px);
