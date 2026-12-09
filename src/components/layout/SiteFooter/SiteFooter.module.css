@@ -1,8 +1,8 @@
 .footer {
   border-top: var(--divider);
-  padding-block: var(--space-stack-lg);
-  font-size: var(--text-label-size);
-  letter-spacing: 0.02em;
+  padding-block: var(--space-stack-md) calc(var(--space-stack-lg) - var(--space-stack-sm) / 1.5);
+  font-size: 13px;
+  color: var(--color-text-muted);
 }
 
 .row {
@@ -10,8 +10,4 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-stack-sm) var(--space-inline-gap);
-}
-
-.muted {
-  color: var(--color-text-muted);
 }

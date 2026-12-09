@@ -1,0 +1,27 @@
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-stack-md) var(--space-stack-lg);
+}
+
+.text {
+  display: flex;
+  flex: 1 1 480px;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  max-width: 760px;
+  font-size: var(--text-body-lg-size);
+  line-height: 1.6;
+}
+
+.title {
+  font-size: var(--about-side-title-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.photo {
+  flex: 0 0 var(--about-photo-width);
+  max-width: 100%;
+}

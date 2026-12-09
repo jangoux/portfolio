@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propostas de fundo com parallax · Ivan Jangoux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=League+Gothic&display=swap" rel="stylesheet">
+<style>
+  /* Rascunho fora do app: paleta copiada de tokens.css */
+  :root {
+    --page: #F8F8F8; --warm: #E9E6E7; --warm-2: #DEDADC; --mid: #606067; --slate: #8B94A7;
+    --graphite: #2F3745; --ink: #1C2028; --peach: #F0D0B0; --white: #fff;
+    --sans: 'Archivo', system-ui, sans-serif; --display: 'League Gothic', Impact, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--sans); background: var(--page); color: var(--ink); }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .muted { color: var(--mid); }
+  .switch { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 24px; background: var(--ink); color: var(--white); }
+  .switch span { margin-right: auto; }
+  .switch button { font: inherit; padding: 7px 14px; border: 1px solid #3A4354; border-radius: 999px; background: none; color: var(--white); cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--peach); color: var(--ink); border-color: var(--peach); }
+  .note { position: fixed; bottom: 16px; left: 50%; translate: -50% 0; z-index: 50; max-width: 640px; padding: 10px 16px; border-radius: 10px; background: var(--white); border: 1px solid var(--warm-2); font-size: 14px; line-height: 1.45; color: var(--mid); }
+  .note b { color: var(--ink); }
+
+  .hero { position: relative; overflow: clip; padding-top: 56px; }
+  .bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .bg > * { position: absolute; will-change: transform; }
+  .bg[hidden] { display: none; }
+  .content { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; padding: 0 48px; }
+  .fakeHeader { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 40px; }
+  .fakeHeader nav { display: flex; gap: 28px; }
+  .giant { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .82; white-space: nowrap;
+    display: flex; justify-content: space-between; font-size: 22vw; }
+  @media (min-width: 1440px) { .giant { font-size: 316px; } }
+  .row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 24px 0 48px; border-bottom: 1px solid var(--ink); }
+  .row .lead { font-size: 20px; font-weight: 500; }
+  mark { background: var(--peach); color: inherit; }
+  .cta { justify-self: end; display: inline-flex; gap: 12px; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: var(--white);
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+  .clients { display: flex; justify-content: space-between; align-items: center; padding: 48px 0; font-weight: 600; font-size: 22px; color: var(--mid); }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 0 0 160px; }
+  .card { aspect-ratio: 4/3; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card.dark { background: var(--graphite); color: var(--white); }
+  .card.dark .num { color: var(--peach); }
+  .card.acc { background: var(--slate); }
+  .card .num { font-family: var(--display); font-size: clamp(80px, 10vw, 160px); line-height: .85; }
+
+  /* ── A · Processo: artefatos de trabalho, bem apagados ── */
+  .postit { width: 150px; height: 130px; background: var(--warm); border-radius: 2px; padding: 14px; font-style: italic; font-size: 15px; color: var(--mid); }
+  .postit.p { background: #F6E6D6; }
+  .wire { border: 1.5px dashed var(--warm-2); border-radius: 10px; }
+  .wire::before { content: ''; position: absolute; left: 12px; right: 40%; top: 14px; height: 10px; border-radius: 4px; background: var(--warm); }
+  .wire::after { content: ''; position: absolute; left: 12px; right: 12px; top: 36px; bottom: 12px; border-radius: 6px; background: repeating-linear-gradient(var(--warm) 0 8px, transparent 8px 20px); opacity: .7; }
+  .map { width: 280px; height: 160px; }
+  .map svg { width: 100%; height: 100%; }
+  .map rect { fill: var(--page); stroke: var(--warm-2); stroke-width: 1.5; }
+  .map path { fill: none; stroke: var(--warm-2); stroke-width: 1.5; }
+
+  /* ── B · Grade: papel milimetrado com réguas e medidas ── */
+  .grid { inset: -40% 0 0 0 !important; background-image: linear-gradient(rgba(28,32,40,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(28,32,40,.06) 1px, transparent 1px);
+    background-size: 32px 32px; }
+  .measure { font: 500 12px ui-monospace, Menlo, monospace; color: #A7AAB4; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .measure i { display: block; height: 1px; background: #C9CBD2; position: relative; }
+  .measure i::before, .measure i::after { content: ''; position: absolute; top: -4px; width: 1px; height: 9px; background: #C9CBD2; }
+  .measure i::before { left: 0; } .measure i::after { right: 0; }
+  .measure.v { flex-direction: column; }
+  .measure.v i { width: 1px; height: var(--len); }
+  .measure.v i::before, .measure.v i::after { top: auto; left: -4px; width: 9px; height: 1px; }
+  .measure.v i::before { top: 0; } .measure.v i::after { bottom: 0; }
+  .swatch { display: flex; gap: 6px; align-items: center; font: 500 12px ui-monospace, monospace; color: #A7AAB4; }
+  .swatch b { width: 22px; height: 22px; border-radius: 4px; border: 1px solid var(--warm-2); }
+
+  /* ── C · Números: os resultados dos cases, gigantes e só em contorno ── */
+  .big { font-family: var(--display); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--warm-2); white-space: nowrap; }
+
+  @media (max-width: 800px) {
+    .content { padding: 0 20px; }
+    .fakeHeader nav { display: none; }
+    .row { grid-template-columns: 1fr; } .cta { justify-self: start; }
+    .clients { flex-wrap: wrap; gap: 16px; font-size: 16px; }
+    .cases { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="switch" role="toolbar" aria-label="Fundos">
+  <span class="label">Fundo com parallax no scroll</span>
+  <button type="button" data-bg="none" aria-pressed="false">Sem fundo</button>
+  <button type="button" data-bg="a" aria-pressed="true">A · Processo</button>
+  <button type="button" data-bg="b" aria-pressed="false">B · Grade e medidas</button>
+  <button type="button" data-bg="c" aria-pressed="false">C · Números</button>
+</div>
+
+<p class="note" id="note"></p>
+
+<section class="hero">
+  <!-- A: artefatos -->
+  <div class="bg" data-for="a" aria-hidden="true">
+    <div class="postit" data-speed="0.45" style="left:4%;top:8%;rotate:-5deg">“não acho a lei”</div>
+    <div class="postit p" data-speed="0.25" style="left:78%;top:4%;rotate:4deg">“busco pelo número”</div>
+    <div class="map" data-speed="0.15" style="left:60%;top:30%">
+      <svg viewBox="0 0 280 160"><path d="M140 34 V60 H50 V84 M140 60 V84 M140 60 H230 V84"/><rect x="100" y="6" width="80" height="28" rx="5"/><rect x="10" y="84" width="80" height="28" rx="5"/><rect x="100" y="84" width="80" height="28" rx="5"/><rect x="190" y="84" width="80" height="28" rx="5"/></svg>
+    </div>
+    <div class="wire" data-speed="0.35" style="left:12%;top:52%;width:220px;height:280px"></div>
+    <div class="postit" data-speed="0.55" style="left:40%;top:70%;rotate:3deg">“uso o Ctrl+F”</div>
+    <div class="wire" data-speed="0.2" style="left:82%;top:62%;width:180px;height:220px"></div>
+    <div class="postit p" data-speed="0.4" style="left:2%;top:88%;rotate:-2deg">“leio no PDF”</div>
+  </div>
+
+  <!-- B: grade e medidas -->
+  <div class="bg" data-for="b" aria-hidden="true" hidden>
+    <div class="grid" data-speed="0.3"></div>
+    <div class="measure" data-speed="0.5" style="left:4%;top:14%"><i style="width:180px"></i>180</div>
+    <div class="measure v" data-speed="0.4" style="left:94%;top:10%;--len:220px"><i></i>220</div>
+    <div class="swatch" data-speed="0.6" style="left:70%;top:46%"><b style="background:var(--peach)"></b>--color-accent</div>
+    <div class="swatch" data-speed="0.35" style="left:8%;top:62%"><b style="background:var(--ink)"></b>--color-text</div>
+    <div class="measure" data-speed="0.25" style="left:46%;top:78%"><i style="width:96px"></i>--space-section · 96</div>
+    <div class="swatch" data-speed="0.5" style="left:84%;top:86%"><b style="background:var(--slate)"></b>--color-surface-accent</div>
+  </div>
+
+  <!-- C: números -->
+  <div class="bg" data-for="c" aria-hidden="true" hidden>
+    <div class="big" data-speed="0.5" style="left:-4%;top:26%;font-size:46vw">−30%</div>
+    <div class="big" data-speed="0.2" style="left:62%;top:50%;font-size:54vw">48</div>
+  </div>
+
+  <div class="content">
+    <header class="fakeHeader"><strong>Ivan Jangoux</strong><nav class="label"><span>Cases</span><span>Sobre</span><span>CV</span><span>Contato</span></nav></header>
+    <h1 class="giant"><span>IVAN</span><span>JANGOUX</span></h1>
+    <div class="row">
+      <p class="label muted">Product <mark>Design</mark>er · Belém, PA</p>
+      <p class="lead"><mark>Design</mark> de produto · <mark>Design</mark> systems · IA</p>
+      <a class="cta" href="#">Ver cases <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="clients"><span class="label muted">Já colaborei com</span><span>FADESP</span><span>SEFA/PA</span><span>OdontoPrev</span><span>Paguru</span><span>Encibra</span><span>2GoBank</span></div>
+    <div class="cases">
+      <div class="card dark"><span class="label">01 · SEFA/PA</span><span class="num">−30%</span><span class="label">Busca Legislação</span></div>
+      <div class="card acc"><span class="label">02 · Antichaos</span><span class="num">48</span><span class="label">Design system agêntico</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const notes = {
+    none: '<b>Sem fundo.</b> Para comparar.',
+    a: '<b>A · Processo.</b> Post-its de discovery, um mapa do site e wireframes, bem apagados, em velocidades diferentes. Conta o processo sem disputar com o nome.',
+    b: '<b>B · Grade e medidas.</b> Papel milimetrado com réguas, medidas e tokens soltos. Lado design system; o mais discreto.',
+    c: '<b>C · Números.</b> Os resultados dos cases (−30%, 48) gigantes, só no contorno, passando atrás. Antecipa os cards.',
+  }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const note = document.getElementById('note')
+  const layers = [...document.querySelectorAll('.bg')]
+  let items = []
+  function choose(id) {
+    document.querySelectorAll('[data-bg]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bg === id)))
+    layers.forEach((l) => (l.hidden = l.dataset.for !== id))
+    items = [...document.querySelectorAll(`.bg[data-for="${id}"] [data-speed]`)]
+    note.innerHTML = notes[id]
+    update()
+  }
+  // Cada peça sobe mais devagar (ou mais rápido) que a página: speed 0 = acompanha, 0.5 = metade
+  function update() {
+    if (reduced) return
+    const y = scrollY
+    items.forEach((el) => (el.style.transform = `translate3d(0, ${(y * Number(el.dataset.speed)).toFixed(1)}px, 0)`))
+  }
+  addEventListener('scroll', () => requestAnimationFrame(update), { passive: true })
+  document.querySelectorAll('[data-bg]').forEach((b) => b.addEventListener('click', () => choose(b.dataset.bg)))
+  choose('a')
+</script>
+</body>
+</html>

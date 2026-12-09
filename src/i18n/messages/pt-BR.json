@@ -56,17 +56,46 @@
     },
     "about": {
       "title": "Sobre mim",
-      "paragraphs": [
-        "Natural do Pará, comecei minha jornada em UX e UI Design em 2020. Porém, minha história com tecnologia começa já quando criança, vendo meu pai brincar com a linguagem de programação Basic. Sou graduado em Ciência da Computação, porém o mundo dá voltas e, assim que saí da faculdade, virei Produtor Musical, profissão que exerci por cerca de 15 anos.",
-        "Além da tecnologia e da música, sou pai de gato, apaixonado por aviação, games e basquete, bem como viajar para estar perto de minhas filhas, de 15 e 17 anos, que moram a 7 mil km, do outro lado do Atlântico."
-      ]
+      "professional": {
+        "title": "O lado profissional",
+        "paragraphs": [
+          "Sou graduado em Ciência da Computação e comecei minha jornada em UX e UI Design em 2020. Hoje sou Product Designer na SEFA/PA, pela FADESP, e cuido do produto do discovery ao código: pesquisa, interface, design system e front-end com IA.",
+          "No caminho, colaborei com OdontoPrev, Paguru, Encibra e 2GoBank, de planos odontológicos a fintech.",
+          "Gosto de pegar sistema público complexo e deixar simples para quem usa, trabalhando junto com dev, QA e produto."
+        ]
+      },
+      "personal": {
+        "title": "O lado pessoal",
+        "paragraphs": [
+          "Sou natural do Pará. Minha história com tecnologia começa criança, vendo meu pai brincar com a linguagem Basic. Mas o mundo dá voltas: assim que saí da faculdade, virei Produtor Musical, e foram cerca de 15 anos nessa profissão.",
+          "Fora do trabalho, sou pai de gato, apaixonado por aviação, games e basquete, e viajo para ficar perto das minhas filhas, de 15 e 17 anos, que moram a 7 mil km, do outro lado do Atlântico."
+        ]
+      }
     },
     "contact": {
-      "title": "Vamos conversar",
-      "email": "E-mail",
+      "title": "Bora trabalhar juntos… ou só dar um oi!",
+      "email": "Mandar um email",
       "linkedin": "LinkedIn",
       "whatsapp": "WhatsApp",
-      "newTab": "(abre em nova aba)"
+      "newTab": "(abre em nova aba)",
+      "cv": "Ver meu currículo"
+    },
+    "photos": {
+      "professional": {
+        "alt": "Ivan trabalhando",
+        "placeholder": "Foto · Ivan trabalhando"
+      },
+      "personal": {
+        "alt": "Ivan fora do trabalho",
+        "placeholder": "Foto · Ivan fora do trabalho"
+      },
+      "waving": {
+        "alt": "Ivan sorrindo e acenando em despedida",
+        "placeholder": "Foto · Ivan acenando"
+      }
+    },
+    "farewell": {
+      "title": "Valeu pela visita. Até mais!"
     }
   },
   "case": {
@@ -83,8 +112,8 @@
     "metrics": "Resultados em destaque"
   },
   "footer": {
-    "rights": "© {{year}} Ivan Jangoux",
-    "builtWith": "Feito com React, sem template."
+    "rights": "© {{year}} Ivan Jangoux · Feito em Belém, PA",
+    "builtWith": "Feito em React, com Archivo e League Gothic"
   },
   "notFound": {
     "eyebrow": "Erro 404 · Página não encontrada",

@@ -1,0 +1,93 @@
+.farewell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: var(--space-page-gutter);
+}
+
+.doodle {
+  width: var(--farewell-doodle-width);
+  height: auto;
+  margin-top: calc(var(--space-section) - var(--space-stack-md));
+  overflow: visible;
+}
+
+.line,
+.arrow {
+  stroke: var(--farewell-line);
+  stroke-width: var(--farewell-line-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Depois de desenhada, os traços seguem andando devagar, como formiguinhas */
+.line {
+  stroke-dasharray: 7 7;
+}
+
+.farewell[data-drawn] .line {
+  animation: march 1.4s linear infinite;
+  animation-delay: var(--farewell-draw-duration);
+}
+
+@keyframes march {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.reveal {
+  stroke: white;
+  stroke-width: 8;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.farewell[data-drawn] .reveal {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--farewell-draw-duration) var(--farewell-draw-ease);
+}
+
+.arrow {
+  opacity: 0;
+  transform: translateY(-6px);
+  transform-box: fill-box;
+}
+
+.farewell[data-drawn] .arrow {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-ui),
+    transform var(--motion-enter);
+  transition-delay: var(--farewell-draw-duration);
+}
+
+.title {
+  margin-block: var(--space-stack-md) var(--space-stack-lg);
+  font-size: var(--farewell-title-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.photo {
+  width: var(--farewell-photo-width);
+  max-width: 100%;
+}
+
+/* Sem movimento: a linha já aparece inteira e parada */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    stroke-dashoffset: 0;
+  }
+
+  .arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .farewell[data-drawn] .line {
+    animation: none;
+  }
+}

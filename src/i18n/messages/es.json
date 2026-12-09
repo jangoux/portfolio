@@ -44,29 +44,58 @@
       "busca-legislacao": {
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
-        "illustrationAlt": "Pantalla de inicio de Busca Legislação, con el formulario de búsqueda y las categorías, y el Ctrl+F del sitio resaltando “Estadual” en los resultados.",
+        "illustrationAlt": "Pantalla inicial de Busca Legislação, con el formulario de búsqueda y las categorías, y el Ctrl+F del sitio resaltando el término “Estadual” en los resultados.",
         "description": "Una búsqueda nueva que los usuarios no adoptaron, dos años midiendo el uso y tres rediseños hasta que la gente dejó el sitio antiguo."
       },
       "antichaos": {
         "kicker": "Design system agéntico",
         "title": "Antichaos",
-        "illustrationAlt": "Catálogo de componentes de Antichaos y, delante, el editor donde la IA consulta el design system y genera un botón conforme.",
-        "description": "El design system dejó de ser cosa de diseñadores y se volvió real cuando empezó a servir a dev, QA, producto y a los agentes de IA que programan con el equipo."
+        "illustrationAlt": "Catálogo de componentes de Antichaos y, delante, el editor en el que la IA consulta el design system y genera un botón conforme.",
+        "description": "El design system dejó de ser cosa de diseñadores y se hizo realidad cuando empezó a servir a dev, QA, producto y a los agentes de IA que programan junto al equipo."
       }
     },
     "about": {
       "title": "Sobre mí",
-      "paragraphs": [
-        "Nacido en Pará, en el norte de Brasil, empecé mi camino en diseño UX y UI en 2020. Pero mi historia con la tecnología comienza de niño, viendo a mi padre jugar con el lenguaje de programación Basic. Me gradué en Ciencias de la Computación, pero la vida da vueltas y, nada más salir de la universidad, me hice productor musical, profesión que ejercí durante unos 15 años.",
-        "Además de la tecnología y la música, tengo un gato y me apasionan la aviación, los videojuegos y el baloncesto, y también viajar para estar cerca de mis hijas, de 15 y 17 años, que viven a 7.000 km, al otro lado del Atlántico."
-      ]
+      "professional": {
+        "title": "El lado profesional",
+        "paragraphs": [
+          "Soy licenciado en Ciencias de la Computación y empecé mi camino en UX y UI Design en 2020. Hoy soy Product Designer en la SEFA/PA, a través de la FADESP, y me ocupo del producto del discovery al código: investigación, interfaz, design system y front-end con IA.",
+          "Por el camino, colaboré con OdontoPrev, Paguru, Encibra y 2GoBank, de planes dentales a fintech.",
+          "Me gusta tomar un sistema público complejo y hacerlo simple para quien lo usa, trabajando junto a dev, QA y producto."
+        ]
+      },
+      "personal": {
+        "title": "El lado personal",
+        "paragraphs": [
+          "Soy de Pará, en la Amazonia brasileña. Mi historia con la tecnología empieza de niño, viendo a mi padre jugar con el lenguaje BASIC. Pero la vida da vueltas: nada más salir de la universidad me hice Productor Musical, y fueron unos 15 años en esa profesión.",
+          "Fuera del trabajo, soy padre de un gato, apasionado por la aviación, los videojuegos y el baloncesto, y viajo para estar cerca de mis hijas, de 15 y 17 años, que viven a 7.000 km, al otro lado del Atlántico."
+        ]
+      }
     },
     "contact": {
-      "title": "Hablemos",
-      "email": "Correo",
+      "title": "¡Trabajemos juntos… o solo pasa a saludar!",
+      "email": "Enviar un email",
       "linkedin": "LinkedIn",
       "whatsapp": "WhatsApp",
-      "newTab": "(se abre en una pestaña nueva)"
+      "newTab": "(se abre en una pestaña nueva)",
+      "cv": "Ver mi currículum"
+    },
+    "photos": {
+      "professional": {
+        "alt": "Ivan trabajando",
+        "placeholder": "Foto · Ivan trabajando"
+      },
+      "personal": {
+        "alt": "Ivan fuera del trabajo",
+        "placeholder": "Foto · Ivan fuera del trabajo"
+      },
+      "waving": {
+        "alt": "Ivan sonriendo y saludando con la mano",
+        "placeholder": "Foto · Ivan saludando"
+      }
+    },
+    "farewell": {
+      "title": "Gracias por la visita. ¡Hasta pronto!"
     }
   },
   "case": {
@@ -83,8 +112,8 @@
     "metrics": "Resultados destacados"
   },
   "footer": {
-    "rights": "© {{year}} Ivan Jangoux",
-    "builtWith": "Hecho con React, sin plantilla."
+    "rights": "© {{year}} Ivan Jangoux · Hecho en Belém, Brasil",
+    "builtWith": "Hecho en React, con Archivo y League Gothic"
   },
   "notFound": {
     "eyebrow": "Error 404 · Página no encontrada",

@@ -174,6 +174,20 @@
   .ai .ans.in { opacity: 1; }
   .dots i { display: inline-block; width: 5px; height: 5px; margin: 0 2px; border-radius: 50%; background: var(--peach); }
 
+
+  /* Lente de raio X: wireframe + código do título por baixo do nome */
+  .xray { position: absolute; z-index: 4; pointer-events: none; overflow: hidden;
+    background-color: var(--page);
+    background-image: linear-gradient(rgba(31,79,160,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(31,79,160,.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    clip-path: circle(0px at 50% 50%); transition: clip-path .7s var(--ease-enter); }
+  .xray.follow { transition: clip-path .12s linear; }
+  .xray .giant { color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
+  .xray .ch { outline: 1px dashed rgba(31,79,160,.45); outline-offset: -1px; }
+  .xray .base { position: absolute; left: 0; right: 0; border-top: 1px solid #E5484D; }
+  .xray code { position: absolute; font: 500 13px/1.5 ui-monospace, Menlo, monospace; color: var(--blue); white-space: pre; background: var(--page); padding: 2px 6px; }
+  .mp.up .bubble { top: auto; bottom: calc(100% + 8px); left: -6px; border-radius: 14px 14px 14px 4px; }
+
   @media (max-width: 800px) {
     .a { grid-template-columns: 1fr; padding: 16px 20px 64px; }
     .fakeHeader, .note { padding-inline: 20px; }
@@ -256,6 +270,7 @@
       <button type="button" data-cvar="cursor" aria-pressed="true">Cursor</button>
       <button type="button" data-cvar="inspect" aria-pressed="false">Inspecionar</button>
       <button type="button" data-cvar="ai" aria-pressed="false">Prompt</button>
+      <button type="button" data-cvar="mix" aria-pressed="false">Mistura</button>
     </span>
     <button class="replay" data-replay="c">Rever</button></p>
   <header class="fakeHeader"><strong>Ivan Jangoux</strong><nav class="label"><span>Cases</span><span>Sobre</span><span>CV</span><span>Contato</span></nav></header>
@@ -266,6 +281,7 @@
       <div class="bubble" id="mpBubble">Prazer! É isso que eu faço ↓</div>
     </div>
     <div class="insp" data-actor="inspect" aria-hidden="true" id="insp"></div>
+    <div class="xray" id="xray" aria-hidden="true"></div>
     <div class="ai" data-actor="ai" aria-hidden="true">
       <div class="ask" id="aiAsk"></div>
       <div class="ans" id="aiAns"></div>
@@ -389,7 +405,7 @@
     wrapC.querySelectorAll('[data-actor]').forEach((a) => a.classList.remove('in'))
     playGiant('giantC', 'rowC')
     await wait(1500); if (me !== run) return
-    await ({ cursor: actCursor, inspect: actInspect, ai: actAi })[cVar](me, hits)
+    await ({ cursor: actCursor, inspect: actInspect, ai: actAi, mix: actMix })[cVar](me, hits)
   }
 
   /* Cursor multiplayer: entra pela direita, seleciona as palavras, deixa um recado */
@@ -443,6 +459,89 @@
     await wait(700); if (me !== run) return
     ans.textContent = 'Design. De produto, de sistemas e com IA, em Belém.'
     for (const h of hits) { await wait(160); if (me !== run) return; h.classList.add('on') }
+  }
+
+  /* Mistura: a pergunta (IA) → o cursor marca as respostas (produto) → lente de raio X no nome (sistema) → recado em cima das marcas */
+  let lensOn = false
+  const xray = document.getElementById('xray')
+  function buildXray() {
+    const g = document.getElementById('giantC'), r = rel(g)
+    const fs = parseFloat(getComputedStyle(g).fontSize)
+    Object.assign(xray.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' })
+    xray.classList.remove('follow')
+    xray.style.clipPath = `circle(0px at 0px ${r.h / 2}px)`
+    xray.innerHTML = ''
+    const clone = g.cloneNode(true)
+    clone.removeAttribute('id'); clone.className = 'giant in'
+    clone.style.margin = '0'
+    xray.append(clone)
+    const base = document.createElement('div'); base.className = 'base'; base.style.top = (r.h * 0.93) + 'px'
+    const c1 = document.createElement('code'); c1.textContent = '<h1 class="name">'; Object.assign(c1.style, { left: '8px', top: '6px' })
+    const c2 = document.createElement('code'); c2.textContent = `font: 400 ${Math.round(fs)}px/0.82 var(--font-display);\ntext-transform: uppercase;`; Object.assign(c2.style, { left: '38%', top: '42%' })
+    const c3 = document.createElement('code'); c3.textContent = 'gap: 0.16em;  /* nome · sobrenome */'; Object.assign(c3.style, { left: '30%', top: '6px' })
+    const c4 = document.createElement('code'); c4.textContent = '</h1>'; Object.assign(c4.style, { right: '8px', bottom: '8px' })
+    xray.append(base, c1, c2, c3, c4)
+    return r
+  }
+  const lens = (x, y, R = 150) => (xray.style.clipPath = `circle(${R}px at ${x}px ${y}px)`)
+  // depois da demo, a lente segue o mouse de quem visita
+  document.getElementById('c').addEventListener('pointermove', (e) => {
+    if (!lensOn || !finePointer || reduced) return
+    const b = xray.getBoundingClientRect()
+    const inside = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom
+    xray.classList.add('follow')
+    lens(e.clientX - b.left, e.clientY - b.top, inside ? 150 : 0)
+  })
+
+  async function actMix(me, hits) {
+    const ai = wrapC.querySelector('.ai'), ask = document.getElementById('aiAsk')
+    const mp = wrapC.querySelector('.mp'), bubble = document.getElementById('mpBubble')
+    lensOn = false
+    ask.textContent = ''; ask.classList.remove('done'); document.getElementById('aiAns').classList.remove('in')
+    bubble.classList.remove('in'); mp.classList.remove('up')
+    const r = buildXray()
+    // 1. alguém pergunta
+    ai.classList.add('in')
+    for (const ch of 'o que o Ivan faz?') { ask.textContent += ch; await wait(50); if (me !== run) return }
+    ask.classList.add('done')
+    await wait(350); if (me !== run) return
+    // 2. o cursor do Ivan sai da pergunta e marca as respostas
+    const a = rel(ask)
+    mp.style.transition = 'none'
+    mp.style.transform = `translate(${a.x + a.w * 0.3}px, ${a.y + a.h}px)`
+    void mp.offsetWidth; mp.style.transition = ''
+    mp.classList.add('in')
+    await wait(200)
+    for (const h of hits) {
+      const hr = rel(h)
+      mp.style.transform = `translate(${hr.x + hr.w - 4}px, ${hr.y + hr.h * 0.6}px)`
+      await wait(600); if (me !== run) return
+      h.classList.add('on')
+      await wait(120)
+    }
+    ai.classList.remove('in')
+    // 3. sobe ao nome e passa a lente da esquerda para a direita
+    const y = r.h * 0.5
+    mp.style.transform = `translate(${r.x + r.w * 0.12}px, ${r.y + y}px)`
+    lens(r.w * 0.12, y, 0)
+    await wait(550); if (me !== run) return
+    xray.classList.remove('follow')
+    lens(r.w * 0.12, y, 150)
+    await wait(450); if (me !== run) return
+    mp.style.transition = 'opacity .25s, transform 1.6s cubic-bezier(0.45,0,0.55,1)'
+    xray.style.transition = 'clip-path 1.6s cubic-bezier(0.45,0,0.55,1)'
+    mp.style.transform = `translate(${r.x + r.w * 0.82}px, ${r.y + y}px)`
+    lens(r.w * 0.82, y, 150)
+    await wait(1700); if (me !== run) return
+    mp.style.transition = ''; xray.style.transition = ''
+    lens(r.w * 0.82, y, 0)
+    // 4. volta para cima das marcas e deixa o recado logo acima delas
+    const lead = rel(document.querySelector('#rowC .lead'))
+    mp.classList.add('up')
+    mp.style.transform = `translate(${lead.x + lead.w * 0.25}px, ${lead.y - 4}px)`
+    await wait(650); if (me !== run) return
+    bubble.classList.add('in')
+    lensOn = true
   }
 
   playA()

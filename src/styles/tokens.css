@@ -223,26 +223,6 @@
 
   --client-strip-name-size: 22px;
 
-  /* Card de case: moldura + painel + etiqueta (CaseCard, CaseTag) */
-  --case-frame-bg: var(--color-surface);
-  --case-frame-bg-hover: var(--color-surface-hover);
-  --case-frame-padding: 14px;
-  --case-frame-padding-bottom: 52px;       /* espaço para a etiqueta sair pela borda */
-  --case-panel-radius: 18px;
-  --case-panel-min-height: 400px;
-  --case-panel-dark-bg: var(--color-surface-inverse);
-  --case-panel-dark-fg: var(--color-text-on-inverse);
-  --case-panel-dark-meta: var(--color-text-on-inverse-muted);
-  --case-panel-dark-number: var(--color-accent);
-  --case-panel-accent-bg: var(--color-surface-accent);
-  --case-panel-accent-fg: var(--color-text-on-accent);
-  --case-tag-bg: var(--color-surface-inverse-strong);
-  --case-tag-fg: var(--color-text-on-inverse);
-  --case-tag-muted: var(--color-text-on-inverse-muted);
-  --case-tag-radius: 16px;
-  --case-tag-title-size: 24px;
-  --case-tag-shadow: 0 12px 24px rgb(28 32 40 / 0.18);
-
   /* Sobre em dois lados (AboutSide) e fotos (Photo) */
   --about-side-title-size: 26px;
   --about-photo-width: 380px;
@@ -273,6 +253,8 @@
   --farewell-photo-width: 460px;
   --farewell-photo-height: 220px;
   --farewell-title-size: 26px;
+  --farewell-draw-duration: 2.4s;
+  --farewell-draw-ease: var(--primitive-ease-standard);
 
   /* Ilustração: aparelhos flat */
   --device-phone-width: 190px;
@@ -320,7 +302,6 @@
     --device-gap: 16px;
     --mock-unit: 7px;
     --tetris-cell: 22px;
-    --case-panel-min-height: 340px;
     --contact-card-radius: 32px;
     --contact-card-title-size: 26px;
     --about-photo-width: 100%;

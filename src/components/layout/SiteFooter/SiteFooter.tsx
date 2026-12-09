@@ -11,8 +11,7 @@ export function SiteFooter() {
       <Container>
         <div className={styles.row}>
           <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
-          <p className={styles.muted}>{t('language.geoNotice')}</p>
-          <p className={styles.muted}>{t('footer.builtWith')}</p>
+          <p>{t('footer.builtWith')}</p>
         </div>
       </Container>
     </footer>

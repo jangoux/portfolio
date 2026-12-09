@@ -2,13 +2,14 @@ import { useTranslation } from 'react-i18next'
 import { About } from '../../components/home/About'
 import { CaseGrid } from '../../components/home/CaseGrid'
 import { ClientStrip } from '../../components/home/ClientStrip'
-import { ContactBlock, type ContactLink } from '../../components/home/ContactBlock'
+import { ContactCard, type ContactLink } from '../../components/home/ContactCard'
+import { FarewellDoodle } from '../../components/home/FarewellDoodle'
 import { Hero } from '../../components/home/Hero'
-import { Reveal } from '../../components/motion/Reveal'
 import { PageLayout } from '../../components/layout/PageLayout'
 import { cases } from '../../content/cases'
 import { clients } from '../../content/clients'
-import { links, mailto, whatsappUrl } from '../../content/links'
+import { links, mailto, publicAsset, whatsappUrl } from '../../content/links'
+import { photos } from '../../content/photos'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useLocale } from '../../hooks/useLocale'
 import styles from './HomePage.module.css'
@@ -22,39 +23,53 @@ export function HomePage() {
   useDocumentTitle(t('meta.title'))
 
   const contactLinks: ContactLink[] = [
-    { key: 'email', label: links.email, href: mailto(links.email) },
+    { key: 'email', label: t('home.contact.email'), href: mailto(links.email), primary: true },
+    ...(links.cv ? [{ key: 'cv', label: t('home.contact.cv'), href: publicAsset(links.cv), external: true }] : []),
     { key: 'linkedin', label: t('home.contact.linkedin'), href: links.linkedin, external: true },
     ...(links.whatsapp
       ? [{ key: 'whatsapp', label: t('home.contact.whatsapp'), href: whatsappUrl(links.whatsapp), external: true }]
       : []),
   ]
 
+  const photo = (key: keyof typeof photos) => ({
+    src: photos[key] ? publicAsset(photos[key]) : undefined,
+    alt: t(`home.photos.${key}.alt`),
+    placeholder: t(`home.photos.${key}.placeholder`),
+  })
+
   return (
     <PageLayout header="overlay">
       <div className={styles.stack}>
         <Hero casesHref={`#${HOME_SECTIONS.cases}`} />
-        <Reveal>
-          <ClientStrip title={t('home.clients.title')} clients={clients} />
-        </Reveal>
-        <Reveal>
-          <CaseGrid id={HOME_SECTIONS.cases} cases={cases} locale={locale} />
-        </Reveal>
-        <Reveal>
-          <About
-            id={HOME_SECTIONS.about}
-            title={t('home.about.title')}
-            paragraphs={t('home.about.paragraphs', { returnObjects: true })}
-          />
-        </Reveal>
-        <Reveal>
-          <ContactBlock
-            id={HOME_SECTIONS.contact}
-            title={t('home.contact.title')}
-            links={contactLinks}
-            newTabLabel={t('home.contact.newTab')}
-          />
-        </Reveal>
+        <ClientStrip title={t('home.clients.title')} clients={clients} />
+        <CaseGrid id={HOME_SECTIONS.cases} cases={cases} locale={locale} />
+        <About
+          id={HOME_SECTIONS.about}
+          title={t('home.about.title')}
+          sides={[
+            {
+              key: 'professional',
+              title: t('home.about.professional.title'),
+              paragraphs: t('home.about.professional.paragraphs', { returnObjects: true }),
+              photo: photo('professional'),
+            },
+            {
+              key: 'personal',
+              title: t('home.about.personal.title'),
+              paragraphs: t('home.about.personal.paragraphs', { returnObjects: true }),
+              photo: photo('personal'),
+              photoHeight: '460px',
+            },
+          ]}
+        />
+        <ContactCard
+          id={HOME_SECTIONS.contact}
+          title={t('home.contact.title')}
+          links={contactLinks}
+          newTabLabel={t('home.contact.newTab')}
+        />
       </div>
+      <FarewellDoodle title={t('home.farewell.title')} photo={photo('waving')} />
     </PageLayout>
   )
 }

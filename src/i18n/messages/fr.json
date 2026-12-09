@@ -44,29 +44,58 @@
       "busca-legislacao": {
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
-        "illustrationAlt": "Écran d’accueil de Busca Legislação, avec le formulaire de recherche et les catégories, et le Ctrl+F du site qui surligne « Estadual » dans les résultats.",
-        "description": "Une nouvelle recherche que les utilisateurs n’adoptaient pas, deux ans à mesurer l’usage et trois refontes avant qu’ils lâchent l’ancien site."
+        "illustrationAlt": "Écran d’accueil de Busca Legislação, avec le formulaire de recherche et les catégories, et le Ctrl+F du site qui surligne le terme « Estadual » dans les résultats.",
+        "description": "Une nouvelle recherche que les utilisateurs n’ont pas adoptée, deux ans à mesurer l’usage et trois refontes avant que les gens lâchent l’ancien site."
       },
       "antichaos": {
         "kicker": "Design system agentique",
         "title": "Antichaos",
         "illustrationAlt": "Catalogue de composants d’Antichaos et, au premier plan, l’éditeur où l’IA consulte le design system et génère un bouton conforme.",
-        "description": "Le design system a cessé d’être une affaire de designers et est devenu réel en servant le dev, la QA, le produit et les agents IA qui codent avec l’équipe."
+        "description": "Le design system a cessé d’être un truc de designers pour devenir réel quand il a servi les devs, la QA, le produit et les agents IA qui codent avec l’équipe."
       }
     },
     "about": {
       "title": "À propos",
-      "paragraphs": [
-        "Originaire du Pará, dans le nord du Brésil, j’ai commencé mon parcours en design UX et UI en 2020. Mais mon histoire avec la technologie remonte à l’enfance, quand je regardais mon père s’amuser avec le langage de programmation Basic. Je suis diplômé en informatique, mais la vie fait des détours : à la sortie de l’université, je suis devenu producteur de musique, un métier que j’ai exercé pendant une quinzaine d’années.",
-        "En dehors de la technologie et de la musique, j’ai un chat et je suis passionné d’aviation, de jeux vidéo et de basket, sans oublier les voyages pour retrouver mes filles, âgées de 15 et 17 ans, qui vivent à 7 000 km, de l’autre côté de l’Atlantique."
-      ]
+      "professional": {
+        "title": "Côté pro",
+        "paragraphs": [
+          "Diplômé en informatique, j’ai commencé en UX et UI Design en 2020. Aujourd’hui, je suis Product Designer à la SEFA/PA, via la FADESP, et je m’occupe du produit de la discovery jusqu’au code : recherche, interface, design system et front-end avec l’IA.",
+          "En chemin, j’ai collaboré avec OdontoPrev, Paguru, Encibra et 2GoBank, des mutuelles dentaires à la fintech.",
+          "J’aime prendre un système public complexe et le rendre simple pour ceux qui l’utilisent, main dans la main avec les devs, la QA et le produit."
+        ]
+      },
+      "personal": {
+        "title": "Côté perso",
+        "paragraphs": [
+          "Je viens du Pará, en Amazonie brésilienne. Mon histoire avec la technologie commence enfant, en regardant mon père s’amuser avec le BASIC. Mais la vie fait des détours : à la sortie de la fac, je suis devenu producteur de musique, un métier que j’ai exercé une quinzaine d’années.",
+          "En dehors du travail, je suis papa d’un chat, passionné d’aviation, de jeux vidéo et de basket, et je voyage pour être près de mes filles, 15 et 17 ans, qui vivent à 7 000 km, de l’autre côté de l’Atlantique."
+        ]
+      }
     },
     "contact": {
-      "title": "Discutons",
-      "email": "E-mail",
+      "title": "Travaillons ensemble… ou passez juste dire bonjour !",
+      "email": "Envoyer un email",
       "linkedin": "LinkedIn",
       "whatsapp": "WhatsApp",
-      "newTab": "(s’ouvre dans un nouvel onglet)"
+      "newTab": "(s’ouvre dans un nouvel onglet)",
+      "cv": "Voir mon CV"
+    },
+    "photos": {
+      "professional": {
+        "alt": "Ivan au travail",
+        "placeholder": "Photo · Ivan au travail"
+      },
+      "personal": {
+        "alt": "Ivan en dehors du travail",
+        "placeholder": "Photo · Ivan hors du travail"
+      },
+      "waving": {
+        "alt": "Ivan qui sourit et fait au revoir de la main",
+        "placeholder": "Photo · Ivan qui salue"
+      }
+    },
+    "farewell": {
+      "title": "Merci de votre visite. À bientôt !"
     }
   },
   "case": {
@@ -83,8 +112,8 @@
     "metrics": "Résultats clés"
   },
   "footer": {
-    "rights": "© {{year}} Ivan Jangoux",
-    "builtWith": "Fait avec React, sans template."
+    "rights": "© {{year}} Ivan Jangoux · Fait à Belém, Brésil",
+    "builtWith": "Fait en React, avec Archivo et League Gothic"
   },
   "notFound": {
     "eyebrow": "Erreur 404 · Page introuvable",

@@ -118,7 +118,16 @@ Estilo de ilustração: mockups de aparelhos em estilo flat, sem sombra realista
 
 ## Home (referência: `referencia/home.html`)
 
-Cabeçalho (nome + CASES, SOBRE, CV, CONTATO + menu de idioma) → hero (rótulo, nome, uma frase, botão VER CASES; à direita o bloco ardósia com dois celulares flat: Busca Legislação escuro e Antichaos claro) → faixa "Já colaborei com" (FADESP · SEFA/PA, OdontoPrev, Paguru, Encibra, 2GoBank) → cases selecionados (dois cards) → sobre mim → contato.
+Cabeçalho (nome + CASES, SOBRE, CV, CONTATO + menu de idioma) → hero (rótulo, nome, uma frase, botão VER CASES; à direita o bloco ardósia com dois celulares flat: Busca Legislação escuro e Antichaos claro) → faixa "Já colaborei com" (FADESP · SEFA/PA, OdontoPrev, Paguru, Encibra, 2GoBank) → cases selecionados → sobre mim → contato → despedida → rodapé.
+
+Toques vindos do Corey Bullman (coreybullman.com):
+- Card de case: fica o card anterior (ilustração no topo, nome em League Gothic, frase e botão). A versão com moldura e etiqueta foi testada e descartada pelo Ivan.
+- Sobre em dois lados: "O lado profissional" e "O lado pessoal", cada um com texto à esquerda e foto arredondada à direita. No celular, a foto vai para baixo do texto. Componente AboutSide, usado duas vezes.
+- Contato em pílula escura: "Bora trabalhar juntos… ou só dar um oi!" com botões (email em destaque claro; currículo, LinkedIn e WhatsApp em grafite). Componente ContactCard.
+- Despedida: uma linha tracejada solta e enrolada desce até "Valeu pela visita. Até mais!", com a foto do Ivan acenando cortada pelo rodapé. A linha (desenho próprio, não o da referência) se desenha sozinha quando entra na tela e depois os traços seguem andando devagar; estática com prefers-reduced-motion. Componente FarewellDoodle.
+- Rodapé: "© 2026 Ivan Jangoux · Feito em Belém, PA" à esquerda e uma nota curta à direita.
+
+Fotos: placeholders até o Ivan mandar (profissional, pessoal, acenando). Textos do "sobre" são rascunho.
 
 ## Página 404 (referência: `referencia/404.html`)
 

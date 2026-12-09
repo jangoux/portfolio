@@ -44,29 +44,58 @@
       "busca-legislacao": {
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
-        "illustrationAlt": "Busca Legislação home screen, with the search form and categories, and the site's own Ctrl+F highlighting “Estadual” in the results.",
-        "description": "A new search users wouldn't adopt, two years of measuring real use and three redesigns until people finally let go of the old site."
+        "illustrationAlt": "Busca Legislação home screen, with the search form and categories, and the site's Ctrl+F highlighting the term “Estadual” in the results.",
+        "description": "A new search users didn't adopt, two years measuring usage and three redesigns until people let go of the old site."
       },
       "antichaos": {
         "kicker": "Agentic design system",
         "title": "Antichaos",
         "illustrationAlt": "Antichaos component catalog and, in front, the editor where AI queries the design system and generates a compliant button.",
-        "description": "The design system stopped being a designer thing and became real once it started serving dev, QA, product and the AI agents coding alongside the team."
+        "description": "The design system stopped being a designer thing and became real once it served dev, QA, product and the AI agents coding alongside the team."
       }
     },
     "about": {
       "title": "About me",
-      "paragraphs": [
-        "Born in Pará, in northern Brazil, I started my journey in UX and UI design in 2020. But my story with technology goes back to childhood, watching my dad play around with the BASIC programming language. I have a degree in Computer Science, but life takes turns: right after college I became a music producer, a job I did for about 15 years.",
-        "Beyond technology and music, I'm a cat dad who loves aviation, games and basketball, and travelling to be close to my daughters, aged 15 and 17, who live 7,000 km away on the other side of the Atlantic."
-      ]
+      "professional": {
+        "title": "The professional side",
+        "paragraphs": [
+          "I have a degree in Computer Science and started my journey in UX and UI Design in 2020. Today I'm a Product Designer at SEFA/PA, through FADESP, and I take the product from discovery to code: research, interface, design system and AI-assisted front-end.",
+          "Along the way, I've worked with OdontoPrev, Paguru, Encibra and 2GoBank, from dental plans to fintech.",
+          "I like taking a complex public system and making it simple for the people who use it, working side by side with dev, QA and product."
+        ]
+      },
+      "personal": {
+        "title": "The personal side",
+        "paragraphs": [
+          "I'm from Pará, in the Brazilian Amazon. My story with technology starts as a kid, watching my dad play around with BASIC. But life takes turns: right after college I became a Music Producer, and spent about 15 years in that job.",
+          "Outside work, I'm a cat dad, into aviation, games and basketball, and I travel to be close to my daughters, 15 and 17, who live 7,000 km away, on the other side of the Atlantic."
+        ]
+      }
     },
     "contact": {
-      "title": "Let's talk",
-      "email": "Email",
+      "title": "Let's work together… or just say hi!",
+      "email": "Send an email",
       "linkedin": "LinkedIn",
       "whatsapp": "WhatsApp",
-      "newTab": "(opens in a new tab)"
+      "newTab": "(opens in a new tab)",
+      "cv": "See my résumé"
+    },
+    "photos": {
+      "professional": {
+        "alt": "Ivan at work",
+        "placeholder": "Photo · Ivan at work"
+      },
+      "personal": {
+        "alt": "Ivan away from work",
+        "placeholder": "Photo · Ivan away from work"
+      },
+      "waving": {
+        "alt": "Ivan smiling and waving goodbye",
+        "placeholder": "Photo · Ivan waving"
+      }
+    },
+    "farewell": {
+      "title": "Thanks for stopping by. See you!"
     }
   },
   "case": {
@@ -83,8 +112,8 @@
     "metrics": "Key results"
   },
   "footer": {
-    "rights": "© {{year}} Ivan Jangoux",
-    "builtWith": "Built with React, no template."
+    "rights": "© {{year}} Ivan Jangoux · Made in Belém, Brazil",
+    "builtWith": "Built in React, with Archivo and League Gothic"
   },
   "notFound": {
     "eyebrow": "Error 404 · Page not found",
