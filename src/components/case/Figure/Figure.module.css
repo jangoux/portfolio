@@ -20,7 +20,7 @@
   display: flex;
   justify-content: center;
   padding: var(--space-stack-lg) var(--space-stack-md);
-  background: var(--color-surface-accent);
+  background: var(--paper-texture), var(--color-surface-accent);
 }
 
 .frame img {

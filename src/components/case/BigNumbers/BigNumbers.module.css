@@ -13,7 +13,7 @@
   gap: 8px;
   padding: 24px 24px 28px;
   border-radius: var(--screen-stack-radius);
-  background: var(--bignum-bg);
+  background: var(--paper-texture), var(--bignum-bg);
 }
 .card[data-tone='rose'] { --bignum-bg: var(--discovery-rose); --bignum-strong: var(--discovery-rose-strong); }
 .card[data-tone='mint'] { --bignum-bg: var(--discovery-mint); --bignum-strong: var(--discovery-mint-strong); }

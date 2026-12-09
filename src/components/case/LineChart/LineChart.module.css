@@ -4,7 +4,7 @@
   gap: var(--space-stack-md);
   padding: var(--space-stack-md);
   border-radius: var(--radius-block);
-  background: var(--chart-bg);
+  background: var(--paper-texture), var(--chart-bg);
 }
 
 .head { display: flex; flex-direction: column; gap: var(--chart-gap-xs); }

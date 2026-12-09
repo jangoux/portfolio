@@ -3,7 +3,7 @@
   margin-block: var(--space-stack-lg);
   padding: 28px clamp(16px, 3vw, 40px) clamp(24px, 3vw, 40px);
   border-radius: var(--screen-stack-radius);
-  background: var(--screen-stack-backdrop);
+  background: var(--paper-texture), var(--screen-stack-backdrop);
 }
 
 .hint {

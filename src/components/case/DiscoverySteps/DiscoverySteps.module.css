@@ -91,10 +91,7 @@
   min-height: var(--discovery-card-min-height);
   padding: var(--space-stack-lg);
   border-radius: 3px;
-  background:
-    radial-gradient(color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1.4px) 0 0 / 7px 7px,
-    linear-gradient(170deg, color-mix(in srgb, var(--sticky-tape-sheen) 45%, transparent), transparent 40%),
-    var(--card-bg);
+  background: var(--paper-texture), var(--card-bg);
   box-shadow: var(--polaroid-shadow-lift);
   rotate: -0.6deg;
 }

@@ -298,6 +298,10 @@
 
   /* Discovery fixo: etapas à esquerda, cards rolando à direita */
   --discovery-sticky-top: var(--primitive-space-24);
+  /* Textura de papel dos post-its do discovery, reaproveitada nos blocos do case */
+  --paper-texture:
+    radial-gradient(color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    linear-gradient(170deg, color-mix(in srgb, var(--sticky-tape-sheen) 45%, transparent), transparent 40%);
   --discovery-card-min-height: 60vh;
   --discovery-card-gap: 30vh;  /* scroll entre um post-it e o próximo */
   --discovery-card-peek: 18px;  /* quanto da borda do post-it de baixo fica à mostra */

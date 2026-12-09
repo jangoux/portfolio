@@ -13,7 +13,7 @@ import styles from './BuscaClone.module.css'
  * Modelo 2: a home com o formulário no estilo da PGE-PA (categoria, nº, ano, ementa e texto),
  * busca avançada recolhida e as abas de destaque, categorias, outros sites e sobre.
  */
-export function BuscaModelo2({ data }: BuscaModeloProps) {
+export function BuscaModelo2({ data, searchOnly = false }: BuscaModeloProps) {
   const { ui, atos, esferas } = data
   const reduced = useReducedMotion()
   const [draft, setDraft] = useState<Filters>(emptyFilters)
@@ -34,7 +34,7 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
   const destaques = data.destaques.map((id) => atos.find((a) => a.id === id)).filter((a) => !!a)
 
   return (
-    <div className={styles.page} lang="pt-BR">
+    <div className={styles.page} data-search-only={searchOnly || undefined} lang="pt-BR">
       {applied && (
         <p className={styles.crumbs}>
           <b>{ui.resultadosMigalha}</b>
@@ -164,6 +164,9 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
         ) : (
           <motion.div
             key="home"
+            className={searchOnly ? styles.outOfFocus : undefined}
+            inert={searchOnly}
+            aria-hidden={searchOnly || undefined}
             initial={reduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? undefined : { opacity: 0 }}

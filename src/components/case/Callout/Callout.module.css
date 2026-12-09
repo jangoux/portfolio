@@ -8,17 +8,17 @@
 }
 
 .callout[data-tone='note'] {
-  background: var(--color-surface);
+  background: var(--paper-texture), var(--color-surface);
 }
 
 .callout[data-tone='highlight'] {
-  background: var(--color-accent);
+  background: var(--paper-texture), var(--color-accent);
   color: var(--color-accent-contrast);
 }
 
 .callout[data-tone='beige'] {
   padding: var(--space-stack-lg);
-  background: var(--callout-beige-bg);
+  background: var(--paper-texture), var(--callout-beige-bg);
 }
 
 .body {

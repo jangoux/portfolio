@@ -9,7 +9,7 @@
   padding-bottom: clamp(40px, 6vw, 80px);
   padding-top: var(--screen-stack-padding-top);
   border-radius: var(--screen-stack-radius);
-  background: var(--screen-stack-backdrop);
+  background: var(--paper-texture), var(--screen-stack-backdrop);
 }
 
 .switch {

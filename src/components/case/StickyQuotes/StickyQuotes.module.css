@@ -16,7 +16,7 @@
   position: relative;
   min-height: 150px;
   padding: 34px 20px 24px;
-  background: var(--sticky-bg);
+  background: var(--paper-texture), var(--sticky-bg);
   box-shadow: var(--polaroid-shadow-lift);
 }
 .note:nth-child(even) { margin-top: 36px; }

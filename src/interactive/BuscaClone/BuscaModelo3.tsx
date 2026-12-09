@@ -11,13 +11,15 @@ import styles from './BuscaClone.module.css'
 
 export interface BuscaModeloProps {
   data: BuscaClone
+  /** Foco no painel de busca: o resto da home aparece desfocado e sem clique (os resultados ainda aparecem ao buscar). */
+  searchOnly?: boolean
 }
 
 /**
  * Modelo 3: a home atual do Busca Legislação (menu "Tipo de ato", destaques, categorias e
  * últimas publicações) e a página de resultados, como estão no ar.
  */
-export function BuscaModelo3({ data }: BuscaModeloProps) {
+export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
   const { ui, atos } = data
   const reduced = useReducedMotion()
   const [draft, setDraft] = useState<Filters>(emptyFilters)
@@ -37,7 +39,7 @@ export function BuscaModelo3({ data }: BuscaModeloProps) {
   } as const
 
   return (
-    <div className={styles.page} lang="pt-BR">
+    <div className={styles.page} data-search-only={searchOnly || undefined} lang="pt-BR">
       {applied && (
         <p className={styles.crumbs}>
           <b>{ui.resultadosMigalha}</b>
@@ -136,7 +138,7 @@ export function BuscaModelo3({ data }: BuscaModeloProps) {
             <Results data={data} list={applyFilters(atos, applied)} />
           </motion.div>
         ) : (
-          <motion.div key="home" {...fade}>
+          <motion.div key="home" className={searchOnly ? styles.outOfFocus : undefined} inert={searchOnly} aria-hidden={searchOnly || undefined} {...fade}>
             <div className={styles.tabs} role="tablist">
               {ui.abas3.map((a, i) => (
                 <button key={a} type="button" role="tab" aria-selected={tab === i} className={styles.tab} onClick={() => setTab(i)}>

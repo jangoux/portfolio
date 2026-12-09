@@ -118,8 +118,8 @@ export function SearchRoadmap({ data, busca, hint, label }: SearchRoadmapProps) 
 
 /** A versão daquela etapa: os modelos 2 e 3 funcionando; o MVP só com o painel de busca desenhado. */
 function StageView({ etapa, busca }: { etapa: Etapa; busca: BuscaClone }) {
-  if (etapa.modelo === '2') return <BuscaModelo2 data={busca} />
-  if (etapa.modelo === '3') return <BuscaModelo3 data={busca} />
+  if (etapa.modelo === '2') return <BuscaModelo2 data={busca} searchOnly />
+  if (etapa.modelo === '3') return <BuscaModelo3 data={busca} searchOnly />
   return (
     <div className={styles.mvp} lang="pt-BR">
       <p className={styles.mvpTitle}>{busca.ui.titulo}</p>
