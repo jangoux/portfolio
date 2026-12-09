@@ -19,17 +19,20 @@
 .grid[data-active] { stroke: var(--chart-highlight-soft); stroke-width: 3; }
 .axis { fill: var(--color-text-muted); font-size: 12px; }
 
-.line { fill: none; stroke: var(--chart-base-hover); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.dot { fill: var(--chart-bg); stroke: var(--chart-base-hover); stroke-width: 2.5; transition: r var(--motion-hover); }
-.end { fill: var(--color-text-muted); font-size: 13px; }
+.line { fill: none; stroke: var(--chart-contrast); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dot { fill: var(--chart-bg); stroke: var(--chart-contrast); stroke-width: 2.5; transition: r var(--motion-hover); }
+.end { fill: var(--chart-contrast); font-weight: var(--font-weight-semibold); font-size: 13px; }
 
 .series[data-highlight] .line { stroke: var(--chart-highlight); stroke-width: 4; }
 .series[data-highlight] .dot { stroke: var(--chart-highlight); }
-.series[data-highlight] .end { fill: var(--chart-highlight); font-weight: var(--font-weight-semibold); }
+.series[data-highlight] .end { fill: var(--chart-highlight-text); font-weight: var(--font-weight-semibold); }
 
 .hits { position: absolute; inset-block: 0; display: flex; }
 .hit { flex: 1; outline-offset: -2px; border-radius: var(--radius-block); }
 /* centra cada faixa no seu mês: primeira e última pela metade */
 .hit:first-child, .hit:last-child { flex: 0.5; }
 
-.tipRow { display: block; }
+.tipRow { display: flex; align-items: center; gap: var(--chart-gap-sm); }
+.swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--chart-contrast); flex: none; }
+.swatch[data-highlight] { background: var(--chart-highlight); }
+.delta { color: var(--color-text-on-inverse-muted); }

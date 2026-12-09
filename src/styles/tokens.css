@@ -35,6 +35,13 @@
   --primitive-busca-ink: #1E2633;
   --primitive-busca-mark: #F7C948;
 
+  /* Sinal: cores de dado, fora da paleta da marca, para contraste nos gráficos */
+  --primitive-signal-orange-500: #FF5A1F;
+  --primitive-signal-orange-700: #C2410C;
+  --primitive-signal-blue-600: #2563EB;
+  --primitive-signal-gray-300: #CDD1D8;
+  --primitive-signal-gray-500: #8A909C;
+
   /* Famílias */
   --primitive-font-archivo: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --primitive-font-league-gothic: 'League Gothic', 'Archivo Narrow', Impact, sans-serif;
@@ -208,11 +215,13 @@
 
   /* Gráficos e índice dos cases */
   --chart-bg: var(--primitive-white);
-  --chart-highlight: var(--primitive-busca-blue-700);     /* série em destaque */
-  --chart-highlight-hover: var(--primitive-busca-ink);
-  --chart-highlight-soft: var(--primitive-busca-blue-100); /* guia do hover */
-  --chart-base: var(--primitive-gray-150);                 /* demais séries */
-  --chart-base-hover: var(--primitive-slate-400);
+  --chart-highlight: var(--primitive-signal-orange-500);      /* série em destaque (barra, linha) */
+  --chart-highlight-text: var(--primitive-signal-orange-700); /* texto em laranja: AA sobre branco */
+  --chart-highlight-hover: var(--primitive-signal-orange-700);
+  --chart-highlight-soft: var(--primitive-signal-gray-300);   /* guia do hover */
+  --chart-base: var(--primitive-signal-gray-300);             /* demais barras */
+  --chart-base-hover: var(--primitive-signal-gray-500);
+  --chart-contrast: var(--primitive-signal-blue-600);         /* segunda série das linhas */
   --chart-bar-height: 32px;
   --chart-bar-radius: var(--primitive-radius-2);
   --chart-gap-xs: var(--primitive-space-1);

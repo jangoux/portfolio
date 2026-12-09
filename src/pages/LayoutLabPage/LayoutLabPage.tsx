@@ -4,8 +4,9 @@ import { useSearchParams } from 'react-router-dom'
 import { BarChart, type BarChartData } from '../../components/case/BarChart'
 import { Callout } from '../../components/case/Callout'
 import { CaseHero } from '../../components/case/CaseHero'
-import { CaseToc } from '../../components/case/CaseToc'
+import { CaseTimeline, sectionId, type TimelineMilestone } from '../../components/case/CaseTimeline'
 import { LineChart, type LineChartData } from '../../components/case/LineChart'
+import timeline from '../../content/cases/busca-legislacao/dados/timeline.json'
 import origem from '../../content/cases/busca-legislacao/dados/origem-acessos-atos.json'
 import volta from '../../content/cases/busca-legislacao/dados/volta-ao-site-antigo.json'
 import { Label } from '../../components/ui/Label'
@@ -21,7 +22,7 @@ const VARIANTS: { id: Variant; name: string; ref: string }[] = [
   {
     id: 'd',
     name: 'D · A refinada',
-    ref: 'métricas no topo, índice flutuante, destaques na margem, gráficos animados',
+    ref: 'métricas abaixo do título, timeline flutuante, destaques na margem, gráficos animados',
   },
   {
     id: 'a',
@@ -198,16 +199,21 @@ function VariantC() {
   )
 }
 
-const origemData: BarChartData = { ...origem, total: 14322, totalRotulo: 'acessos a atos' }
+const DETALHES: Record<string, string> = {
+  link: 'Favoritos do navegador, atalhos e links colados: quem já sabe exatamente qual ato quer.',
+  destaques: 'Só 1,1 ponto atrás do link direto, sem digitar nada. Entre os externos, sobe para 34%.',
+  busca: 'Já não é a principal porta: os destaques passaram a busca em 0,5 ponto.',
+  outros: 'Categorias, Teams, portal da SEFA e outros sites somados.',
+}
+const origemData: BarChartData = {
+  ...origem,
+  total: 14322,
+  totalRotulo: 'acessos a atos',
+  itens: origem.itens.map((i) => ({ ...i, detalhe: DETALHES[i.id] })),
+}
 const voltaData = volta as LineChartData
 
-const TOC = [
-  { id: 'lab-contexto', label: 'Contexto e problema' },
-  { id: 'lab-diagnostico', label: 'Diagnóstico e respostas' },
-  { id: 'lab-encurtar', label: 'Encurtar o caminho' },
-  { id: 'lab-resultados', label: 'Resultados' },
-  { id: 'lab-proximos', label: 'Próximos passos' },
-]
+const MARCOS = timeline.marcos as TimelineMilestone[]
 
 /** Bloco da D: texto à esquerda, destaque (número) alinhado na margem direita. */
 function Block({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
@@ -245,30 +251,43 @@ function VariantD() {
 
       <div className={s.d}>
         <aside className={s.dToc}>
-          <CaseToc items={TOC} label="Neste case" />
+          <CaseTimeline milestones={MARCOS} label="Linha do tempo" containerId="lab-body" />
         </aside>
 
-        <div className={s.dBody}>
-          <section id="lab-contexto" className={s.dSection}>
-            <h2>Contexto e problema</h2>
-            <Block>
-              <p className={s.lead}>{FILLER}</p>
-            </Block>
+        <div className={s.dBody} id="lab-body">
+          <section id={sectionId('Discovery')} className={s.dSection}>
+            <h2>Discovery</h2>
             <Block>
               <p>{FILLER}</p>
               <p>{FILLER}</p>
             </Block>
           </section>
 
-          <section id="lab-diagnostico" className={s.dSection}>
-            <h2>Diagnóstico e respostas</h2>
+          <section id={sectionId('Lançamento')} className={s.dSection}>
+            <h2>Lançamento</h2>
             <Block>
               <p>{FILLER}</p>
               <p>{FILLER}</p>
             </Block>
           </section>
 
-          <section id="lab-encurtar" className={s.dSection}>
+          <section id={sectionId('O choque com a realidade')} className={s.dSection}>
+            <h2>O choque com a realidade</h2>
+            <Block>
+              <p>{FILLER}</p>
+              <p>{FILLER}</p>
+            </Block>
+          </section>
+
+          <section id={sectionId('A busca passou por três modelos')} className={s.dSection}>
+            <h2>A busca passou por três modelos</h2>
+            <Block>
+              <p>{FILLER}</p>
+              <p>{FILLER}</p>
+            </Block>
+          </section>
+
+          <section id={sectionId('Encurtar o caminho até o ato')} className={s.dSection}>
             <h2>{T.h}</h2>
             <Block>
               <p className={s.lead}>{T.intro}</p>
@@ -304,7 +323,7 @@ function VariantD() {
             </Block>
           </section>
 
-          <section id="lab-resultados" className={s.dSection}>
+          <section id={sectionId('Resultados')} className={s.dSection}>
             <h2>Resultados</h2>
             <Block aside={<Stat value="−42%" label="volta ao site antigo entre usuários externos" />}>
               <p>
@@ -320,7 +339,7 @@ function VariantD() {
             </Block>
           </section>
 
-          <section id="lab-proximos" className={s.dSection}>
+          <section id={sectionId('Próximos passos')} className={s.dSection}>
             <h2>Próximos passos</h2>
             <Block>
               <p>{FILLER}</p>

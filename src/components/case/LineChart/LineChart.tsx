@@ -24,7 +24,10 @@ export function LineChart({ data }: { data: LineChartData }) {
   const inView = useInView(ref, { once: true, margin: inViewMargin })
   const reduced = useReducedMotion()
   const { locale } = useLocale()
-  const nf = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }), [locale])
+  const nf = useMemo(
+    () => new Intl.NumberFormat(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }),
+    [locale],
+  )
   const [active, setActive] = useState<number | null>(null)
   const unit = data.unidade ?? ''
 
@@ -50,8 +53,17 @@ export function LineChart({ data }: { data: LineChartData }) {
         <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg} aria-hidden="true">
           {months.map((m, i) => (
             <g key={m}>
-              <line x1={x(i)} x2={x(i)} y1={PAD.top} y2={H - PAD.bottom} className={styles.grid} data-active={active === i || undefined} />
-              <text x={x(i)} y={H - 8} className={styles.axis} textAnchor="middle">{m}</text>
+              <line
+                x1={x(i)}
+                x2={x(i)}
+                y1={PAD.top}
+                y2={H - PAD.bottom}
+                className={styles.grid}
+                data-active={active === i || undefined}
+              />
+              <text x={x(i)} y={H - 8} className={styles.axis} textAnchor="middle">
+                {m}
+              </text>
             </g>
           ))}
           {data.series.map((s, si) => {
@@ -94,7 +106,11 @@ export function LineChart({ data }: { data: LineChartData }) {
         </svg>
 
         {/* Faixas invisíveis por mês: alvo do mouse e do teclado */}
-        <div className={styles.hits} style={{ left: `${(PAD.left / W) * 100}%`, right: `${(PAD.right / W) * 100}%` }} role="list">
+        <div
+          className={styles.hits}
+          style={{ left: `${(PAD.left / W) * 100}%`, right: `${(PAD.right / W) * 100}%` }}
+          role="list"
+        >
           {months.map((m, i) => (
             <div
               key={m}
@@ -110,13 +126,32 @@ export function LineChart({ data }: { data: LineChartData }) {
         </div>
 
         {active !== null && (
-          <ChartTooltip open x={(x(active) / W) * 100} y={(Math.min(...data.series.map((s) => y(s.pontos[active].valor))) / H) * 100}>
-            <strong>{months[active]}</strong>
-            {data.series.map((s) => (
-              <span key={s.id} className={styles.tipRow}>
-                {`${s.nome}: ${nf.format(s.pontos[active].valor)}${unit}`}
-              </span>
-            ))}
+          <ChartTooltip
+            open
+            x={(x(active) / W) * 100}
+            y={(Math.min(...data.series.map((s) => y(s.pontos[active].valor))) / H) * 100}
+          >
+            <strong>{`${months[active]} de 2026`}</strong>
+            {data.series.map((s) => {
+              const now = s.pontos[active].valor
+              const prev = active > 0 ? s.pontos[active - 1].valor : null
+              const d = prev ? Math.round(((now - prev) / prev) * 100) : null
+              const delta =
+                d === null
+                  ? 'início da medição'
+                  : d === 0
+                    ? `estável em relação a ${months[active - 1].toLowerCase()}`
+                    : `${d < 0 ? '\u2212' : '+'}${Math.abs(d)}% em relação a ${months[active - 1].toLowerCase()}`
+              return (
+                <span key={s.id} className={styles.tipRow}>
+                  <span className={styles.swatch} data-highlight={s.destaque || undefined} />
+                  <span>
+                    {`${s.nome} ${nf.format(now)}${unit} `}
+                    <span className={styles.delta}>{`· ${delta}`}</span>
+                  </span>
+                </span>
+              )
+            })}
           </ChartTooltip>
         )}
       </div>

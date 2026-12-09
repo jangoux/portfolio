@@ -43,7 +43,7 @@
 }
 
 .row[data-highlight] .bar { background: var(--chart-highlight); }
-.row[data-highlight] .name, .row[data-highlight] .value { color: var(--chart-highlight); }
+.row[data-highlight] .name, .row[data-highlight] .value { color: var(--chart-highlight-text); }
 .row:hover .bar, .row:focus-visible .bar { background: var(--chart-base-hover); }
 .row[data-highlight]:hover .bar, .row[data-highlight]:focus-visible .bar { background: var(--chart-highlight-hover); }
 
