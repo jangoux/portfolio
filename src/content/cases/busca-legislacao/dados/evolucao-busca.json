@@ -10,32 +10,18 @@
           {
             "texto": "Epígrafe",
             "tipo": "select",
-            "largura": 2
+            "largura": 1
           },
           {
             "texto": "Pesquise por número, ementa ou palavra-chave",
             "tipo": "input",
-            "largura": 4,
+            "largura": 6,
             "colado": true
           },
           {
             "texto": "Buscar",
             "tipo": "botao",
             "largura": 2
-          }
-        ],
-        [
-          {
-            "texto": "Onde buscar: Epígrafe · Ementa · Texto do ato",
-            "tipo": "nota",
-            "largura": 8
-          }
-        ],
-        [
-          {
-            "texto": "Nos resultados: filtros na lateral (Período · Categoria em árvore)",
-            "tipo": "nota",
-            "largura": 8
           }
         ]
       ],
