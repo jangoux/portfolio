@@ -1,0 +1,12 @@
+{
+  "nota": "Marcos para a timeline flutuante. 'secao' aponta para o título da seção em case.md que cada marco destaca durante o scroll. Datas aproximadas estão marcadas com aproximada: true.",
+  "marcos": [
+    { "id": "primeira-tentativa", "data": "Início de 2023", "titulo": "Primeira tentativa, inspirada no gov.br", "secao": "A primeira tentativa", "aproximada": true },
+    { "id": "pausa", "data": "2023–2025", "titulo": "Produto despriorizado por cerca de um ano e meio", "secao": "A pausa", "aproximada": true },
+    { "id": "gatilho", "data": "Virada de 2025/2026", "titulo": "Quatro devs, o mesmo componente", "secao": "O gatilho", "aproximada": true },
+    { "id": "cdk", "data": "2026", "titulo": "Retomada com o Angular CDK", "secao": "A retomada: Angular CDK", "aproximada": true },
+    { "id": "ia", "data": "2026", "titulo": "Skills, knowledge e servidor MCP", "secao": "Do visual ao uso de IA", "aproximada": true },
+    { "id": "aprovacao", "data": "Out/2026", "titulo": "Aprovação da gestão", "secao": "A virada: IA sem padrão", "aproximada": true },
+    { "id": "pilotos", "data": "Em andamento", "titulo": "48 componentes e os primeiros pilotos", "secao": "Onde estamos", "aproximada": false }
+  ]
+}

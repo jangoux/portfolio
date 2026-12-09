@@ -1,0 +1,181 @@
+---
+id: antichaos
+ordem: 2
+titulo: Antichaos
+subtitulo: Case de design system
+resumo: "O Antichaos é o design system da SEFA/PA. Ele nasceu para tirar do caos os sites e serviços da Secretaria, do visual até o uso de IA."
+cliente: SEFA/PA
+papel: Design e front-end com IA
+time_atual: Ivan Jangoux, Rafa Soares, Renara (mantenedores)
+periodo: início em 2023; retomada na virada de 2025 para 2026; aprovação da gestão por volta de outubro de 2026
+ferramentas: [Figma, Angular CDK, Storybook, MCP, Jira, GitLab]
+metricas_destaque:
+  - valor: "48"
+    rotulo: componentes Angular, em seis categorias
+  - valor: "40% → 80%+"
+    rotulo: legibilidade do design system para agentes de IA
+  - valor: "+30%"
+    rotulo: revisões de UX com o uso de IA sem padrão (o problema que destravou a aprovação)
+  - valor: "70%"
+    rotulo: score mínimo de conformidade nas auditorias
+---
+import img01StorybookCapa from './imagens/01-storybook-capa.jpg'
+import img02StorybookContribuir from './imagens/02-storybook-contribuir-e-novidades.jpg'
+import img03StorybookCatalogo from './imagens/03-storybook-catalogo.jpg'
+import img04StorybookTokens from './imagens/04-storybook-tokens.jpg'
+import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
+
+{/* Convertido de case-02-antichaos/case.md. Marcas MOTION: demos ainda por fazer em src/interactive/. Pendente: aprendizados e números dos pilotos. */}
+
+O nome surgiu como brincadeira, porque tudo era um caos. A gente nem gosta tanto dele, mas ele acabou adotado, e resume bem o papel do design system.
+
+O arquivo de design no Figma também vai passar a se chamar Antichaos, para que o design system tenha um nome só, do Figma ao código.
+
+Meu papel foi de design e front-end com IA. Colegas ajudavam em pontos técnicos, como carregar os componentes sob demanda, e não todos de uma vez, para não pesar na performance das aplicações.
+
+<Figure src={img01StorybookCapa} alt="Capa do Storybook do Antichaos" />
+
+## O caos
+
+O site e os serviços da SEFA/PA, externos e internos, não seguiam nenhum padrão. Eram difíceis de usar e tinham muitos problemas de acessibilidade.
+
+{/* MOTION: "O caos em quatro botões" (ver README). Sem prints reais do antes. */}
+
+## A primeira tentativa
+
+No início de 2023, começamos a discutir um design system inspirado no gov.br. O trabalho incluía:
+
+- **Inventário:** definir quais componentes seriam usados.
+- **Paleta de cores:** baseada na identidade da Ascom.
+- **Biblioteca no Figma:** construção dos componentes.
+
+Essa base visual resistiu ao tempo: os tokens de hoje seguem a mesma paleta de 2023, apenas com ajustes que vieram do uso real.
+
+## A pausa
+
+O produto foi despriorizado e saiu do meu time. Ficou assim por cerca de um ano e meio. Nesse período, a biblioteca de UI no Figma seguiu em uso e as interfaces ficaram mais padronizadas, mas algumas coisas ainda não andavam bem.
+
+## O gatilho
+
+Um dia, ouvi alguns devs conversando: quatro deles tinham desenvolvido o mesmo componente, cada um do seu jeito. "Ah, eu já tinha isso na aplicação tal."
+
+Não fazia sentido. Por volta da virada de 2025 para 2026, chamei a tech lead do time que administra as bibliotecas, apresentei o problema, e ao longo de vários meses fomos levando o design system adiante.
+
+## A retomada: Angular CDK
+
+Os componentes não variavam só no código, mas também no visual, e o time perdia muito tempo refazendo a mesma coisa.
+
+Baixei a biblioteca do Git e fui estudar como padronizar sem fugir do que os devs já conheciam. A biblioteca de UI era o Angular Material 16, que é muito difícil de customizar.
+
+A solução veio do Angular CDK. Com ele, os componentes herdam a lógica, a acessibilidade e a API do Angular Material (inputs e outputs), sem a inflexibilidade visual. Já existiam nove componentes. Fui desenvolvendo outros e resolvendo dores do time de UX com o Angular Material: problemas visuais e estéticos, e coisas que precisavam ser refeitas toda vez.
+
+A acessibilidade pesou muito na escolha. Numa secretaria de governo, o serviço digital precisa funcionar para todo cidadão, e inclusão não é opcional. O CDK já traz resolvidas as partes mais difíceis de acertar à mão, testadas pelo próprio time do Angular:
+
+- **Foco:** o foco fica preso dentro de modais e volta ao lugar certo quando eles fecham.
+- **Teclado:** listas, menus e opções funcionam com as setas, o Enter e o Esc.
+- **Leitores de tela:** mudanças na tela, como mensagens de erro e sucesso, são anunciadas para quem usa leitor de tela.
+- **Alto contraste:** os componentes detectam o modo de alto contraste do sistema operacional.
+
+Com essa base, cada componente novo do Antichaos já nasce acessível, sem depender de cada dev lembrar de cada detalhe.
+
+<Callout title="Por que isso importa no Pará" tone="highlight">
+  Pelo Censo 2022 do IBGE, 7,3% da população paraense com 2 anos ou mais tem alguma deficiência, mais de meio milhão de pessoas. No Brasil, 7,9 milhões de pessoas têm dificuldade para enxergar, e quase metade das pessoas com deficiência tem 60 anos ou mais. São contribuintes que também precisam usar os serviços da SEFA.
+</Callout>
+
+Fontes: [Censo 2022, percentual por estado (Folha de Pernambuco, dados do IBGE)](https://www.folhape.com.br/noticias/pernambuco-tem-893-da-populacao-com-deficiencia-quarta-maior/513474/) · [Agência Brasil, Censo 2022](https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2025-05/brasil-tem-144-milhoes-de-pessoas-com-deficiencia) · [CNN Brasil, Censo 2022](https://www.cnnbrasil.com.br/saude/brasil-tem-144-milhoes-de-pessoas-com-deficiencia-diz-ibge/)
+
+<Figure src={img03StorybookCatalogo} alt="Catálogo de componentes no Storybook" />
+
+## Do visual ao uso de IA
+
+Vi o uso de IA crescer na empresa e comecei a preparar o design system para ser usado por agentes. Mesmo sendo uma secretaria de governo, acho importante acompanhar as principais tendências de tecnologia.
+
+- **design.md e skills:** skills de design system com as boas práticas que eu vinha alinhando com os devs, nos papéis de desenvolvimento, tech lead e QA.
+- **Knowledge:** uma pasta que concentra todo o conhecimento do design system: uso de cada componente, restrições, quando usar e quando não usar, e onde cada variante se aplica.
+- **De-para do Angular Material:** uma documentação que mostra, para devs e agentes, o que usar no Antichaos no lugar de cada componente antigo.
+- **Auditoria e acessibilidade:** skills de auditoria com pontuação por critério e score mínimo de 70%, para acompanhar as aplicações, além de skills de acessibilidade.
+
+### Um design system legível para agentes
+
+Por um artigo da zeroheight, encontrei uma ferramenta que mede o quanto um design system é legível para agentes de IA. Na primeira medição, o Antichaos tirou cerca de 40%. Depois de ajustes na organização, como um arquivo LLMs.md e um índice no claude.md e no design.md, a nota passou de 80%. Alguns itens ficaram de fora de propósito, porque não cabiam no nosso contexto.
+
+{/* MOTION: medidor de 40% para mais de 80% (ver README). */}
+
+### Um servidor MCP para conversar com o design system
+
+O servidor MCP vem dentro do pacote do Antichaos. Com ele, a IA do projeto (Claude Code, Copilot, Cursor ou Junie) consulta o design system em vez de chutar.
+
+- **Instalação automática:** o `npm install` registra o servidor nas ferramentas de IA do projeto, sem sobrescrever configurações existentes.
+- **Respostas da fonte certa:** as respostas vêm dos contratos de API dos componentes, da referência de tokens e da matriz de qual componente escolher. A versão instalada é a versão consultada.
+- **Seguro por padrão:** roda localmente, sem abrir porta e sem acessar a internet. Só lê, com duas exceções que gravam arquivos apenas com autorização explícita.
+
+O que a IA consegue fazer com ele:
+
+- **Consultar componentes:** listar, ver o contrato completo, achar o componente pela necessidade e conferir se os inputs usados existem.
+- **Consultar tokens:** achar o token certo e sugerir um token ou estilo de texto no lugar de valores escritos à mão.
+- **Escolher entre parecidos:** uma matriz de qual componente usar quando vários servem.
+- **Trabalhar na aplicação inteira:** aplicar IDs de teste, dar a nota de conformidade com o design system, migrar a aplicação para o Antichaos e dar a nota de acessibilidade no WCAG 2.1 AA, com as correções.
+
+{/* MOTION: "O MCP em uso, simulado" numa janela de VS Code (ver README). */}
+
+<Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
+
+### Templates gerados a partir da knowledge
+
+Os templates de padrões, como o formulário básico e o formulário de CNPJ, servem de exemplo dentro da knowledge. A partir deles, a IA gera novas telas já dentro do padrão.
+
+### IDs de teste para o QA
+
+Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda: os devs não aderiam aos IDs de teste, e isso travava os testes automatizados. Apoio de outras áreas fortalece o design system, então topei.
+
+Com IA, criei no Storybook um construtor de IDs de teste, em que a pessoa concatena termos (por exemplo, campo de CNPJ do responsável). Depois, isso evoluiu para um modo automático, que o QA testou e aprovou. Ele é uma rede de segurança para quem esquece o ID, e vem ligado por padrão:
+
+- **ID explícito primeiro:** quando o dev passa o ID, ele é usado como está. Continua sendo a regra, porque só ele é um contrato estável com o QA.
+- **ID gerado quando falta:** campos de formulário usam o caminho do controle (`endereco.cep` vira `endereco-cep`); botões usam o componente e o rótulo (`button-salvar`). O ID nunca depende do layout, então mudar a tela não quebra o teste.
+- **Cuidado com listas:** em tabelas, o mesmo botão em cada linha ganharia uma numeração que muda ao ordenar ou filtrar, e o teste clicaria no registro errado sem falhar. Para isso, a linha recebe a chave do próprio registro, e não a posição na lista.
+
+As skills de front também instruem os agentes a sempre usar IDs explícitos. Com IA ou sem ela, o ID de teste entra, e uma grande dor do QA fica resolvida.
+
+## A virada: IA sem padrão
+
+O que garantiu a aprovação da gestão, por volta de outubro de 2026, foi um problema novo. Até então, o design system era eu e um colega, quando dava.
+
+O uso de IA no desenvolvimento cresceu cerca de 30% em seis meses. Isso trouxe ganhos: entregas mais rápidas, funcionalidades mais complexas e mais espaço para soluções de interface interessantes. Mas muita gente usava IA sem critério: sem o Angular Material e, muitas vezes, sem as cores da biblioteca do Figma. O time de UX percebeu primeiro, no dia a dia. Para confirmar, puxei os dados do Jira com o Rovo, a IA da ferramenta: os cards de revisão de UX aumentaram cerca de 30%, e as entregas passaram a demorar mais. O crescimento do uso de IA, medido pelos commits no GitLab, aconteceu no mesmo período. Não dá para provar que uma coisa causou a outra, mas a coincidência era grande demais para ignorar. Vieram problemas de acessibilidade e de usabilidade, campos sem rótulo, cores fora da paleta e componentes despadronizados. Tudo o que construímos em quase quatro anos estava se perdendo.
+
+## Aprovação e modelo de trabalho
+
+- **Tech leads:** apresentamos o problema primeiro a eles. Concordaram, e alguns reconheceram que faziam o mesmo.
+- **Gerente:** concordou que era uma dor real e que, se o design system era a solução, poderíamos levá-lo adiante.
+- **Agilistas:** como não existe um time de design system, quem colabora faz as tarefas na esteira do próprio produto, ligadas a um board de design system. Assim mantemos o acompanhamento do que está sendo feito.
+
+## Um Storybook para pessoas, não só para código
+
+Um Storybook muito técnico afasta as pessoas, e algo visual ajuda produto e devs a se abrirem para o design system. Fizemos um benchmarking de design systems como o Carbon, com Storybooks mais visuais que o modelo padrão.
+
+O nosso tem capa, botões para colaborar e reportar bugs, exemplos de todos os componentes, páginas de API e o de-para do Angular Material para o Antichaos. Como o departamento é mais ligado a desenvolvimento do que a design, a parte de design ficou num nível abaixo na hierarquia.
+
+<Figure src={img02StorybookContribuir} alt="Storybook: botões para contribuir e reportar bugs, e novidades" />
+
+<Figure src={img04StorybookTokens} alt="Storybook: página de tokens" />
+
+## Onde estamos
+
+- 48 componentes Angular, em seis categorias, mantidos por mim, Rafa Soares e Renara.
+- Templates de patterns de design, que alimentam as skills e fazem parte da documentação, para padronizar padrões entre produtos.
+- Uma aplicação já usa o pacote, e outras devem entrar nas próximas semanas. Em breve, testes em produtos de gestão, como o DOE ou o Busca Legislação da intranet. A auditoria ainda não rodou em aplicações reais; ela entra junto com esses testes.
+
+A ferramenta de migração para o Antichaos ainda está em testes. Os tokens em três camadas já permitem trocar o tema de todas as aplicações, por exemplo no período de vedação eleitoral, mudando só uma folha de estilo. O recurso ainda não foi usado na prática, mas o suporte está pronto.
+
+{/* MOTION: quebra-cabeça de conexões (ver README). */}
+
+## Metas
+
+As metas para os primeiros seis meses nos produtos piloto:
+
+- **Revisões de UX:** reduzir em 30% o volume de revisões, que cresceu cerca de 30% com o uso de IA sem padrão.
+- **Tempo de desenvolvimento no Jira:** hoje em torno de três dias; a meta inicial é reduzir 20%.
+- **Feedback dos devs:** coletar a opinião sobre o Storybook e a API dos componentes.
+
+## Próximo passo: erros visíveis
+
+Quero construir um sistema que capture alertas, toasts e outros elementos de erro dos componentes e registre tudo no PostHog. Assim, vamos saber quais aplicações têm mais erros, e por quê.
