@@ -56,7 +56,6 @@ export function Hero({ casesHref }: HeroProps) {
           <GiantName
             id="hero-title"
             words={[t('home.hero.firstName'), t('home.hero.lastName')]}
-            area={area}
             onSettled={onSettled}
           />
           <div className={styles.row}>
