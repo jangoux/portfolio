@@ -233,6 +233,7 @@
   --case-text-sm-size: 20px;                    /* cards, legendas, gráficos, callouts */
   --case-subhead-size: clamp(24px, 2vw, 30px);  /* h3/h4 dentro do case */
   --discovery-stat-label-size: clamp(36px, 3.4vw, 56px); /* rótulo ao lado do número */
+  --discovery-stat-label-photo-size: clamp(26px, 2.4vw, 38px); /* rótulo quando há foto ao lado */
   --discovery-stat-size: clamp(160px, 14vw, 220px);      /* número do card */
   --discovery-fact-size: clamp(22px, 1.7vw, 26px);       /* Objetivo / O que foi feito / Resultado */
   --discovery-fact-label-size: 14px;
@@ -288,6 +289,8 @@
   /* Discovery fixo: etapas à esquerda, cards rolando à direita */
   --discovery-sticky-top: var(--primitive-space-24);
   --discovery-card-min-height: 60vh;
+  --discovery-card-gap: 30vh;  /* scroll entre um post-it e o próximo */
+  --discovery-card-peek: 18px;  /* quanto da borda do post-it de baixo fica à mostra */
   --discovery-step-size: 28px;   /* número e título das etapas */
   --discovery-rose: var(--primitive-rose-100);
   --discovery-rose-strong: var(--primitive-rose-500);

@@ -1,4 +1,4 @@
-import { Children, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
+import { Children, isValidElement, useEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import styles from './DiscoverySteps.module.css'
 
@@ -106,8 +106,11 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
               }}
               className={styles.card}
               data-tone={tone}
+              data-photo={s.props.image ? '' : undefined}
               aria-label={s.props.title}
+              style={{ '--i': i } as CSSProperties}
             >
+              <span className={styles.tape} aria-hidden="true" />
               <header className={styles.cardHead}>
                 <p className={styles.cardTitle}>
                   <span>{String(i + 1).padStart(2, '0')}</span> {s.props.title}

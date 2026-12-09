@@ -75,18 +75,44 @@
 .cards {
   display: flex;
   flex-direction: column;
-  gap: var(--space-section);
+  gap: var(--discovery-card-gap);
+  padding-bottom: var(--space-section);
 }
 
+/* Post-it: papel com textura, fita no topo e leve inclinação. Cada card gruda um
+   pouco abaixo do anterior, então a borda dos de baixo continua à mostra. */
 .card {
+  position: sticky;
+  top: calc(var(--discovery-sticky-top) + var(--i, 0) * var(--discovery-card-peek));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-stack-lg);
   min-height: var(--discovery-card-min-height);
   padding: var(--space-stack-lg);
-  border-radius: var(--radius-block);
-  background: var(--card-bg);
+  border-radius: 3px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--color-text) 5%, transparent) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    linear-gradient(170deg, color-mix(in srgb, var(--sticky-tape-sheen) 45%, transparent), transparent 40%),
+    var(--card-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+  rotate: -0.6deg;
+}
+.card:nth-child(even) { rotate: 0.8deg; }
+
+.tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 120px;
+  height: 32px;
+  translate: -50% 0;
+  rotate: -2deg;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--sticky-tape-sheen) 22%, transparent) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, color-mix(in srgb, var(--sticky-tape-sheen) 35%, transparent), transparent 50%),
+    color-mix(in srgb, var(--step-color) 38%, transparent);
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
 }
 
 .cardHead { display: flex; flex-direction: column; gap: var(--space-stack-md); }
@@ -164,10 +190,26 @@
   .stat { flex-direction: column; align-items: flex-start; }
 }
 
+/* Foto como polaroid presa no canto do post-it, ao lado do número */
 .photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
+  position: absolute;
+  top: calc(var(--space-stack-lg) - 8px);
+  right: calc(var(--space-stack-lg) - 12px);
+  width: 32%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-block);
+  border: 8px solid var(--sticky-tape-sheen);
+  border-bottom-width: 22px;
+  box-shadow: var(--polaroid-shadow-lift);
+  rotate: 4deg;
+}
+.card[data-photo] .cardHead { padding-right: 34%; }
+.card[data-photo] .statLabel { font-size: var(--discovery-stat-label-photo-size); }
+
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .card { position: relative; top: auto; }
+}
+@media (max-width: 900px) {
+  .photo { position: static; width: 100%; rotate: 1deg; }
+  .card[data-photo] .cardHead { padding-right: 0; }
 }
