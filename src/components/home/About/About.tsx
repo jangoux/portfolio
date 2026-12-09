@@ -11,18 +11,21 @@ export interface AboutProps {
   sides: readonly (AboutSideProps & { key: string })[]
 }
 
+/** "Sobre mim" numa faixa bege na largura toda da tela. */
 export function About({ id, title, sides }: AboutProps) {
   const headingId = useId()
   return (
-    <Container>
-      <section id={id} className={styles.about} aria-labelledby={headingId}>
-        <Label as="h2" id={headingId} tone="muted">
-          {title}
-        </Label>
-        {sides.map(({ key, ...side }) => (
-          <AboutSide key={key} {...side} />
-        ))}
-      </section>
-    </Container>
+    <section id={id} className={styles.about} aria-labelledby={headingId}>
+      <Container>
+        <div className={styles.inner}>
+          <Label as="h2" id={headingId} tone="muted">
+            {title}
+          </Label>
+          {sides.map(({ key, ...side }) => (
+            <AboutSide key={key} {...side} />
+          ))}
+        </div>
+      </Container>
+    </section>
   )
 }

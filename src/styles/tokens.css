@@ -234,6 +234,9 @@
 
   /* Sobre em dois lados (AboutSide) e fotos (Photo) */
   --about-side-title-size: 26px;
+  /* Faixa do "sobre": pêssego misturado ao fundo, puxando para o bege */
+  --about-bg: color-mix(in srgb, var(--color-accent) 45%, var(--color-bg));
+  --about-fg: var(--color-text);
   --about-photo-width: 380px;
   --photo-radius: 28px;
   --photo-placeholder-bg: var(--color-surface-accent);
@@ -314,7 +317,7 @@
     --contact-card-radius: 32px;
     --contact-card-title-size: 26px;
     --about-photo-width: 100%;
-    --farewell-doodle-width: 200px;
+      --farewell-doodle-width: 200px;
     --farewell-photo-height: 160px;
   }
 }
