@@ -99,6 +99,11 @@
 }
 .cardTitle span { color: var(--step-color); }
 
+/* No desktop a coluna fixa já nomeia o card; o título só aparece no celular */
+@media (min-width: 901px) {
+  .cardTitle { display: none; }
+}
+
 .stat {
   display: flex;
   align-items: center;
