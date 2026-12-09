@@ -85,30 +85,27 @@
           "I'm from Pará, in the Brazilian Amazon. My story with technology starts as a kid, watching my dad play around with BASIC. But life takes turns: right after college I became a Music Producer, and spent about 15 years in that job.",
           "Outside work, I'm a cat dad, into aviation, games and basketball, and I travel to be close to my daughters, 15 and 17, who live 7,000 km away, on the other side of the Atlantic."
         ],
-        "favorites": [
-          {
-            "label": "Favorite bands",
-            "items": [
-              "Novelists",
-              "Dashboard Confessional",
-              "Paramore"
-            ]
-          },
-          {
-            "label": "Favorite books",
-            "items": [
-              "Design That Scales — Dan Mall",
-              "Continuous Discovery Habits — Teresa Torres"
-            ]
-          },
-          {
-            "label": "Favorite games",
-            "items": [
-              "Yakuza 0",
-              "Resident Evil 2"
-            ]
-          }
-        ]
+        "curiosities": {
+          "title": "Fun facts",
+          "items": [
+            {
+              "label": "Frequently asked",
+              "text": "No, the “UX” in Jangoux has nothing to do with UX. It's my real last name, I swear."
+            },
+            {
+              "label": "Favorite bands",
+              "text": "Novelists · Dashboard Confessional · Paramore"
+            },
+            {
+              "label": "Favorite books",
+              "text": "Design That Scales — Dan Mall · Continuous Discovery Habits — Teresa Torres"
+            },
+            {
+              "label": "Favorite games",
+              "text": "Yakuza 0 · Resident Evil 2"
+            }
+          ]
+        }
       },
       "photos": {
         "hint": "Click a photo to see it",
@@ -166,7 +163,12 @@
     "notFound": "We couldn't find this case study.",
     "metrics": "Key results",
     "timeline": "In this case study",
-    "now": "Now"
+    "now": "Now",
+    "discovery": {
+      "goal": "Goal",
+      "done": "What we did",
+      "result": "Result"
+    }
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Made in Belém, Brazil",

@@ -86,30 +86,27 @@
           "Sou natural do Pará. A minha história com a tecnologia começa em criança, a ver o meu pai brincar com a linguagem Basic. Mas o mundo dá voltas: mal saí da faculdade, tornei-me Produtor Musical, e foram cerca de 15 anos nessa profissão.",
           "Fora do trabalho, sou pai de um gato, apaixonado por aviação, videojogos e basquetebol, e viajo para estar perto das minhas filhas, de 15 e 17 anos, que vivem a 7 mil km, do outro lado do Atlântico."
         ],
-        "favorites": [
-          {
-            "label": "Bandas favoritas",
-            "items": [
-              "Novelists",
-              "Dashboard Confessional",
-              "Paramore"
-            ]
-          },
-          {
-            "label": "Livros favoritos",
-            "items": [
-              "Design That Scales — Dan Mall",
-              "Continuous Discovery Habits — Teresa Torres"
-            ]
-          },
-          {
-            "label": "Jogos favoritos",
-            "items": [
-              "Yakuza 0",
-              "Resident Evil 2"
-            ]
-          }
-        ]
+        "curiosities": {
+          "title": "Curiosidades",
+          "items": [
+            {
+              "label": "Pergunta frequente",
+              "text": "Não, o “UX” de Jangoux não vem de UX. É mesmo apelido de família, juro."
+            },
+            {
+              "label": "Bandas favoritas",
+              "text": "Novelists · Dashboard Confessional · Paramore"
+            },
+            {
+              "label": "Livros favoritos",
+              "text": "Design That Scales — Dan Mall · Continuous Discovery Habits — Teresa Torres"
+            },
+            {
+              "label": "Jogos favoritos",
+              "text": "Yakuza 0 · Resident Evil 2"
+            }
+          ]
+        }
       },
       "photos": {
         "hint": "Clique na foto para a ver",
@@ -167,7 +164,12 @@
     "notFound": "Não encontrámos este caso.",
     "metrics": "Resultados em destaque",
     "timeline": "Neste caso",
-    "now": "Hoje"
+    "now": "Hoje",
+    "discovery": {
+      "goal": "Objetivo",
+      "done": "O que foi feito",
+      "result": "Resultado"
+    }
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Feito em Belém, PA",

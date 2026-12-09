@@ -26,7 +26,6 @@
   align-items: start;
   column-gap: 0;
   row-gap: var(--space-stack-lg);
-  margin-bottom: -76px;
 }
 
 .copy {
@@ -38,6 +37,9 @@
 .media {
   width: 100%;
   transform: translate(32px, -104px);
+  /* Compensa o espaço que a foto deixa ao subir; aplicado só a ela,
+     para o texto (agora mais longo, com as curiosidades) nunca vazar do bloco */
+  margin-bottom: -76px;
 }
 
 .about h2 {
@@ -57,5 +59,6 @@
     width: min(100%, 790px);
     justify-self: center;
     transform: none;
+    margin-bottom: 0;
   }
 }

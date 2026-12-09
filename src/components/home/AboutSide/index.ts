@@ -1,1 +1,1 @@
-export { AboutSide, type AboutFavorite, type AboutSideProps } from './AboutSide'
+export { AboutSide, type AboutCuriosities, type AboutCuriosity, type AboutSideProps } from './AboutSide'

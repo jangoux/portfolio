@@ -85,30 +85,27 @@
           "Natural do Pará, minha história com tecnologia começou ainda criança, vendo meu pai brincar com a linguagem BASIC. Me apaixonei, montei meu primeiro computador aos 10 anos (era uma aventura!) e, hoje, aquilo que era diversão virou uma grande parte da minha vida.",
           "Sou gateiro, apaixonado por aviação, basquete e coisas geek em geral, como games, anime e séries. Também adoro viajar para ficar perto das minhas filhas, que moram em Portugal. Elas são a minha vida e, sempre que a vida permite, dou um pulo lá do outro lado do Atlântico para comermos pastel de nata juntos e desbravarmos Portugal nas road trips que adoramos fazer."
         ],
-        "favorites": [
-          {
-            "label": "Bandas favoritas",
-            "items": [
-              "Novelists",
-              "Dashboard Confessional",
-              "Paramore"
-            ]
-          },
-          {
-            "label": "Livros favoritos",
-            "items": [
-              "Design That Scales — Dan Mall",
-              "Continuous Discovery Habits — Teresa Torres"
-            ]
-          },
-          {
-            "label": "Games favoritos",
-            "items": [
-              "Yakuza 0",
-              "Resident Evil 2"
-            ]
-          }
-        ]
+        "curiosities": {
+          "title": "Curiosidades",
+          "items": [
+            {
+              "label": "Pergunta frequente",
+              "text": "Não, o “UX” de Jangoux não vem de UX. É sobrenome mesmo, juro."
+            },
+            {
+              "label": "Bandas favoritas",
+              "text": "Novelists · Dashboard Confessional · Paramore"
+            },
+            {
+              "label": "Livros favoritos",
+              "text": "Design That Scales — Dan Mall · Continuous Discovery Habits — Teresa Torres"
+            },
+            {
+              "label": "Games favoritos",
+              "text": "Yakuza 0 · Resident Evil 2"
+            }
+          ]
+        }
       },
       "photos": {
         "hint": "Clique na foto para vê-la",
@@ -166,7 +163,12 @@
     "notFound": "Não encontramos esse case.",
     "metrics": "Resultados em destaque",
     "timeline": "Neste case",
-    "now": "Hoje"
+    "now": "Hoje",
+    "discovery": {
+      "goal": "Objetivo",
+      "done": "O que foi feito",
+      "result": "Resultado"
+    }
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Feito em Belém, PA",
