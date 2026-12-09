@@ -7,36 +7,30 @@
   font-size: var(--case-text-size);
 }
 
-/* Timeline (3 colunas) | corpo do case (9) */
+/* Timeline (largura do próprio conteúdo) | linha | corpo do case */
 .layout {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--space-inline-gap);
+  grid-template-columns: minmax(0, 1fr);
   padding-bottom: var(--space-section);
 }
 
-.body {
-  grid-column: 1 / -1;
+.layout[data-timeline] {
+  grid-template-columns: fit-content(var(--case-timeline-max-width)) minmax(0, 1fr);
+  column-gap: var(--space-section);
 }
 
 .layout[data-timeline] .timeline {
-  grid-column: 1 / 4;
-  /* Linha fina separando a timeline do conteúdo, de cima a baixo do case */
-  padding-right: var(--space-inline-gap);
+  /* Linha fina logo depois da timeline; o respiro maior fica do lado do conteúdo */
+  padding-right: var(--space-stack-md);
   border-right: var(--divider);
 }
 
-.layout[data-timeline] .body {
-  grid-column: 4 / 13;
-}
-
 @media (max-width: 900px) {
+  .layout[data-timeline] {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .layout[data-timeline] .timeline {
-    grid-column: 1 / -1;
     padding-right: 0;
     border-right: 0;
-  }
-  .layout[data-timeline] .body {
-    grid-column: 1 / -1;
   }
 }
