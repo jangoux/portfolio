@@ -3,29 +3,28 @@
   "marcos": [
     {
       "id": "discovery",
-      "data": "Mai/2024",
-      "titulo": "Início do discovery",
+      "data": "Meados de 2024 – out/2025",
+      "titulo": "Discovery",
       "secao": "Discovery",
-      "aproximada": false
+      "aproximada": true
     },
     {
       "id": "lancamento",
-      "data": "Dez/2024",
-      "titulo": "Lançamento do MVP",
+      "data": "Dez/2025",
+      "titulo": "MVP em produção",
       "secao": "MVP e lançamento",
-      "aproximada": true,
-      "observacao": "O portfólio atual indica jan/2025. Confirmar."
+      "aproximada": false
     },
     {
       "id": "estabilizacao",
-      "data": "Início de 2025",
+      "data": "Início de 2026",
       "titulo": "Estabilização: bugs, ordenação por relevância, responsividade",
       "secao": "MVP e lançamento",
       "aproximada": true
     },
     {
       "id": "problema-real",
-      "data": "2025",
+      "data": "Início de 2026",
       "titulo": "O problema real aparece: \"não conseguem encontrar\"",
       "secao": "O choque com a realidade",
       "aproximada": true
