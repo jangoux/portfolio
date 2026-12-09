@@ -187,7 +187,7 @@
     --space-page-gutter: var(--primitive-space-5);
     --space-section: var(--primitive-space-16);
     --text-display-number-size: 120px;
-    --text-display-title-size: 48px;
+    --text-display-title-size: 40px;
   }
 }
 
@@ -438,35 +438,35 @@
     --mock-unit: 7px;
     --tetris-cell: 22px;
     --contact-card-radius: 32px;
-    --contact-card-title-size: 26px;
+    --contact-card-title-size: 22px;
     --farewell-doodle-width: 200px;
     --farewell-photo-height: 160px;
-    --farewell-title-size: 22px;
+    --farewell-title-size: 19px;
 
     /* Texto mais contido no celular */
-    --text-body-size: 16px;
-    --text-body-lg-size: 18px;
-    --text-heading-sm-size: 18px;
-    --text-heading-md-size: clamp(32px, 9vw, 40px);
-    --text-heading-lg-size: clamp(44px, 12vw, 56px);
-    --text-section-title-size: 22px;
-    --case-card-text-size: 15px;
-    --case-text-size: 18px;
-    --case-text-sm-size: 16px;
-    --case-subhead-size: 20px;
-    --discovery-stat-label-size: 24px;
-    --discovery-stat-label-photo-size: 20px;
+    --text-body-size: 15px;
+    --text-body-lg-size: 16px;
+    --text-heading-sm-size: 17px;
+    --text-heading-md-size: clamp(26px, 7vw, 32px);
+    --text-heading-lg-size: clamp(34px, 9vw, 44px);
+    --text-section-title-size: 19px;
+    --case-card-text-size: 14px;
+    --case-text-size: 15px;
+    --case-text-sm-size: 14px;
+    --case-subhead-size: 18px;
+    --discovery-stat-label-size: 20px;
+    --discovery-stat-label-photo-size: 18px;
     --discovery-stat-size: 96px;
-    --discovery-fact-size: 18px;
+    --discovery-fact-size: 15px;
     --discovery-fact-label-size: 12px;
-    --discovery-step-size: 22px;
+    --discovery-step-size: 19px;
     --bignum-size: 64px;
-    --sticky-text-size: 17px;
+    --sticky-text-size: 15px;
     --timeline-year-size: 32px;
     --timeline-date-size: 20px;
-    --about-side-title-size: 22px;
-    --polaroid-caption-size: 16px;
-    --client-strip-name-size: 16px;
+    --about-side-title-size: 19px;
+    --polaroid-caption-size: 14px;
+    --client-strip-name-size: 15px;
     --screen-stack-dot-size: 44px;
     --screen-stack-dot-number: 28px;
 
