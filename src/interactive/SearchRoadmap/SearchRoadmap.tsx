@@ -140,7 +140,7 @@ function StageView({ etapa, busca }: { etapa: Etapa; busca: BuscaClone }) {
 /** Um elemento do painel do MVP, desenhado só com a forma: não é um formulário de verdade. */
 function MockField({ campo }: { campo: Campo }) {
   return (
-    <span className={styles.field} data-kind={campo.tipo} style={{ gridColumn: `span ${campo.largura}` }}>
+    <span className={styles.field} data-kind={campo.tipo} data-join={campo.colado || undefined} style={{ gridColumn: `span ${campo.largura}` }}>
       {campo.tipo === 'check' && <span className={styles.box} />}
       {campo.texto}
       {campo.tipo === 'select' && <span className={styles.caret}>▾</span>}

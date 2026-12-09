@@ -258,6 +258,18 @@
   font-weight: 600;
 }
 
+/* Dois campos colados: o vão da grade some e os cantos de dentro ficam retos */
+.field[data-join] {
+  margin-left: -9px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.field:has(+ .field[data-join]) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
 .caret {
   margin-left: auto;
   color: var(--busca-muted);

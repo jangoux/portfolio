@@ -15,7 +15,8 @@
           {
             "texto": "Pesquise por número, ementa ou palavra-chave",
             "tipo": "input",
-            "largura": 4
+            "largura": 4,
+            "colado": true
           },
           {
             "texto": "Buscar",

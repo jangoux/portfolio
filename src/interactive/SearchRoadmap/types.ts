@@ -5,6 +5,8 @@ export interface Campo {
   tipo: CampoTipo
   /** Colunas que o campo ocupa, numa grade de 8. */
   largura: number
+  /** Colado no campo anterior, sem vão e sem cantos arredondados entre os dois. */
+  colado?: boolean
 }
 
 export interface Etapa {
