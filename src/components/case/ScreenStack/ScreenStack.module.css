@@ -7,6 +7,7 @@
   display: grid;
   padding: clamp(24px, 4vw, 56px);
   padding-bottom: clamp(40px, 6vw, 80px);
+  padding-top: var(--screen-stack-padding-top);
   border-radius: var(--screen-stack-radius);
   background: var(--screen-stack-backdrop);
 }
@@ -18,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   position: relative;
-  z-index: 3;
+  z-index: 5;
   gap: var(--space-stack-sm);
   margin-bottom: var(--space-stack-sm);
 }

@@ -262,6 +262,7 @@
   --screen-stack-dot-fg: var(--color-text);
   --screen-stack-backdrop: var(--primitive-sky-100);
   --screen-stack-radius: 32px;
+  --screen-stack-padding-top: 16px;
   --screen-stack-tip-bg: var(--primitive-white);
   --screen-stack-doodle: var(--primitive-sky-500);
   --screen-stack-hint: var(--primitive-busca-blue-700);
