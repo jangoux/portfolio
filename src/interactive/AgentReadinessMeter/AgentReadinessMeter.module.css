@@ -1,0 +1,95 @@
+.meter {
+  display: grid;
+  gap: var(--chart-gap-md);
+  margin: var(--space-stack-lg) 0;
+  padding: var(--space-stack-md);
+  background: var(--chart-bg);
+  border-radius: var(--radius-block);
+}
+
+.title {
+  font-size: var(--case-card-text-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: calc(var(--text-display-number-size) * 0.6);
+  line-height: var(--text-display-line);
+  font-variant-numeric: tabular-nums;
+  color: var(--chart-highlight-text);
+}
+
+.track {
+  position: relative;
+  height: var(--chart-bar-height);
+  background: var(--chart-highlight-soft);
+  border-radius: var(--chart-bar-radius);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--chart-highlight);
+}
+
+/* Onde estava a primeira medição */
+.mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-text);
+}
+
+.scale {
+  position: relative;
+  height: 1.4em;
+  font-size: var(--case-card-text-size);
+  color: var(--color-text-muted);
+}
+
+.scale span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.scale .scaleEnd {
+  transform: translateX(-100%);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  opacity: 0;
+  transition: opacity var(--motion-enter);
+}
+
+.scaleEnd[data-visible] {
+  opacity: 1;
+}
+
+.steps {
+  display: grid;
+  gap: var(--chart-gap-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  padding-left: var(--chart-gap-md);
+  border-left: 2px solid var(--chart-highlight);
+}
+
+/* Tela estreita: os dois rótulos não cabem lado a lado */
+@media (max-width: 720px) {
+  .scale {
+    height: 2.8em;
+  }
+
+  .scale .scaleEnd {
+    top: 1.4em;
+  }
+}

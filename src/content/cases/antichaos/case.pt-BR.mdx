@@ -99,7 +99,15 @@ Vi o uso de IA crescer na empresa e comecei a preparar o design system para ser 
 
 Por um artigo da zeroheight, encontrei uma ferramenta que mede o quanto um design system é legível para agentes de IA. Na primeira medição, o Antichaos tirou cerca de 40%. Depois de ajustes na organização, como um arquivo LLMs.md e um índice no claude.md e no design.md, a nota passou de 80%. Alguns itens ficaram de fora de propósito, porque não cabiam no nosso contexto.
 
-{/* MOTION: medidor de 40% para mais de 80% (ver README). */}
+<AgentReadinessMeter
+  title="Legibilidade para agentes de IA"
+  from={40}
+  to={80}
+  fromLabel="Primeira medição"
+  toLabel="Depois dos ajustes"
+  toText="80%+"
+  steps={["Arquivo LLMs.md", "Índice no claude.md", "Índice no design.md"]}
+/>
 
 ### Um servidor MCP para conversar com o design system
 

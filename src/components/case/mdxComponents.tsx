@@ -1,5 +1,6 @@
 import type { MDXComponents } from 'mdx/types'
 import { Children, isValidElement, type ReactNode } from 'react'
+import { AgentReadinessMeter } from '../../interactive/AgentReadinessMeter'
 import { BarChart } from './BarChart'
 import { Callout } from './Callout'
 import { sectionId } from './CaseTimeline'
@@ -24,6 +25,7 @@ function textOf(node: ReactNode): string {
 /** Componentes disponíveis dentro dos MDX dos cases, sem precisar importar. */
 export const mdxComponents: MDXComponents = {
   Figure,
+  AgentReadinessMeter,
   Quote,
   Callout,
   Stat,
