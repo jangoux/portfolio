@@ -17,12 +17,16 @@ export interface Etapa {
   modelo: 'mvp' | '2' | '3'
   /** Só no MVP: o painel de busca, desenhado. */
   linhas?: Campo[][]
+  /** Só no MVP: as abas embaixo da busca (a primeira selecionada). */
+  abas?: string[]
   problema: string
   fizemos: string
   impacto: string
+  /** Trocas de palavras na interface e o porquê. */
+  termos?: { porque: string; trocas: { de: string; para: string }[] }
 }
 
 export interface EvolucaoBusca {
   etapas: Etapa[]
-  rotulos: { problema: string; fizemos: string; impacto: string }
+  rotulos: { problema: string; fizemos: string; impacto: string; termos: string }
 }

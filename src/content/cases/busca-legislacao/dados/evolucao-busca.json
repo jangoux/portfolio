@@ -28,7 +28,11 @@
       "modelo": "mvp",
       "problema": "O site antigo era uma página longa, em que a busca de verdade era o Ctrl+F do navegador.",
       "fizemos": "Uma barra de busca única com um seletor de onde buscar (epígrafe, ementa ou texto do ato) e filtros em árvore na lateral dos resultados, como num e-commerce.",
-      "impacto": "Os usuários mais pesados não adotaram: “Não conseguimos mais encontrar os atos.” “Não sabemos usar a busca.”"
+      "impacto": "Os usuários mais pesados não adotaram: “Não conseguimos mais encontrar os atos.” “Não sabemos usar a busca.”",
+      "abas": [
+        "Legislação",
+        "Outros sites"
+      ]
     },
     {
       "rotulo": "Depois",
@@ -46,12 +50,26 @@
       "modelo": "3",
       "problema": "A busca avançada quase não era usada, e categoria e subcategoria pediam dois passos para chegar ao tipo de ato.",
       "fizemos": "Um menu por tipo de ato no lugar de categoria e subcategoria, Nº e Ano agrupados no começo e os filtros de situação e período sempre à vista.",
-      "impacto": "Recém-lançado, ainda sem dados."
+      "impacto": "Recém-lançado, ainda sem dados.",
+      "termos": {
+        "porque": "Termos que qualquer pessoa entende, não só quem é da área jurídica: uma leitura mais democrática da busca.",
+        "trocas": [
+          {
+            "de": "Epígrafe",
+            "para": "Título"
+          },
+          {
+            "de": "Categoria / Subcategoria",
+            "para": "Tipo de ato"
+          }
+        ]
+      }
     }
   ],
   "rotulos": {
     "problema": "Problema",
     "fizemos": "O que fizemos",
-    "impacto": "Impacto"
+    "impacto": "Impacto",
+    "termos": "Linguagem"
   }
 }

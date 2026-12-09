@@ -108,6 +108,23 @@ export function SearchRoadmap({ data, busca, hint, label }: SearchRoadmapProps) 
                 <dt className={styles.storyLabel}>{rotulos.impacto}</dt>
                 <dd className={styles.storyText}>{etapa.impacto}</dd>
               </div>
+              {etapa.termos && (
+                <div className={styles.terms}>
+                  <dt className={styles.storyLabel}>{rotulos.termos}</dt>
+                  <dd className={styles.termsBody}>
+                    <ul className={styles.swaps}>
+                      {etapa.termos.trocas.map((t) => (
+                        <li key={t.de} className={styles.swap}>
+                          <del className={styles.from}>{t.de}</del>
+                          <span aria-hidden="true">→</span>
+                          <ins className={styles.to}>{t.para}</ins>
+                        </li>
+                      ))}
+                    </ul>
+                    <span className={styles.storyText}>{etapa.termos.porque}</span>
+                  </dd>
+                </div>
+              )}
             </dl>
           </motion.div>
         </AnimatePresence>
@@ -133,6 +150,22 @@ function StageView({ etapa, busca }: { etapa: Etapa; busca: BuscaClone }) {
           </div>
         ))}
       </div>
+      {etapa.abas && (
+        <div className={styles.outOfFocus} aria-hidden="true">
+          <div className={styles.chips}>
+            {etapa.abas.map((a, i) => (
+              <span key={a} className={styles.chip} data-selected={i === 0 || undefined}>
+                {a}
+              </span>
+            ))}
+          </div>
+          <div className={styles.ghostGrid}>
+            {Array.from({ length: 8 }, (_, i) => (
+              <span key={i} className={styles.ghostCard} />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -140,7 +173,7 @@ function StageView({ etapa, busca }: { etapa: Etapa; busca: BuscaClone }) {
 /** Um elemento do painel do MVP, desenhado só com a forma: não é um formulário de verdade. */
 function MockField({ campo }: { campo: Campo }) {
   return (
-    <span className={styles.field} data-kind={campo.tipo} data-join={campo.colado || undefined} style={{ flexGrow: campo.largura }}>
+    <span className={styles.field} data-kind={campo.tipo} data-join={campo.colado || undefined} style={campo.tipo === 'botao' || campo.tipo === 'link' ? undefined : { flexGrow: campo.largura }}>
       {campo.tipo === 'check' && <span className={styles.box} />}
       {campo.texto}
       {campo.tipo === 'select' && <span className={styles.caret}>▾</span>}

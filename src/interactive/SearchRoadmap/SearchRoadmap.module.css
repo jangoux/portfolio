@@ -140,7 +140,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 24px clamp(16px, 3vw, 40px) 32px;
+  padding: 24px clamp(16px, 3vw, 40px) 0;
   color: var(--busca-text);
   font-family: var(--busca-font);
   text-align: center;
@@ -155,6 +155,56 @@
   margin-bottom: 12px;
   font-size: 13px;
   color: var(--busca-muted);
+}
+
+/* Abas do MVP: pílulas pretas, a selecionada cheia */
+.chips {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 14px;
+}
+
+.chip {
+  padding: 7px 16px;
+  border: 1px solid var(--busca-text);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--busca-text);
+}
+
+.chip[data-selected] {
+  background: var(--busca-text);
+  color: var(--busca-bg);
+}
+
+/* Grade de atalhos por tipo de ato, só a forma */
+.ghostGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ghostCard {
+  height: 44px;
+  border: 1px solid var(--busca-border);
+  border-radius: 6px;
+}
+
+/* Fora de foco, igual aos modelos 2 e 3: desfocado, cortado e sumindo para baixo */
+.outOfFocus {
+  max-height: 150px;
+  overflow: hidden;
+  filter: blur(3px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+  mask-image: linear-gradient(to bottom, var(--color-text), transparent);
+}
+
+.mvp .panel {
+  text-align: left;
 }
 
 /* Problema · O que fizemos · Impacto, lado a lado embaixo da tela */
@@ -284,6 +334,69 @@
   height: 12px;
   border-radius: 3px;
   background: var(--busca-primary);
+}
+
+/* Linguagem: as trocas de palavra, em linha inteira embaixo das três colunas */
+.terms {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: var(--space-stack-sm);
+  border-top: 1px solid var(--busca-border);
+}
+
+.termsBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.swaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--busca-bg);
+  font-size: var(--case-text-sm-size);
+  color: var(--busca-muted);
+}
+
+/* Mais específico que as listas do corpo do case (recuo e espaço entre itens) */
+.terms .swaps {
+  padding-left: 0;
+}
+
+.terms .swap {
+  margin: 0;
+}
+
+.from,
+.to {
+  font-size: var(--case-text-sm-size);
+  line-height: 1.2;
+}
+
+.from {
+  text-decoration: line-through;
+}
+
+.to {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--busca-primary);
 }
 
 @media (max-width: 900px) {
