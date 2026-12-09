@@ -176,3 +176,9 @@
     gap: var(--space-stack-sm);
   }
 }
+
+@media (max-width: 720px) {
+  .description {
+    font-size: var(--text-body-size);
+  }
+}

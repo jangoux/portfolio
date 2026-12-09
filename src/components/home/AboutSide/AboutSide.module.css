@@ -71,3 +71,10 @@
     margin-bottom: var(--space-stack-sm);
   }
 }
+
+/* No celular, mesmo tamanho do texto corrido */
+@media (max-width: 720px) {
+  .text {
+    font-size: var(--text-body-size);
+  }
+}
