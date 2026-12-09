@@ -168,3 +168,11 @@
 .heading .tags {
   gap: calc(var(--space-stack-sm) / 2);
 }
+
+/* No celular não cabe ao lado: as tags descem para baixo do título */
+@media (max-width: 720px) {
+  .heading {
+    flex-wrap: wrap;
+    gap: var(--space-stack-sm);
+  }
+}

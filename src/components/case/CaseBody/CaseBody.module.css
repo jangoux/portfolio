@@ -129,6 +129,7 @@
     float: none;
     width: auto;
     margin-right: 0;
+    margin-left: 0;
   }
   .body > figure,
   .body > table,
