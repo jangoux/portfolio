@@ -24,8 +24,9 @@ import img02Modelo1MvpResultadosFiltrosLaterais from './imagens/02b-mvp-resultad
 import img01bMvpCapa from './imagens/01b-mvp-capa-recorte.jpg'
 import imgCardSorting from './imagens/discovery-card-sorting.png'
 import imgTestePapel from './imagens/discovery-teste-papel.jpg'
+import img03Modelo2HomeFormularioPge from './imagens/03-modelo2-home-formulario-pge.png'
+import img05Modelo3ResultadosNovosCards from './imagens/05-modelo3-resultados-novos-cards.png'
 import origemAcessos from './dados/origem-acessos-atos.json'
-import buscaMock from './dados/busca-mock.json'
 import img04PropostaPopoverSubcategorias from './imagens/04-proposta-popover-subcategorias.png'
 import voltaSiteAntigo from './dados/volta-ao-site-antigo.json'
 import img06CtrlfCaixaDeBusca from './imagens/06-ctrlf-caixa-de-busca.png'
@@ -169,25 +170,55 @@ O primeiro estudo, de agosto e setembro de 2026, mudou o tamanho do problema.
 
 Atacamos o problema por várias frentes ao mesmo tempo. Algumas foram decisões minhas; outras, decisões do time das quais eu discordei, mas que medimos.
 
-### A busca passou por melhorias
+### A busca passou por três modelos
 
-Depois do MVP, a busca mudou mais duas vezes. Cada modelo respondeu a uma hipótese diferente sobre por que as pessoas não achavam os atos. Teste os dois:
+A busca mudou três vezes em dois anos. Cada modelo respondeu a uma hipótese diferente sobre por que as pessoas não encontravam os atos.
 
-<SearchModels data={buscaMock} />
+**Dez/2024 · Modelo 1: o MVP**
+
+- **Problema:** a busca antiga não ajudava ninguém a encontrar os atos.
+- **O que fizemos:** uma barra única com "Buscar em", atalhos por tipo de ato na home e filtros laterais no estilo de e-commerce. Escolhemos esse padrão porque as pessoas já estavam acostumadas a ele, e ele teve feedback positivo no teste de conceito.
+- **Impacto:** os usuários mais pesados diziam não achar os atos e voltavam ao site antigo.
+
+
+
+**Jun–jul/2026 · Modelo 2: o formulário da PGE-PA**
+
+- **Problema:** para a área de negócio, a falha era de interface: os usuários estariam acostumados a buscas com campos separados, como a da PGE-PA.
+- **O que fizemos:** os filtros laterais saíram. Um formulário com tipo, número, ano, ementa e texto passou a fazer busca e filtro ao mesmo tempo, num formato mais power user, com uma busca avançada.
+- **Impacto:** só 9% dos cliques iam para a busca avançada. Já os campos "Nº do Ato" e "Ano" eram muito usados, sinal de que muita gente chega sabendo qual norma procura.
+
+Eu discordei dessa mudança. Para mim, o problema estava na qualidade dos resultados, e não na forma de buscar. Mas era uma decisão conjunta, e seguimos em frente pelo bem do time. Deixei minha posição registrada e acompanhei os dados.
+
+<Figure src={img03Modelo2HomeFormularioPge} alt="Modelo 2: formulário no estilo da PGE-PA, com busca avançada" />
+
+**Fim de 2026 · Modelo 3: menu por tipo de ato**
+
+- **Problema:** a busca avançada quase não era usada.
+- **O que fizemos:** um menu por tipo de ato no lugar de categoria e subcategoria.
+- **Impacto:** recém-lançado, ainda sem dados.
+
+<Figure src={img05Modelo3ResultadosNovosCards} alt="Modelo 3: página de resultados com o campo &quot;Tipo de ato&quot; e os novos cards" />
 
 ### Encurtar o caminho até o ato
 
-Se a busca não levava as pessoas até os atos, a saída foi encurtar o caminho. Em maio de 2026, lançamos destaques e favoritos. Clique na estrela de um ato:
+Se a busca ainda não levava as pessoas até os atos, a saída foi encurtar o caminho. Por volta de maio de 2026, lançamos duas funcionalidades com esse objetivo.
 
-<ShortcutsDemo data={buscaMock} />
+#### Destaques
 
 <Stat value="29%" label="dos acessos aos atos chegam pelos destaques" />
 
-Os destaques já levam quase tantos acessos aos atos quanto a própria busca. Entre os usuários externos, são a principal porta de entrada.
+Reúnem na home os atos que a SEFA/PA precisa divulgar e os de amplo interesse público. Quem procura um desses atos não precisa buscar.
+
+O impacto na encontrabilidade foi direto: os destaques já levam quase tantos acessos aos atos quanto a própria busca. Entre os usuários externos, são a principal porta de entrada (34%).
+
+<BarChart data={origemAcessos} />
+
+#### Favoritos
 
 <Stat value="34%" label="dos usuários externos entram pelos destaques" />
 
-<BarChart data={origemAcessos} />
+Os destaques atendem ao interesse geral, mas cada usuário tem os atos que consulta no dia a dia. Com os favoritos, cada pessoa monta os próprios destaques, com autonomia para decidir o que fica a um clique.
 
 <Callout title="Decisão: manter as categorias" tone="highlight">
   A área de negócio queria remover a seção. Segurei a mudança porque o site estava no ar havia seis meses, e tirar algo que as pessoas talvez já usassem criaria um novo atrito. Mudamos o formato dos cards de categoria, porque a seção ficou mais densa e com outra proposta. A próxima melhoria é um popover de subcategorias no estilo de diretório, mais próximo do modelo mental dos usuários.
