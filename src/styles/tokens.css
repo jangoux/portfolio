@@ -267,6 +267,10 @@
   --screen-stack-doodle: var(--primitive-sky-500);
   --screen-stack-hint: var(--primitive-busca-blue-700);
 
+  /* Bilhetes colados (case/StickyQuotes) */
+  --sticky-tape-sheen: var(--primitive-white);
+  --sticky-text-size: 24px;
+
   /* Seletor segmentado (ui/SegmentedControl) */
   --segmented-bg: var(--primitive-white);
   --segmented-fg: var(--primitive-busca-blue-700);

@@ -1,24 +1,24 @@
 .root {
-  margin-block: var(--space-stack-lg);
+  margin-bottom: var(--space-stack-md);
 }
 
+/* Pilha na margem: cada bilhete encavala no de cima e alterna para os lados */
 .board {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: clamp(20px, 3vw, 40px);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 0;
 }
 
 .note {
   position: relative;
-  min-height: 200px;
-  padding: 40px 28px 32px;
+  min-height: 160px;
+  padding: 40px 28px 30px;
   background: var(--sticky-bg);
   box-shadow: var(--polaroid-shadow-lift);
 }
-.note:nth-child(2) { margin-top: 28px; }
+.note + .note { margin-top: -8px; }
+.note:nth-child(even) { margin-left: 18px; margin-right: -10px; }
 .note[data-tone='rose'] { --sticky-bg: var(--discovery-rose); --sticky-tape: var(--discovery-rose-strong); }
 .note[data-tone='mint'] { --sticky-bg: var(--discovery-mint); --sticky-tape: var(--discovery-mint-strong); }
 .note[data-tone='peach'] { --sticky-bg: var(--discovery-peach); --sticky-tape: var(--discovery-peach-strong); }
@@ -29,16 +29,28 @@
   position: absolute;
   top: -12px;
   left: 50%;
-  width: 84px;
-  height: 26px;
+  width: 96px;
+  height: 30px;
   translate: -50% 0;
   rotate: -3deg;
-  background: color-mix(in srgb, var(--sticky-tape) 35%, transparent);
+  /* Fita crepe: fibras finas, brilho de leve e pontas rasgadas em serrilha */
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--sticky-tape-sheen) 22%, transparent) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--sticky-tape) 18%, transparent) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, color-mix(in srgb, var(--sticky-tape-sheen) 35%, transparent), transparent 45%, color-mix(in srgb, var(--sticky-tape) 12%, transparent)),
+    color-mix(in srgb, var(--sticky-tape) 38%, transparent);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--color-text) 10%, transparent);
+  clip-path: polygon(
+    0 0, 100% 0,
+    97% 14%, 100% 28%, 96% 42%, 100% 57%, 97% 71%, 100% 85%, 97% 100%,
+    0 100%,
+    3% 86%, 0 72%, 4% 58%, 0 43%, 3% 29%, 0 15%
+  );
 }
 
 .text {
   margin: 0;
-  font-size: var(--case-subhead-size);
+  font-size: var(--sticky-text-size);
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -57,5 +69,7 @@
 }
 
 @media (max-width: 900px) {
-  .note:nth-child(2) { margin-top: 0; }
+  .root { margin-block: var(--space-stack-md); }
+  .board { gap: 12px; }
+  .note + .note { margin-top: 0; }
 }

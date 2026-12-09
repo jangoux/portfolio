@@ -14,7 +14,7 @@ export interface StickyQuotesProps {
 const TONES = ['rose', 'mint', 'peach', 'sky'] as const
 const TILT = [-4, 3, -2, 4]
 
-/** Citações como bilhetes colados no mural: cada um cai e gruda, um depois do outro. */
+/** Citações como bilhetes colados na margem, um sobre o outro: cada um cai e gruda, na ordem. */
 export function StickyQuotes({ messages, cite }: StickyQuotesProps) {
   const root = useRef<HTMLElement>(null)
   const inView = useInView(root, { once: true, margin: inViewMargin })
@@ -22,7 +22,7 @@ export function StickyQuotes({ messages, cite }: StickyQuotesProps) {
   const show = inView || reduced
 
   return (
-    <figure ref={root} className={styles.root} data-wide>
+    <aside ref={root} className={styles.root} data-stat>
       <ul role="list" className={styles.board}>
         {messages.map((m, i) => (
           <motion.li
@@ -44,7 +44,7 @@ export function StickyQuotes({ messages, cite }: StickyQuotesProps) {
           </motion.li>
         ))}
       </ul>
-      <figcaption className={styles.cite}>{cite}</figcaption>
-    </figure>
+      <p className={styles.cite}>{cite}</p>
+    </aside>
   )
 }
