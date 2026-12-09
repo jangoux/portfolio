@@ -151,6 +151,7 @@
     }
   },
   "case": {
+    "contactTitle": "Gostou do que viu? Me chama pra gente bater um papo!",
     "missingTranslation": "Este case ainda não está disponível em {{language}}. Você está lendo a versão em português do Brasil.",
     "backToCases": "Voltar aos cases",
     "meta": {

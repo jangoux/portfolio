@@ -1,14 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { About } from '../../components/home/About'
 import { CaseGrid } from '../../components/home/CaseGrid'
-import { ContactCard, type ContactLink } from '../../components/home/ContactCard'
+import { ContactCard } from '../../components/home/ContactCard'
 import { FarewellDoodle } from '../../components/home/FarewellDoodle'
 import { Hero } from '../../components/home/Hero'
 import { PageLayout } from '../../components/layout/PageLayout'
 import { cases } from '../../content/cases'
 import { clients } from '../../content/clients'
-import { links, mailto, publicAsset, whatsappUrl } from '../../content/links'
+import { publicAsset } from '../../content/links'
 import { photos } from '../../content/photos'
+import { useContactLinks } from '../../hooks/useContactLinks'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useLocale } from '../../hooks/useLocale'
 import styles from './HomePage.module.css'
@@ -24,14 +25,7 @@ export function HomePage() {
   const { locale } = useLocale()
   useDocumentTitle(t('meta.title'))
 
-  const contactLinks: ContactLink[] = [
-    { key: 'email', label: t('home.contact.email'), href: mailto(links.email), email: true },
-    ...(links.cv ? [{ key: 'cv', label: t('home.contact.cv'), href: publicAsset(links.cv), external: true }] : []),
-    { key: 'linkedin', label: t('home.contact.linkedin'), href: links.linkedin, external: true },
-    ...(links.whatsapp
-      ? [{ key: 'whatsapp', label: t('home.contact.whatsapp'), href: whatsappUrl(links.whatsapp), external: true }]
-      : []),
-  ]
+  const contactLinks = useContactLinks()
 
   const photo = (key: keyof typeof photos) => ({
     src: photos[key] ? publicAsset(photos[key]) : undefined,

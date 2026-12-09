@@ -151,6 +151,7 @@
     }
   },
   "case": {
+    "contactTitle": "Ça vous a plu ? Écrivez-moi, on en discute !",
     "missingTranslation": "Ce projet n’est pas encore disponible en {{language}}. Vous lisez la version en portugais du Brésil.",
     "backToCases": "Retour aux projets",
     "meta": {

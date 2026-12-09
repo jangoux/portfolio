@@ -152,6 +152,7 @@
     }
   },
   "case": {
+    "contactTitle": "Gostou do que viu? Fale comigo para conversarmos!",
     "missingTranslation": "Este caso ainda não está disponível em {{language}}. Está a ler a versão em português do Brasil.",
     "backToCases": "Voltar aos casos",
     "meta": {

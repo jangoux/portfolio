@@ -151,6 +151,7 @@
     }
   },
   "case": {
+    "contactTitle": "¿Te gustó lo que viste? ¡Escríbeme y charlamos!",
     "missingTranslation": "Este caso aún no está disponible en {{language}}. Estás leyendo la versión en portugués de Brasil.",
     "backToCases": "Volver a los casos",
     "meta": {

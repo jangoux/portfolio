@@ -151,6 +151,7 @@
     }
   },
   "case": {
+    "contactTitle": "Liked what you saw? Reach out and let’s chat!",
     "missingTranslation": "This case study isn't available in {{language}} yet. You're reading the Brazilian Portuguese version.",
     "backToCases": "Back to work",
     "meta": {

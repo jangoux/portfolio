@@ -34,3 +34,8 @@
     border-right: 0;
   }
 }
+
+/* Convite para conversar no fim do case */
+.contact {
+  margin-block: var(--space-section);
+}

@@ -10,6 +10,8 @@ import { mdxComponents } from '../../components/case/mdxComponents'
 import { PageLayout } from '../../components/layout/PageLayout'
 import { Button } from '../../components/ui/Button'
 import { Container } from '../../components/ui/Container'
+import { ContactCard } from '../../components/home/ContactCard'
+import { useContactLinks } from '../../hooks/useContactLinks'
 import { findCase, type CaseSource } from '../../content/caseContent'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useLocale } from '../../hooks/useLocale'
@@ -83,6 +85,7 @@ export function CasePage() {
   const { slug = '' } = useParams()
   const { locale } = useLocale()
   const source = findCase(slug, locale)
+  const contactLinks = useContactLinks()
 
   return (
     <PageLayout>
@@ -100,6 +103,16 @@ export function CasePage() {
           <p className={styles.missing}>{t('case.notFound')}</p>
         )}
       </Container>
+      {source && (
+        <div className={styles.contact}>
+          <ContactCard
+            id="contact"
+            title={t('case.contactTitle')}
+            links={contactLinks}
+            newTabLabel={t('home.contact.newTab')}
+          />
+        </div>
+      )}
     </PageLayout>
   )
 }
