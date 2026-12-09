@@ -6,6 +6,7 @@ import { useLocale } from '../../../hooks/useLocale'
 import { LinkUnderline } from '../../motion/LinkUnderline'
 import { Container } from '../../ui/Container'
 import { LanguageMenu } from '../../ui/LanguageMenu'
+import { useScrolled } from '../../../hooks/useScrolled'
 import styles from './SiteHeader.module.css'
 
 export interface SiteHeaderProps {
@@ -20,6 +21,7 @@ export function SiteHeader({ variant = 'solid' }: SiteHeaderProps) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
   const current = locales.find((l) => l.code === locale)
+  const scrolled = useScrolled()
 
   // Fecha o menu do celular ao navegar
   const [lastLocation, setLastLocation] = useState(pathname + hash)
@@ -59,7 +61,7 @@ export function SiteHeader({ variant = 'solid' }: SiteHeaderProps) {
   }
 
   return (
-    <header className={styles.header} data-variant={variant}>
+    <header className={styles.header} data-variant={variant} data-scrolled={scrolled || undefined}>
       <Container>
         <div className={styles.bar}>
           <Link to={home} className={styles.brand} aria-label={t('a11y.home')}>

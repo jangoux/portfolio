@@ -1,11 +1,30 @@
 .header {
-  position: relative;
-  z-index: 20;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--motion-ui), border-color var(--motion-ui),
+    backdrop-filter var(--motion-ui);
 }
 
 .header[data-variant='solid'] {
   background: var(--color-bg);
   border-bottom: var(--divider);
+}
+
+/* Depois de rolar: vidro translúcido, o conteúdo passa borrado por trás */
+.header[data-scrolled] {
+  background: var(--header-glass-bg);
+  border-bottom-color: var(--header-glass-border);
+  backdrop-filter: blur(var(--header-glass-blur)) saturate(1.8);
+  -webkit-backdrop-filter: blur(var(--header-glass-blur)) saturate(1.8);
+}
+
+/* Sem suporte a blur, o fundo fica quase opaco para manter a leitura */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header[data-scrolled] {
+    background: var(--color-bg);
+  }
 }
 
 .bar {

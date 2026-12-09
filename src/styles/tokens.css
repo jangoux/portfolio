@@ -219,6 +219,9 @@
   --case-card-bg-hover: var(--color-surface-hover);
 
   --header-height: 72px;
+  --header-glass-bg: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  --header-glass-border: color-mix(in srgb, var(--color-text) 8%, transparent);
+  --header-glass-blur: 18px;
   --divider: 1px solid var(--color-border);
   --divider-strong: 1px solid var(--color-border-strong);
 
@@ -239,7 +242,7 @@
   --chart-gap-xs: var(--primitive-space-1);
   --chart-gap-sm: var(--primitive-space-2);
   --chart-gap-md: var(--primitive-space-3);
-  --toc-top: var(--primitive-space-12);
+  --toc-top: calc(var(--header-height) + var(--primitive-space-6));
   --timeline-year-size: 44px;  /* ano da seção (League Gothic) */
   --timeline-date-size: 26px;  /* data do marco */
 
