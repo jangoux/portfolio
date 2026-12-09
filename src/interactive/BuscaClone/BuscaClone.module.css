@@ -95,9 +95,17 @@
   font-weight: 600;
   cursor: pointer;
 }
-.oldSite {
+.oldSiteWrap {
+  position: relative;
   grid-column: 3;
   justify-self: end;
+}
+.oldSite {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
   display: inline-flex;
   gap: 6px;
   align-items: center;
@@ -513,4 +521,35 @@
   .titleRow { grid-template-columns: 1fr; text-align: center; }
   .oldSite,
   .backLink { grid-column: 1; justify-self: center; }
+}
+
+/* Balão triste do "Acessar site antigo" */
+.sadBubble {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: calc(100% + 14px);
+  width: max-content;
+  padding: 10px 14px;
+  border: 3px solid var(--screen-stack-tip-border);
+  border-radius: 16px;
+  background: var(--screen-stack-tip-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+}
+.sadBubble::after {
+  content: '';
+  position: absolute;
+  right: 28px;
+  bottom: -11px;
+  width: 16px;
+  height: 16px;
+  background: var(--screen-stack-tip-bg);
+  border: 0 solid var(--screen-stack-tip-border);
+  border-right-width: 3px;
+  border-bottom-width: 3px;
+  rotate: 45deg;
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
@@ -24,6 +24,15 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
   const [applied, setApplied] = useState<Filters | null>(null)
   const [advanced, setAdvanced] = useState(false)
   const [tab, setTab] = useState(1)
+  // "Acessar site antigo" não leva a lugar nenhum: só um balão triste por uns segundos
+  const [sad, setSad] = useState(false)
+  const sadTimer = useRef(0)
+  const sulk = () => {
+    setSad(true)
+    window.clearTimeout(sadTimer.current)
+    sadTimer.current = window.setTimeout(() => setSad(false), 2800)
+  }
+  useEffect(() => () => window.clearTimeout(sadTimer.current), [])
   const set = (k: keyof Filters) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }))
   const search = (f: Filters) => {
     setDraft(f)
@@ -68,9 +77,25 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
           {!applied && <p className={styles.subtitle}>{ui.subtitulo}</p>}
         </div>
         {!applied && (
-          <span className={styles.oldSite}>
-            {ui.siteAntigo} <Icon name="external" size={16} />
-          </span>
+          <div className={styles.oldSiteWrap}>
+            <button type="button" className={styles.oldSite} onClick={sulk}>
+              {ui.siteAntigo} <Icon name="external" size={16} />
+            </button>
+            <AnimatePresence>
+              {sad && (
+                <motion.span
+                  role="status"
+                  className={styles.sadBubble}
+                  initial={reduced ? false : { opacity: 0, y: 6, scale: 0.85, rotate: -4 }}
+                  animate={{ opacity: 1, y: 0, scale: 1, rotate: -2 }}
+                  exit={reduced ? undefined : { opacity: 0, scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 18 }}
+                >
+                  {ui.siteAntigoBalao}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </div>
         )}
       </div>
 
