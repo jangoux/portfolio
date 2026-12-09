@@ -3,7 +3,7 @@ export type CampoTipo = 'input' | 'select' | 'botao' | 'link' | 'check' | 'rotul
 export interface Campo {
   texto: string
   tipo: CampoTipo
-  /** Colunas que o campo ocupa, numa grade de 8. */
+  /** Quanto o campo cresce na linha (botões e links ignoram: ficam do tamanho do texto). */
   largura: number
   /** Colado no campo anterior, sem vão e sem cantos arredondados entre os dois. */
   colado?: boolean
