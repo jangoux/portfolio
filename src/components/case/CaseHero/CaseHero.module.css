@@ -57,10 +57,16 @@
 }
 
 .metric {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--space-stack-sm);
+  /* Duas linhas compartilhadas: números alinhados na base, rótulos no topo, mesmo com rótulos de tamanhos diferentes. */
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-stack-sm);
+  align-items: start;
+}
+
+.metricValue {
+  align-self: end;
 }
 
 .metricValue {
