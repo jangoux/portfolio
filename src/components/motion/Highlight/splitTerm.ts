@@ -2,5 +2,6 @@
 export function splitTerm(text: string, term: string): string[] {
   if (!term) return [text]
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return text.split(new RegExp(`(${escaped})`, 'i'))
+  // Só a palavra inteira: "Design" não marca metade de "Designer"
+  return text.split(new RegExp(`(?<![\\p{L}])(${escaped})(?![\\p{L}])`, 'iu'))
 }
