@@ -1,5 +1,5 @@
 {
-  "nota": "Evolução da caixa de busca do Busca Legislação: só o painel de busca de cada modelo, o que mudou e por quê.",
+  "nota": "Evolução da busca do Busca Legislação: cada etapa mostra a versão funcionando (o MVP só com o painel de busca) e, embaixo, problema, o que fizemos e impacto.",
   "etapas": [
     {
       "rotulo": "Primeiro",
@@ -7,77 +7,74 @@
       "titulo": "Uma barra só, como num buscador",
       "linhas": [
         [
-          { "texto": "Pesquise por número, ementa ou palavra-chave", "tipo": "input", "largura": 5, "marca": 1 },
-          { "texto": "Buscar", "tipo": "botao", "largura": 1 }
+          {
+            "texto": "Pesquise por número, ementa ou palavra-chave",
+            "tipo": "input",
+            "largura": 6
+          },
+          {
+            "texto": "Buscar",
+            "tipo": "botao",
+            "largura": 2
+          }
         ],
         [
-          { "texto": "Buscar em:", "tipo": "rotulo", "largura": 1, "marca": 2 },
-          { "texto": "Epígrafe", "tipo": "check", "largura": 1 },
-          { "texto": "Ementa", "tipo": "check", "largura": 1 },
-          { "texto": "", "tipo": "vazio", "largura": 3 }
+          {
+            "texto": "Buscar em:",
+            "tipo": "rotulo",
+            "largura": 2
+          },
+          {
+            "texto": "Epígrafe",
+            "tipo": "check",
+            "largura": 1
+          },
+          {
+            "texto": "Ementa",
+            "tipo": "check",
+            "largura": 1
+          },
+          {
+            "texto": "",
+            "tipo": "vazio",
+            "largura": 4
+          }
         ],
         [
-          { "texto": "Filtros na lateral dos resultados: Período · Categoria em árvore", "tipo": "nota", "largura": 6, "marca": 3 }
+          {
+            "texto": "Nos resultados: filtros na lateral (Período · Categoria em árvore)",
+            "tipo": "nota",
+            "largura": 8
+          }
         ]
       ],
-      "mudancas": [
-        { "elemento": "Busca única", "porque": "A aposta do discovery: estrutura clara e uma barra só, para a pessoa digitar o que procura." },
-        { "elemento": "Buscar em", "porque": "Escolher entre epígrafe e ementa refinava a busca sem precisar de formulário." },
-        { "elemento": "Filtros laterais", "porque": "Período e categoria em árvore, no estilo de e-commerce, apareciam só depois de buscar." }
-      ],
-      "resultado": "Os servidores não acharam os atos: “Não sabemos usar a busca.”"
+      "modelo": "mvp",
+      "problema": "O site antigo era uma página longa, em que a busca de verdade era o Ctrl+F do navegador.",
+      "fizemos": "Uma barra de busca única, a opção “Buscar em” epígrafe ou ementa, e filtros em árvore na lateral dos resultados, como num e-commerce.",
+      "impacto": "Os usuários mais pesados não adotaram: “Não conseguimos mais encontrar os atos.” “Não sabemos usar a busca.”"
     },
     {
       "rotulo": "Depois",
       "periodo": "Jun–jul/2026 · Modelo 2",
       "titulo": "O formulário da PGE-PA",
-      "linhas": [
-        [
-          { "texto": "Categoria", "tipo": "select", "largura": 2, "marca": 1 },
-          { "texto": "Nº", "tipo": "input", "largura": 1, "marca": 2 },
-          { "texto": "Ano", "tipo": "input", "largura": 1, "marca": 2 },
-          { "texto": "Ementa", "tipo": "input", "largura": 2, "marca": 1 },
-          { "texto": "Texto do ato", "tipo": "input", "largura": 2, "marca": 1 }
-        ],
-        [
-          { "texto": "Busca avançada ▾  Subcategoria · Situação · Período", "tipo": "recolhido", "largura": 5, "marca": 3 },
-          { "texto": "Limpar", "tipo": "link", "largura": 1 },
-          { "texto": "Buscar", "tipo": "botao", "largura": 2 }
-        ]
-      ],
-      "mudancas": [
-        { "elemento": "Campos separados", "porque": "Para a área de negócio, a falha era de interface: os usuários estariam acostumados aos campos da PGE-PA. Busca e filtro viraram um formulário só." },
-        { "elemento": "Nº e Ano", "porque": "Viraram os campos mais usados: muita gente chega sabendo qual norma procura." },
-        { "elemento": "Busca avançada recolhida", "porque": "Subcategoria, situação e período ficaram escondidos para o power user. Só 9% dos cliques foram para lá." }
-      ],
-      "resultado": "Eu discordei: para mim, o problema era a qualidade dos resultados, não a forma de buscar."
+      "modelo": "2",
+      "problema": "Para a área de negócio, a falha era de interface: os usuários estariam acostumados a buscas com campos separados, como a da PGE-PA.",
+      "fizemos": "Os filtros laterais saíram. Um formulário com tipo, número, ano, ementa e texto passou a fazer busca e filtro ao mesmo tempo, com uma busca avançada recolhida.",
+      "impacto": "Só 9% dos cliques iam para a busca avançada. Já “Nº do Ato” e “Ano” eram muito usados: muita gente chega sabendo qual norma procura."
     },
     {
       "rotulo": "Agora",
       "periodo": "Fim de 2026 · Modelo 3",
       "titulo": "Menu por tipo de ato",
-      "linhas": [
-        [
-          { "texto": "Tipo de ato", "tipo": "select", "largura": 2, "marca": 1 },
-          { "texto": "Nº do Ato", "tipo": "input", "largura": 1, "marca": 2 },
-          { "texto": "Ano", "tipo": "input", "largura": 1, "marca": 2 },
-          { "texto": "Ementa", "tipo": "input", "largura": 2 },
-          { "texto": "Texto do ato", "tipo": "input", "largura": 2 }
-        ],
-        [
-          { "texto": "Situação", "tipo": "select", "largura": 2, "marca": 3 },
-          { "texto": "Período - Início", "tipo": "input", "largura": 2, "marca": 3 },
-          { "texto": "Período - Fim", "tipo": "input", "largura": 2, "marca": 3 },
-          { "texto": "Limpar", "tipo": "link", "largura": 1 },
-          { "texto": "Buscar", "tipo": "botao", "largura": 1 }
-        ]
-      ],
-      "mudancas": [
-        { "elemento": "Tipo de ato", "porque": "Um menu por tipo de ato substituiu categoria e subcategoria: um passo no lugar de dois." },
-        { "elemento": "Nº do Ato e Ano juntos", "porque": "Agrupados no começo, porque são o caminho mais curto para quem já sabe a norma." },
-        { "elemento": "Filtros à vista", "porque": "Com 9% de uso, não fazia sentido esconder a busca avançada: situação e período ficaram sempre visíveis." }
-      ],
-      "resultado": "Recém-lançado, ainda sem dados."
+      "modelo": "3",
+      "problema": "A busca avançada quase não era usada, e categoria e subcategoria pediam dois passos para chegar ao tipo de ato.",
+      "fizemos": "Um menu por tipo de ato no lugar de categoria e subcategoria, Nº e Ano agrupados no começo e os filtros de situação e período sempre à vista.",
+      "impacto": "Recém-lançado, ainda sem dados."
     }
-  ]
+  ],
+  "rotulos": {
+    "problema": "Problema",
+    "fizemos": "O que fizemos",
+    "impacto": "Impacto"
+  }
 }

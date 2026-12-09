@@ -5,19 +5,22 @@ export interface Campo {
   tipo: CampoTipo
   /** Colunas que o campo ocupa, numa grade de 8. */
   largura: number
-  /** Número da mudança explicada ao lado. */
-  marca?: number
 }
 
 export interface Etapa {
   rotulo: string
   periodo: string
   titulo: string
-  linhas: Campo[][]
-  mudancas: { elemento: string; porque: string }[]
-  resultado: string
+  /** Qual versão mostrar: o painel do MVP desenhado, ou os clones funcionando dos modelos 2 e 3. */
+  modelo: 'mvp' | '2' | '3'
+  /** Só no MVP: o painel de busca, desenhado. */
+  linhas?: Campo[][]
+  problema: string
+  fizemos: string
+  impacto: string
 }
 
 export interface EvolucaoBusca {
   etapas: Etapa[]
+  rotulos: { problema: string; fizemos: string; impacto: string }
 }

@@ -2,11 +2,14 @@ import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
-import type { Campo, EvolucaoBusca } from './types'
+import { BuscaModelo2, BuscaModelo3, type BuscaClone } from '../BuscaClone'
+import type { Campo, Etapa, EvolucaoBusca } from './types'
 import styles from './SearchRoadmap.module.css'
 
 export interface SearchRoadmapProps {
   data: EvolucaoBusca
+  /** Textos e atos dos clones funcionando (modelos 2 e 3). */
+  busca: BuscaClone
   /** Dica curta acima da linha do tempo. */
   hint?: string
   /** Nome da linha do tempo para leitor de tela. */
@@ -14,23 +17,19 @@ export interface SearchRoadmapProps {
 }
 
 /**
- * Linha do tempo horizontal da caixa de busca: Primeiro → Depois → Agora.
- * Cada marco mostra só o painel de busca daquele modelo, com números nos
- * elementos que mudaram e, ao lado, o porquê de cada mudança.
+ * Linha do tempo horizontal da busca: Primeiro → Depois → Agora.
+ * Cada marco mostra a versão daquela época funcionando (o MVP, só o painel de busca)
+ * e, embaixo, o problema, o que fizemos e o impacto.
  */
-export function SearchRoadmap({ data, hint, label }: SearchRoadmapProps) {
-  const { etapas } = data
+export function SearchRoadmap({ data, busca, hint, label }: SearchRoadmapProps) {
+  const { etapas, rotulos } = data
   const reduced = useReducedMotion()
   const [atual, setAtual] = useState(etapas.length - 1)
-  const [foco, setFoco] = useState<number | null>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const baseId = useId()
   const etapa = etapas[atual]
 
-  const ir = (i: number) => {
-    setAtual(i)
-    setFoco(null)
-  }
+  const ir = (i: number) => setAtual(i)
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const passo = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
@@ -76,7 +75,7 @@ export function SearchRoadmap({ data, hint, label }: SearchRoadmapProps) {
         ))}
       </div>
 
-      <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${atual}`} className={styles.stage}>
+      <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${atual}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={atual}
@@ -86,41 +85,30 @@ export function SearchRoadmap({ data, hint, label }: SearchRoadmapProps) {
             exit={reduced ? undefined : { opacity: 0, x: -16 }}
             transition={{ duration: 0.25, ease: ease.enter }}
           >
-            <div className={styles.mockWrap}>
-              <p className={styles.stageTitle}>{etapa.titulo}</p>
-              <div className={styles.panel} aria-hidden="true" lang="pt-BR">
-                {etapa.linhas.map((linha, li) => (
-                  <div key={li} className={styles.row}>
-                    {linha.map((c, ci) => (
-                      <MockField key={ci} campo={c} destacado={foco !== null && c.marca === foco + 1} />
-                    ))}
-                  </div>
-                ))}
+            <div className={styles.browser}>
+              <div className={styles.chrome} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <b className={styles.chromeTitle}>{etapa.titulo}</b>
               </div>
+              <StageView etapa={etapa} busca={busca} />
             </div>
 
-            <div className={styles.why}>
-              <ol className={styles.changes}>
-                {etapa.mudancas.map((m, i) => (
-                  <li
-                    key={m.elemento}
-                    className={styles.change}
-                    data-active={foco === i || undefined}
-                    onPointerEnter={() => setFoco(i)}
-                    onPointerLeave={() => setFoco(null)}
-                  >
-                    <span className={styles.num} aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <span>
-                      <b className={styles.changeName}>{m.elemento}</b>
-                      <span className={styles.changeWhy}>{m.porque}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <p className={styles.result}>{etapa.resultado}</p>
-            </div>
+            <dl className={styles.story}>
+              <div className={styles.storyItem}>
+                <dt className={styles.storyLabel}>{rotulos.problema}</dt>
+                <dd className={styles.storyText}>{etapa.problema}</dd>
+              </div>
+              <div className={styles.storyItem}>
+                <dt className={styles.storyLabel}>{rotulos.fizemos}</dt>
+                <dd className={styles.storyText}>{etapa.fizemos}</dd>
+              </div>
+              <div className={styles.storyItem}>
+                <dt className={styles.storyLabel}>{rotulos.impacto}</dt>
+                <dd className={styles.storyText}>{etapa.impacto}</dd>
+              </div>
+            </dl>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -128,19 +116,34 @@ export function SearchRoadmap({ data, hint, label }: SearchRoadmapProps) {
   )
 }
 
-/** Um elemento do painel, desenhado só com a forma: não é um formulário de verdade. */
-function MockField({ campo, destacado }: { campo: Campo; destacado: boolean }) {
+/** A versão daquela etapa: os modelos 2 e 3 funcionando; o MVP só com o painel de busca desenhado. */
+function StageView({ etapa, busca }: { etapa: Etapa; busca: BuscaClone }) {
+  if (etapa.modelo === '2') return <BuscaModelo2 data={busca} />
+  if (etapa.modelo === '3') return <BuscaModelo3 data={busca} />
   return (
-    <span
-      className={styles.field}
-      data-kind={campo.tipo}
-      data-hl={destacado || undefined}
-      style={{ gridColumn: `span ${campo.largura}` }}
-    >
+    <div className={styles.mvp} lang="pt-BR">
+      <p className={styles.mvpTitle}>{busca.ui.titulo}</p>
+      <p className={styles.mvpSubtitle}>{busca.ui.subtitulo}</p>
+      <div className={styles.panel} aria-hidden="true">
+        {(etapa.linhas ?? []).map((linha, li) => (
+          <div key={li} className={styles.row}>
+            {linha.map((c, ci) => (
+              <MockField key={ci} campo={c} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Um elemento do painel do MVP, desenhado só com a forma: não é um formulário de verdade. */
+function MockField({ campo }: { campo: Campo }) {
+  return (
+    <span className={styles.field} data-kind={campo.tipo} style={{ gridColumn: `span ${campo.largura}` }}>
       {campo.tipo === 'check' && <span className={styles.box} />}
       {campo.texto}
       {campo.tipo === 'select' && <span className={styles.caret}>▾</span>}
-      {campo.marca && <span className={styles.badge}>{campo.marca}</span>}
     </span>
   )
 }

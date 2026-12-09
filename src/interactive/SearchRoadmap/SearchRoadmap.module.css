@@ -99,32 +99,91 @@
   border-radius: 8px;
 }
 
-/* ---------- Palco: painel de busca + porquês ---------- */
-.stage {
+/* ---------- Palco: a versão funcionando, numa janela, e a história embaixo ---------- */
+.stageInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+}
+
+.browser {
   overflow: hidden;
   border-radius: 16px;
   background: var(--busca-bg);
   box-shadow: var(--polaroid-shadow-lift);
 }
 
-.stageInner {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: clamp(20px, 3vw, 40px);
-  padding: clamp(20px, 3vw, 32px);
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--busca-border);
 }
 
-.mockWrap {
+.chrome span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--busca-border);
+}
+
+.chromeTitle {
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--busca-muted);
+}
+
+/* MVP: só o painel de busca, com título e subtítulo como na tela */
+.mvp {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
+  padding: 24px clamp(16px, 3vw, 40px) 32px;
+  color: var(--busca-text);
+  font-family: var(--busca-font);
+  text-align: center;
 }
 
-.stageTitle {
-  font-size: var(--text-heading-sm-size);
+.mvpTitle {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.mvpSubtitle {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--busca-muted);
+}
+
+/* Problema · O que fizemos · Impacto, lado a lado embaixo da tela */
+.story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-stack-md);
+  margin: 0;
+}
+
+.storyItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.storyLabel {
+  font-size: var(--text-label-size);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.01em;
-  color: var(--busca-text);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+  color: var(--screen-stack-hint);
+}
+
+.storyText {
+  margin: 0;
+  font-size: var(--case-text-sm-size);
+  line-height: 1.55;
+  color: var(--color-text);
 }
 
 /* Painel no visual do Busca Legislação, só com a forma dos campos */
@@ -159,7 +218,6 @@
   text-overflow: ellipsis;
   font-size: 12px;
   color: var(--busca-muted);
-  transition: box-shadow var(--motion-ui), border-color var(--motion-ui);
 }
 
 .field[data-kind='botao'] {
@@ -213,93 +271,8 @@
   background: var(--busca-primary);
 }
 
-/* Número da mudança, no canto do elemento */
-.badge {
-  position: absolute;
-  top: -9px;
-  right: -7px;
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.field[data-hl] {
-  border-color: var(--busca-primary);
-  box-shadow: 0 0 0 3px var(--busca-primary-soft);
-}
-
-/* ---------- Porquês ---------- */
-.why {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.changes {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.change {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 8px;
-  color: var(--busca-text);
-  transition: background-color var(--motion-ui);
-}
-
-.change[data-active] {
-  background: var(--busca-panel);
-}
-
-.num {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.changeName {
-  display: block;
-  font-weight: 600;
-}
-
-.changeWhy {
-  display: block;
-  font-size: var(--case-text-sm-size);
-  line-height: 1.5;
-  color: var(--busca-muted);
-}
-
-.result {
-  padding: 10px 12px;
-  border-left: 3px solid var(--busca-primary);
-  background: var(--busca-panel);
-  font-size: var(--case-text-sm-size);
-  font-style: italic;
-  color: var(--busca-text);
-}
-
 @media (max-width: 900px) {
-  .stageInner {
+  .story {
     grid-template-columns: 1fr;
   }
 
