@@ -21,6 +21,9 @@
 
 .layout[data-timeline] .timeline {
   grid-column: 1 / 4;
+  /* Linha fina separando a timeline do conteúdo, de cima a baixo do case */
+  padding-right: var(--space-inline-gap);
+  border-right: var(--divider);
 }
 
 .layout[data-timeline] .body {
@@ -30,6 +33,8 @@
 @media (max-width: 900px) {
   .layout[data-timeline] .timeline {
     grid-column: 1 / -1;
+    padding-right: 0;
+    border-right: 0;
   }
   .layout[data-timeline] .body {
     grid-column: 1 / -1;
