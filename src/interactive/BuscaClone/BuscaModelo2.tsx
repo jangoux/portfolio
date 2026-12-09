@@ -15,8 +15,12 @@ import styles from './BuscaClone.module.css'
 export function BuscaModelo2({ data }: BuscaModeloProps) {
   const { ui, atos, esferas } = data
   const reduced = useReducedMotion()
-  const categorias = [...new Set(esferas.flatMap((e) => e.itens.map(([n]) => n)))]
   const [draft, setDraft] = useState<Filters>(emptyFilters)
+  const categorias = [...new Set(esferas.flatMap((e) => e.itens.map(([n]) => n)))]
+  // Subcategorias da categoria escolhida (ou todas, sem categoria)
+  const subcategorias = [
+    ...new Set(atos.filter((a) => !draft.tipo || a.tipo === draft.tipo).map((a) => a.subcategoria).filter(Boolean)),
+  ]
   const [applied, setApplied] = useState<Filters | null>(null)
   const [advanced, setAdvanced] = useState(false)
   const [tab, setTab] = useState(1)
@@ -28,6 +32,7 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
 
   const labels: Partial<Record<keyof Filters, string>> = {
     tipo: ui.categoria,
+    subcategoria: ui.subcategoria,
     numero: ui.numero,
     ano: ui.ano,
     ementa: ui.ementa,
@@ -109,7 +114,16 @@ export function BuscaModelo2({ data }: BuscaModeloProps) {
 
         <div className={styles.reveal} data-open={advanced || undefined}>
           <div className={styles.revealInner}>
-            <div className={styles.row3} inert={!advanced}>
+            <div className={styles.row4} inert={!advanced}>
+              <label className={styles.field} data-float data-select>
+                <span className={styles.floatLabel}>{ui.subcategoria}</span>
+                <select value={draft.subcategoria} onChange={set('subcategoria')}>
+                  <option value="">{ui.todas}</option>
+                  {subcategorias.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              </label>
               <label className={styles.field} data-float data-select>
                 <span className={styles.floatLabel}>{ui.situacao}</span>
                 <select value={draft.situacao} onChange={set('situacao')}>

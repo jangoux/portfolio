@@ -34,37 +34,232 @@
     "salvar": "Salvar ato",
     "removerFiltro": "Remover filtro",
     "vazio": "Nenhum ato encontrado com esses filtros.",
-    "abas": ["Atos em Destaque", "Categorias", "Outros Sites", "Sobre o Busca Legislação"],
+    "abas": [
+      "Atos em Destaque",
+      "Categorias",
+      "Outros Sites",
+      "Sobre o Busca Legislação"
+    ],
     "sobre": "O Busca Legislação reúne os atos normativos da SEFA/PA: leis, decretos, instruções normativas, portarias e mais, com busca por número, ano, ementa e texto.",
-    "situacoes": ["Todas", "Em vigor", "Alterada", "Revogada"]
+    "situacoes": [
+      "Todas",
+      "Em vigor",
+      "Alterada",
+      "Revogada"
+    ],
+    "subcategoria": "Subcategoria"
   },
   "esferas": [
-    { "nome": "FEDERAL", "cor": "gold", "itens": [["Constituição", "constituicao"], ["Lei", "lei"], ["Resolução", "resolucao"]] },
-    { "nome": "CGIBS", "cor": "teal", "itens": [["Portaria", "portaria"], ["Ato", "lei"], ["Resolução", "resolucao"]] },
+    {
+      "nome": "FEDERAL",
+      "cor": "gold",
+      "itens": [
+        [
+          "Constituição",
+          "constituicao"
+        ],
+        [
+          "Lei",
+          "lei"
+        ],
+        [
+          "Resolução",
+          "resolucao"
+        ]
+      ]
+    },
+    {
+      "nome": "CGIBS",
+      "cor": "teal",
+      "itens": [
+        [
+          "Portaria",
+          "portaria"
+        ],
+        [
+          "Ato",
+          "lei"
+        ],
+        [
+          "Resolução",
+          "resolucao"
+        ]
+      ]
+    },
     {
       "nome": "ESTADUAL",
       "cor": "blue",
       "itens": [
-        ["Constituição", "constituicao"], ["Decreto Legislativo", "decreto"], ["Lei", "lei"],
-        ["Instrução Normativa", "instrucao"], ["Decreto", "decreto"], ["Resolução", "resolucao"],
-        ["Portaria", "portaria"], ["Edital", "edital"], ["Consulta", "consulta"],
-        ["Regulamentos", "regulamento"], ["Ato", "lei"]
+        [
+          "Constituição",
+          "constituicao"
+        ],
+        [
+          "Decreto Legislativo",
+          "decreto"
+        ],
+        [
+          "Lei",
+          "lei"
+        ],
+        [
+          "Instrução Normativa",
+          "instrucao"
+        ],
+        [
+          "Decreto",
+          "decreto"
+        ],
+        [
+          "Resolução",
+          "resolucao"
+        ],
+        [
+          "Portaria",
+          "portaria"
+        ],
+        [
+          "Edital",
+          "edital"
+        ],
+        [
+          "Consulta",
+          "consulta"
+        ],
+        [
+          "Regulamentos",
+          "regulamento"
+        ],
+        [
+          "Ato",
+          "lei"
+        ]
       ]
     }
   ],
-  "outrosSites": ["DOE (PA)", "ALEPA", "CONFAZ", "Receita Federal", "STF", "STJ"],
-  "destaques": ["d1", "d2", "d3"],
+  "outrosSites": [
+    "DOE (PA)",
+    "ALEPA",
+    "CONFAZ",
+    "Receita Federal",
+    "STF",
+    "STJ"
+  ],
+  "destaques": [
+    "d1",
+    "d2",
+    "d3"
+  ],
   "atos": [
-    { "id": "d1", "tipo": "Decreto", "titulo": "DECRETO Nº 5.122, DE 19 DE DEZEMBRO DE 2025", "numero": "5.122", "data": "2025-12-22", "situacao": "Em vigor", "ementa": "Divulga os dias de feriados nacionais e estadual e estabelece os pontos facultativos no ano de 2026, no âmbito da Administração direta e indireta do Poder Executivo Estadual." },
-    { "id": "d2", "tipo": "Decreto", "titulo": "DECRETO Nº 4.464, DE 10 DE FEVEREIRO DE 2025", "numero": "4.464", "data": "2025-02-11", "situacao": "Em vigor", "ementa": "Divulga os dias de feriados nacionais e estadual e estabelece os pontos facultativos no ano de 2025, no âmbito da Administração direta e indireta do Poder Executivo Estadual." },
-    { "id": "d3", "tipo": "Decreto", "titulo": "DECRETO Nº 3.640, DE 10 DE JANEIRO DE 2024", "numero": "3.640", "data": "2024-01-11", "situacao": "Em vigor", "ementa": "Divulga os dias de feriados nacionais e estaduais e estabelece os pontos facultativos no ano de 2024, no âmbito da Administração Direta e Indireta do Poder Executivo Estadual." },
-    { "id": "d4", "tipo": "Decreto", "titulo": "DECRETO Nº 2.871, DE 25 DE JANEIRO DE 2023", "numero": "2.871", "data": "2023-01-25", "situacao": "Em vigor", "ementa": "Divulga os dias de feriados nacionais e estaduais e estabelece os pontos facultativos no ano de 2023, no âmbito da Administração Direta e Indireta do Poder Executivo Estadual." },
-    { "id": "d5", "tipo": "Decreto", "titulo": "DECRETO Nº 2.136, DE 20 DE JANEIRO DE 2022", "numero": "2.136", "data": "2022-01-21", "situacao": "Em vigor", "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2022, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual." },
-    { "id": "d6", "tipo": "Decreto", "titulo": "DECRETO Nº 1.285, DE 20 DE JANEIRO DE 2021", "numero": "1.285", "data": "2021-01-21", "situacao": "Em vigor", "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2021, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual." },
-    { "id": "d7", "tipo": "Decreto", "titulo": "DECRETO Nº 1.111, DE 19 DE OUTUBRO DE 2020", "numero": "1.111", "data": "2020-10-21", "situacao": "Alterada", "ementa": "Suspende o ponto facultativo do dia 26 de outubro de 2020, altera e revoga dispositivos do Decreto nº 503, de 13 de janeiro de 2020, que divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2020, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual." },
-    { "id": "d8", "tipo": "Decreto", "titulo": "DECRETO Nº 503, DE 13 DE JANEIRO DE 2020", "numero": "503", "data": "2020-01-14", "situacao": "Alterada", "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2020, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual." },
-    { "id": "i1", "tipo": "Instrução Normativa", "titulo": "INSTRUÇÃO NORMATIVA Nº 14, DE 3 DE NOVEMBRO DE 2025", "numero": "14", "data": "2025-11-04", "situacao": "Em vigor", "ementa": "Dispõe sobre o calendário de pagamento do IPVA para o exercício de 2026." },
-    { "id": "p1", "tipo": "Portaria", "titulo": "PORTARIA Nº 301, DE 12 DE MARÇO DE 2025", "numero": "301", "data": "2025-03-13", "situacao": "Em vigor", "ementa": "Aprova os modelos de declaração do ITCD nas doações." },
-    { "id": "l1", "tipo": "Lei", "titulo": "LEI Nº 9.876, DE 6 DE JULHO DE 2023", "numero": "9.876", "data": "2023-07-07", "situacao": "Revogada", "ementa": "Institui o programa de regularização de débitos de ICMS." }
+    {
+      "id": "d1",
+      "tipo": "Decreto",
+      "titulo": "DECRETO Nº 5.122, DE 19 DE DEZEMBRO DE 2025",
+      "numero": "5.122",
+      "data": "2025-12-22",
+      "situacao": "Em vigor",
+      "ementa": "Divulga os dias de feriados nacionais e estadual e estabelece os pontos facultativos no ano de 2026, no âmbito da Administração direta e indireta do Poder Executivo Estadual.",
+      "subcategoria": "Feriados e pontos facultativos"
+    },
+    {
+      "id": "d2",
+      "tipo": "Decreto",
+      "titulo": "DECRETO Nº 4.464, DE 10 DE FEVEREIRO DE 2025",
+      "numero": "4.464",
+      "data": "2025-02-11",
+      "situacao": "Em vigor",
+      "ementa": "Divulga os dias de feriados nacionais e estadual e estabelece os pontos facultativos no ano de 2025, no âmbito da Administração direta e indireta do Poder Executivo Estadual.",
+      "subcategoria": "Feriados e pontos facultativos"
+    },
+    {
+      "id": "d3",
+      "tipo": "Decreto",
+      "titulo": "DECRETO Nº 3.640, DE 10 DE JANEIRO DE 2024",
+      "numero": "3.640",
+      "data": "2024-01-11",
+      "situacao": "Em vigor",
+      "ementa": "Divulga os dias de feriados nacionais e estaduais e estabelece os pontos facultativos no ano de 2024, no âmbito da Administração Direta e Indireta do Poder Executivo Estadual.",
+      "subcategoria": "Feriados e pontos facultativos"
+    },
+    {
+      "id": "d4",
+      "tipo": "Decreto",
+      "titulo": "DECRETO Nº 2.871, DE 25 DE JANEIRO DE 2023",
+      "numero": "2.871",
+      "data": "2023-01-25",
+      "situacao": "Em vigor",
+      "ementa": "Divulga os dias de feriados nacionais e estaduais e estabelece os pontos facultativos no ano de 2023, no âmbito da Administração Direta e Indireta do Poder Executivo Estadual.",
+      "subcategoria": "Feriados e pontos facultativos"
+    },
+    {
+      "id": "d5",
+      "tipo": "Decreto",
+      "titulo": "DECRETO Nº 2.136, DE 20 DE JANEIRO DE 2022",
+      "numero": "2.136",
+      "data": "2022-01-21",
+      "situacao": "Em vigor",
+      "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2022, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual.",
+      "subcategoria": "Feriados e pontos facultativos"
+    },
+    {
+      "id": "d6",
+      "tipo": "Decreto",
+      "titulo": "DECRETO Nº 1.285, DE 20 DE JANEIRO DE 2021",
+      "numero": "1.285",
+      "data": "2021-01-21",
+      "situacao": "Em vigor",
+      "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2021, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual.",
+      "subcategoria": "Feriados e pontos facultativos"
+    },
+    {
+      "id": "d7",
+      "tipo": "Decreto",
+      "titulo": "DECRETO Nº 1.111, DE 19 DE OUTUBRO DE 2020",
+      "numero": "1.111",
+      "data": "2020-10-21",
+      "situacao": "Alterada",
+      "ementa": "Suspende o ponto facultativo do dia 26 de outubro de 2020, altera e revoga dispositivos do Decreto nº 503, de 13 de janeiro de 2020, que divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2020, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual.",
+      "subcategoria": "Feriados e pontos facultativos"
+    },
+    {
+      "id": "d8",
+      "tipo": "Decreto",
+      "titulo": "DECRETO Nº 503, DE 13 DE JANEIRO DE 2020",
+      "numero": "503",
+      "data": "2020-01-14",
+      "situacao": "Alterada",
+      "ementa": "Divulga os dias de feriados nacionais e estaduais, e estabelece os dias de ponto facultativo no ano de 2020, para cumprimento pelos órgãos e entidades da Administração Direta e Indireta do Poder Executivo Estadual.",
+      "subcategoria": "Feriados e pontos facultativos"
+    },
+    {
+      "id": "i1",
+      "tipo": "Instrução Normativa",
+      "titulo": "INSTRUÇÃO NORMATIVA Nº 14, DE 3 DE NOVEMBRO DE 2025",
+      "numero": "14",
+      "data": "2025-11-04",
+      "situacao": "Em vigor",
+      "ementa": "Dispõe sobre o calendário de pagamento do IPVA para o exercício de 2026.",
+      "subcategoria": "IPVA"
+    },
+    {
+      "id": "p1",
+      "tipo": "Portaria",
+      "titulo": "PORTARIA Nº 301, DE 12 DE MARÇO DE 2025",
+      "numero": "301",
+      "data": "2025-03-13",
+      "situacao": "Em vigor",
+      "ementa": "Aprova os modelos de declaração do ITCD nas doações.",
+      "subcategoria": "ITCD"
+    },
+    {
+      "id": "l1",
+      "tipo": "Lei",
+      "titulo": "LEI Nº 9.876, DE 6 DE JULHO DE 2023",
+      "numero": "9.876",
+      "data": "2023-07-07",
+      "situacao": "Revogada",
+      "ementa": "Institui o programa de regularização de débitos de ICMS.",
+      "subcategoria": "ICMS"
+    }
   ]
 }

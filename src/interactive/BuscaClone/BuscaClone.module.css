@@ -215,7 +215,11 @@
 .reveal[data-open] { grid-template-rows: 1fr; }
 .revealInner { min-height: 0; overflow: hidden; }
 .reveal[data-open] .revealInner { padding-top: 10px; }
-.reveal .row3 { grid-template-columns: 1fr 1fr 1fr; }
+.row4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
 
 .actions {
   display: flex;
@@ -500,7 +504,7 @@
   .row2,
   .row3,
   .row3 + .row3,
-  .reveal .row3 { grid-template-columns: 1fr 1fr; }
+  .row4 { grid-template-columns: 1fr 1fr; }
   .group { grid-column: 1 / -1; }
   .catGrid { grid-template-columns: 1fr; }
   .card { grid-template-columns: 22px 1fr; }

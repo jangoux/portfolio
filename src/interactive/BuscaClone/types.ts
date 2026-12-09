@@ -6,6 +6,7 @@ export interface CloneAto {
   /** ISO, AAAA-MM-DD */
   data: string
   situacao: string
+  subcategoria: string
   ementa: string
 }
 
@@ -37,6 +38,7 @@ export interface BuscaClone {
 
 export interface Filters {
   tipo: string
+  subcategoria: string
   numero: string
   ano: string
   ementa: string
@@ -46,7 +48,7 @@ export interface Filters {
   fim: string
 }
 
-export const emptyFilters: Filters = { tipo: '', numero: '', ano: '', ementa: '', texto: '', situacao: '', inicio: '', fim: '' }
+export const emptyFilters: Filters = { tipo: '', subcategoria: '', numero: '', ano: '', ementa: '', texto: '', situacao: '', inicio: '', fim: '' }
 
 export const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 
@@ -54,6 +56,7 @@ export function applyFilters(atos: CloneAto[], f: Filters) {
   return atos.filter(
     (a) =>
       (!f.tipo || a.tipo === f.tipo) &&
+      (!f.subcategoria || a.subcategoria === f.subcategoria) &&
       (!f.numero || norm(a.numero).replace(/\./g, '').includes(norm(f.numero).replace(/\./g, ''))) &&
       (!f.ano || a.data.startsWith(f.ano.trim()) || a.titulo.includes(f.ano.trim())) &&
       (!f.ementa || norm(a.ementa).includes(norm(f.ementa))) &&
