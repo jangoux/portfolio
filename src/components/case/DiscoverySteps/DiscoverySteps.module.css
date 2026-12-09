@@ -163,3 +163,11 @@
   .fact { grid-template-columns: 1fr; gap: var(--chart-gap-xs); }
   .stat { flex-direction: column; align-items: flex-start; }
 }
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-block);
+}

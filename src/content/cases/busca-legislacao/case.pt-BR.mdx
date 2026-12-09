@@ -20,8 +20,10 @@ metricas_destaque:
   - valor: "7.900"
     rotulo: atos publicados
 ---
-import img01Modelo1MvpHome from './imagens/01-modelo1-mvp-home.jpg'
-import img02Modelo1MvpResultadosFiltrosLaterais from './imagens/02-modelo1-mvp-resultados-filtros-laterais.png'
+import img02Modelo1MvpResultadosFiltrosLaterais from './imagens/02b-mvp-resultados-recorte.png'
+import img01bMvpCapa from './imagens/01b-mvp-capa-recorte.jpg'
+import imgCardSorting from './imagens/discovery-card-sorting.png'
+import imgTestePapel from './imagens/discovery-teste-papel.jpg'
 import img03Modelo2HomeFormularioPge from './imagens/03-modelo2-home-formulario-pge.png'
 import img05Modelo3ResultadosNovosCards from './imagens/05-modelo3-resultados-novos-cards.png'
 import origemAcessos from './dados/origem-acessos-atos.json'
@@ -63,6 +65,8 @@ O discovery levou a uma estrutura de três níveis para os atos, a uma busca com
     summary="Com os gestores, uma hierarquia aderente à legislação e que aguentasse crescer."
     stat="3"
     statLabel="níveis para organizar os atos"
+    image={imgCardSorting}
+    imageAlt="Card sorting com os gestores: folhas sobre a mesa com cartões coloridos agrupando os tipos de ato"
     goal="Criar uma estrutura de navegação sólida."
     done="Com os gestores, defini uma hierarquia aderente ao que a legislação permite e escalável."
     result="Os atos passaram a ser organizados em três níveis. A estrutura guiou a navegação e o banco de dados."
@@ -72,6 +76,8 @@ O discovery levou a uma estrutura de três níveis para os atos, a uma busca com
     summary="As primeiras propostas na mão de quem usa a busca todo dia."
     stat="10+"
     statLabel="contadores ouvidos em duas rodadas"
+    image={imgTestePapel}
+    imageAlt="Protótipo impresso do formulário de nova publicação, todo rabiscado com anotações à caneta durante o teste"
     goal="Saber se a solução fazia sentido para quem usa e se estava no caminho certo."
     done="Ouvimos mais de 10 contadores, um dos principais públicos, em duas rodadas de teste."
     result="O layout foi ajustado com o que apareceu nas sessões."
@@ -100,14 +106,23 @@ Os alertas acabaram esquecidos no backlog; a IA virou o próximo passo.
 O novo Busca Legislação entrou no ar em dezembro de 2024, com o site antigo ainda disponível em paralelo. Esta é a primeira versão, o MVP:
 
 <AnnotatedFigure
+  src={img01bMvpCapa}
+  alt="Capa do MVP do Busca Legislação: barra de busca no centro, abas de atos publicados, links externos e sobre, e uma grade de ícones por tipo de ato"
+  ratio={1440 / 998}
+  notes={[
+    { x: 29.9, y: 29.7, label: "Busca em primeiro plano, com “Buscar em” para escolher onde procurar" },
+    { x: 47.2, y: 44.5, label: "Abas separam atos publicados, links externos e o sobre" },
+    { x: 65.7, y: 59.9, label: "Atalhos por tipo de ato, da Constituição às soluções de consulta" },
+  ]}
+/>
+
+<AnnotatedFigure
   src={img02Modelo1MvpResultadosFiltrosLaterais}
   alt="MVP do Busca Legislação: página de resultados com barra de busca única no topo, filtros na lateral esquerda e a lista de atos"
-  ratio={1440 / 1600}
+  ratio={1440 / 1350}
   notes={[
-    { x: 74.6, y: 30.6, label: "Barra única com “Buscar em” para escolher onde procurar" },
-    { x: 26.8, y: 47.5, label: "Filtros laterais no estilo de e-commerce: período, categoria e situação" },
-    { x: 63.8, y: 74.4, label: "Situação do ato direto no resultado" },
-    { x: 75.6, y: 97.4, label: "Paginação com 5 resultados por página" },
+    { x: 74.6, y: 20.7, label: "A busca continua à mão em todos os resultados" },
+    { x: 26.8, y: 40.7, label: "Filtros laterais no estilo de e-commerce: período e categoria" },
   ]}
 />
 
@@ -156,7 +171,6 @@ A busca mudou três vezes em dois anos. Cada modelo respondeu a uma hipótese di
 - **O que fizemos:** uma barra única com "Buscar em", atalhos por tipo de ato na home e filtros laterais no estilo de e-commerce. Escolhemos esse padrão porque as pessoas já estavam acostumadas a ele, e ele teve feedback positivo no teste de conceito.
 - **Impacto:** os usuários mais pesados diziam não achar os atos e voltavam ao site antigo.
 
-<Figure src={img01Modelo1MvpHome} alt="Modelo 1: home do MVP, com barra única de busca e atalhos por tipo de ato" />
 
 
 **Jun–jul/2026 · Modelo 2: o formulário da PGE-PA**

@@ -50,8 +50,10 @@
 }
 .line {
   stroke: var(--color-surface-inverse-strong);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .notes {

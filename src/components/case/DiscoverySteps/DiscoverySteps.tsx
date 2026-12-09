@@ -15,6 +15,9 @@ export interface DiscoveryStepProps {
   goal: string
   done: string
   result: string
+  /** Foto do processo, opcional, entre o número e os fatos. */
+  image?: string
+  imageAlt?: string
 }
 
 /** Marcador: só carrega as props. Quem desenha é o DiscoverySteps. */
@@ -116,6 +119,15 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
                   </p>
                 )}
               </header>
+              {s.props.image && (
+                <img
+                  className={styles.photo}
+                  src={s.props.image}
+                  alt={s.props.imageAlt ?? ''}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <dl className={styles.facts}>
                 {(
                   [
