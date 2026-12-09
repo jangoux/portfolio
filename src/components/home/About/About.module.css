@@ -1,8 +1,14 @@
 .about {
+  padding-top: var(--space-stack-lg);
+  padding-bottom: var(--space-section);
+  margin-bottom: var(--space-section);
+  background: var(--about-bg);
+  color: var(--about-fg);
+  scroll-margin-top: var(--space-stack-md);
+}
+
+.inner {
   display: flex;
   flex-direction: column;
   gap: calc(var(--space-section) - var(--space-stack-md));
-  padding-block: var(--space-stack-md) var(--space-section);
-  border-top: var(--divider);
-  scroll-margin-top: var(--space-stack-md);
 }
