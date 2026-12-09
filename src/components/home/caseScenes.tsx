@@ -1,3 +1,5 @@
+import storybookCover from '../../content/cases/antichaos/imagens/01-storybook-capa.jpg'
+import styles from './caseScenes.module.css'
 import trend from '../../content/cases/busca-legislacao/dados/volta-ao-site-antigo.json'
 import {
   complianceMock,
@@ -53,6 +55,13 @@ export const trendExtra = (
   />
 )
 
+/** A capa do Storybook do Antichaos: mostra que existe um design system de verdade. */
+export const storybookBack = (
+  <DeviceFrame bar="Antichaos · Storybook">
+    <img src={storybookCover} alt="" className={styles.shot} />
+  </DeviceFrame>
+)
+
 export const testExtra = <MockTestCard {...testMock} />
 
 /** A cena de cada case: a tela do produto ao fundo e a peça que conta a história na frente. */
@@ -60,7 +69,7 @@ export function sceneFor(slug: CaseSummary['slug'], props: Pick<CaseSceneProps, 
   return slug === 'busca-legislacao' ? (
     <CaseScene back={searchBack} front={findFront} extra={trendExtra} {...props} />
   ) : (
-    <CaseScene back={mcpBack} front={complianceFront} extra={testExtra} layout="assemble" tone="surface" {...props} />
+    <CaseScene back={storybookBack} layout="zoom" tone="inverse" {...props} />
   )
 }
 

@@ -26,22 +26,22 @@
 }
 
 .back {
-  top: 10%;
-  left: 5%;
-  width: 72%;
+  top: 8%;
+  left: 4%;
+  width: 84%;
 }
 
 .extra {
-  top: 5%;
-  right: 4%;
-  width: 34%;
+  top: 4%;
+  right: 3%;
+  width: 30%;
   transform: rotate(2deg);
 }
 
 .front {
-  right: 7%;
-  bottom: -8%;
-  width: 46%;
+  right: 4%;
+  bottom: -10%;
+  width: 40%;
   transform: rotate(-1deg);
 }
 
@@ -91,4 +91,16 @@
 
 .scene[data-layout='assemble'][data-active] .front {
   transform: rotate(0deg) translate(-8%, -6%);
+}
+
+/* ---------- zoom: uma tela só, grande, que se aproxima no hover ---------- */
+.scene[data-layout='zoom'] .back {
+  top: 9%;
+  left: 7%;
+  width: 86%;
+  transform-origin: 30% 20%;
+}
+
+.scene[data-layout='zoom'][data-active] .back {
+  transform: scale(1.14);
 }

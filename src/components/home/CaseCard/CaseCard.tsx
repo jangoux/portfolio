@@ -48,17 +48,19 @@ export function CaseCard({
       </div>
 
       <div className={styles.content}>
-        <ul role="list" className={styles.tags} aria-label={tagsLabel}>
-          {tags.map((tag) => (
-            <li key={tag} className={styles.tag}>{tag}</li>
-          ))}
-        </ul>
-        <h3 className={styles.title}>
-          <Link to={to} className={styles.link}>
-            {title}
-            <VisuallyHidden>{` — ${cta}`}</VisuallyHidden>
-          </Link>
-        </h3>
+        <div className={styles.heading}>
+          <h3 className={styles.title}>
+            <Link to={to} className={styles.link}>
+              {title}
+              <VisuallyHidden>{` — ${cta}`}</VisuallyHidden>
+            </Link>
+          </h3>
+          <ul role="list" className={styles.tags} aria-label={tagsLabel}>
+            {tags.map((tag) => (
+              <li key={tag} className={styles.tag}>{tag}</li>
+            ))}
+          </ul>
+        </div>
         <p className={styles.description}>{description}</p>
         <span className={styles.cta} aria-hidden="true">
           {cta}

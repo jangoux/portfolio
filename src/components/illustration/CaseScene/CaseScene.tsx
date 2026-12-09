@@ -4,8 +4,8 @@ import styles from './CaseScene.module.css'
 export interface CaseSceneProps {
   /** Tela de fundo (geralmente um DeviceFrame de navegador). */
   back: ReactNode
-  /** Peça da frente, sobreposta no canto de baixo. */
-  front: ReactNode
+  /** Peça da frente, sobreposta no canto de baixo. Sem ela, a tela de fundo ocupa o bloco. */
+  front?: ReactNode
   /** Terceira peça, no canto de cima: o resultado ou outra área usando o produto. */
   extra?: ReactNode
   /** Cor do bloco atrás das telas. */
@@ -15,8 +15,9 @@ export interface CaseSceneProps {
   /**
    * `spread`: as peças se espalham no hover, como um recorte do produto.
    * `assemble`: as peças começam soltas e se encaixam no hover, como um fluxo que se fecha.
+   * `zoom`: uma tela só, grande; no hover ela se aproxima.
    */
-  layout?: 'spread' | 'assemble'
+  layout?: 'spread' | 'assemble' | 'zoom'
 }
 
 /**
@@ -29,7 +30,7 @@ export function CaseScene({ back, front, extra, tone = 'accent', active = false,
       <div className={styles.stage}>
         <div className={styles.back}>{back}</div>
         {extra && <div className={styles.extra}>{extra}</div>}
-        <div className={styles.front}>{front}</div>
+        {front && <div className={styles.front}>{front}</div>}
       </div>
     </div>
   )

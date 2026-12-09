@@ -151,3 +151,11 @@
   line-height: 1;
   color: var(--color-text-muted);
 }
+
+/* Título e tags na mesma linha; as tags quebram para baixo se faltar espaço */
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-stack-sm) var(--space-stack-md);
+}
