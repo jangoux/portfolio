@@ -1,6 +1,6 @@
 .about {
-  margin-inline: 64px;
-  padding-block: 32px 16px;
+  margin-inline: var(--section-inset);
+  padding-block: var(--section-inset-padding) var(--space-stack-sm);
   border-radius: var(--case-card-radius-outer);
   /* Somado aos 48px que já vêm dos cards, o vão fica 3× maior (144px) */
   margin-top: var(--space-stack-sm);
@@ -44,7 +44,7 @@
 
 .about h2 {
   display: block;
-  font-size: 28px;
+  font-size: var(--text-section-title-size);
   padding-bottom: var(--space-stack-sm);
   border-bottom: var(--divider-strong);
 }

@@ -223,7 +223,7 @@
   --button-ring-width: 3px;
   --button-ring-color: var(--color-text);
 
-  --case-card-padding: var(--primitive-space-10);
+  --case-card-padding: var(--primitive-space-6);
   --case-card-radius: var(--radius-block);
   --case-card-bg: var(--color-surface);
   --case-card-fg: var(--color-text);
@@ -314,6 +314,9 @@
   --case-card-radius-outer: var(--primitive-radius-7);
 
   --client-strip-name-size: 18px;
+  --text-section-title-size: 28px;
+  --section-inset: var(--primitive-space-16);
+  --section-inset-padding: var(--primitive-space-8);
 
   /* Sobre em dois lados */
   --about-side-title-size: 26px;
@@ -432,7 +435,41 @@
     --tetris-cell: 22px;
     --contact-card-radius: 32px;
     --contact-card-title-size: 26px;
-      --farewell-doodle-width: 200px;
+    --farewell-doodle-width: 200px;
     --farewell-photo-height: 160px;
+    --farewell-title-size: 22px;
+
+    /* Texto mais contido no celular */
+    --text-body-size: 16px;
+    --text-body-lg-size: 18px;
+    --text-heading-sm-size: 18px;
+    --text-heading-md-size: clamp(32px, 9vw, 40px);
+    --text-heading-lg-size: clamp(44px, 12vw, 56px);
+    --text-section-title-size: 22px;
+    --case-card-text-size: 15px;
+    --case-text-size: 18px;
+    --case-text-sm-size: 16px;
+    --case-subhead-size: 20px;
+    --discovery-stat-label-size: 24px;
+    --discovery-stat-label-photo-size: 20px;
+    --discovery-stat-size: 96px;
+    --discovery-fact-size: 18px;
+    --discovery-fact-label-size: 12px;
+    --discovery-step-size: 22px;
+    --bignum-size: 64px;
+    --sticky-text-size: 17px;
+    --timeline-year-size: 32px;
+    --timeline-date-size: 20px;
+    --about-side-title-size: 22px;
+    --polaroid-caption-size: 16px;
+    --client-strip-name-size: 16px;
+    --screen-stack-dot-size: 44px;
+    --screen-stack-dot-number: 28px;
+
+    /* Blocos com fundo quase encostam na borda */
+    --section-inset: var(--primitive-space-2);
+    --section-inset-padding: var(--primitive-space-6);
+    --case-card-radius-outer: var(--primitive-radius-6);
+    --case-card-padding: var(--primitive-space-3);
   }
 }

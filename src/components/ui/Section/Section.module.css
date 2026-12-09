@@ -6,14 +6,14 @@
 .section[data-spacing='compact'] { padding-block: var(--space-stack-lg); }
 
 .section[data-tone='surface'] {
-  margin-inline: 64px;
-  padding-block: 32px;
+  margin-inline: var(--section-inset);
+  padding-block: var(--section-inset-padding);
   border-radius: var(--case-card-radius-outer);
   background: var(--section-surface-bg);
 }
 
 .section[id='cases'] .header h2 {
-  font-size: 28px;
+  font-size: var(--text-section-title-size);
 }
 
 .section[data-tone='inverse'] {

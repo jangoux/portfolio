@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-stack-md);
-  padding: var(--space-stack-md);
+  padding: var(--case-card-padding);
   border-radius: var(--case-card-radius-outer);
   background: var(--color-surface);
   color: var(--case-card-fg);
