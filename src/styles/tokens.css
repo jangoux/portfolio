@@ -270,6 +270,7 @@
   /* Bilhetes colados (case/StickyQuotes) */
   --sticky-tape-sheen: var(--primitive-white);
   --sticky-text-size: 24px;
+  --sticky-inset: 40px;  /* respiro entre os bilhetes e a borda direita */
 
   /* Seletor segmentado (ui/SegmentedControl) */
   --segmented-bg: var(--primitive-white);
