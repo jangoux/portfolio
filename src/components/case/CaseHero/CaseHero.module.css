@@ -17,7 +17,7 @@
 
 .summary {
   max-width: 36em;
-  font-size: var(--text-body-lg-size);
+  font-size: var(--case-text-size);
 }
 
 .meta {
@@ -37,7 +37,7 @@
 
 .item dd {
   margin: 0;
-  font-size: var(--case-card-text-size);
+  font-size: var(--case-text-sm-size);
 }
 
 @media (max-width: 720px) {
@@ -82,7 +82,7 @@
 
 .metricLabel {
   max-width: 18em;
-  font-size: var(--case-card-text-size);
+  font-size: var(--case-text-sm-size);
   color: var(--color-text-muted);
 }
 

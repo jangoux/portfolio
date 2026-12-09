@@ -28,6 +28,6 @@
 
 .tip strong {
   display: block;
-  font-size: var(--case-card-text-size);
+  font-size: var(--case-text-sm-size);
   font-weight: var(--font-weight-semibold);
 }

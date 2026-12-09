@@ -66,7 +66,7 @@
 .stepSummary {
   grid-column: 2;
   display: none;
-  font-size: var(--text-body-size);
+  font-size: var(--case-text-sm-size);
   line-height: var(--text-body-line);
 }
 .step[data-active] .stepSummary { display: block; }
@@ -99,31 +99,38 @@
 }
 .cardTitle span { color: var(--step-color); }
 
-.stat { display: flex; flex-direction: column; gap: var(--chart-gap-sm); }
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-stack-md);
+}
 .statValue {
   font-family: var(--font-display);
-  font-size: var(--text-display-number-size);
+  font-size: var(--discovery-stat-size);
   line-height: var(--text-display-line);
 }
 .statLabel {
-  font-size: var(--text-heading-sm-size);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.25;
+  max-width: 11ch;
+  font-size: var(--discovery-stat-label-size);
+  overflow-wrap: break-word;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .facts { display: flex; flex-direction: column; margin: 0; }
 
 .fact {
   display: grid;
-  grid-template-columns: minmax(7em, 1fr) 3fr;
+  grid-template-columns: minmax(8em, 1fr) 4fr;
   gap: var(--space-stack-md);
-  padding-block: var(--space-stack-sm);
+  padding-block: var(--space-stack-md);
   border-top: 1px solid var(--step-color);
 }
 
 .fact dt {
-  padding-top: 0.3em;
-  font-size: var(--text-label-size);
+  padding-top: 0.55em;
+  font-size: var(--discovery-fact-label-size);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--text-label-tracking);
   text-transform: uppercase;
@@ -131,7 +138,8 @@
 
 .fact dd {
   margin: 0;
-  font-size: var(--text-body-size);
+  font-size: var(--discovery-fact-size);
+  line-height: 1.4;
   line-height: var(--text-body-line);
 }
 
@@ -148,4 +156,5 @@
   .cards { gap: var(--space-stack-lg); }
   .card { min-height: 0; }
   .fact { grid-template-columns: 1fr; gap: var(--chart-gap-xs); }
+  .stat { flex-direction: column; align-items: flex-start; }
 }

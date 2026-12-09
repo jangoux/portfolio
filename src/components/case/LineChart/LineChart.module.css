@@ -10,7 +10,7 @@
 .head { display: flex; flex-direction: column; gap: var(--chart-gap-xs); }
 .title { font-weight: var(--font-weight-semibold); font-size: var(--text-heading-sm-size); line-height: 1.25; }
 .sub, .foot { font-size: var(--text-label-size); color: var(--color-text-muted); }
-.foot { font-size: var(--case-card-text-size); }
+.foot { font-size: var(--case-text-sm-size); }
 
 .plot { position: relative; }
 .svg { display: block; width: 100%; height: auto; overflow: visible; }

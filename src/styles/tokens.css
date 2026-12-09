@@ -227,6 +227,15 @@
 
   --case-card-text-size: 16px;
 
+  /* Texto do case na escala da home (hero 24–30px, sobre 20–22px) */
+  --case-text-size: clamp(22px, 1.6vw, 26px);   /* texto corrido */
+  --case-text-sm-size: 20px;                    /* cards, legendas, gráficos, callouts */
+  --case-subhead-size: clamp(24px, 2vw, 30px);  /* h3/h4 dentro do case */
+  --discovery-stat-label-size: clamp(36px, 3.4vw, 56px); /* rótulo ao lado do número */
+  --discovery-stat-size: clamp(160px, 14vw, 220px);      /* número do card */
+  --discovery-fact-size: clamp(22px, 1.7vw, 26px);       /* Objetivo / O que foi feito / Resultado */
+  --discovery-fact-label-size: 14px;
+
   /* Gráficos e índice dos cases */
   --chart-bg: var(--primitive-white);
   --mock-card-bg: var(--primitive-white);

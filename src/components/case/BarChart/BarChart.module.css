@@ -10,7 +10,7 @@
 .head { display: flex; flex-direction: column; gap: var(--chart-gap-xs); }
 .title { font-weight: var(--font-weight-semibold); font-size: var(--text-heading-sm-size); line-height: 1.25; }
 .sub, .foot { font-size: var(--text-label-size); color: var(--color-text-muted); }
-.foot { font-size: var(--case-card-text-size); }
+.foot { font-size: var(--case-text-sm-size); }
 
 .rows { display: flex; flex-direction: column; gap: var(--space-stack-sm); }
 
@@ -27,7 +27,7 @@
 
 .row[data-dim] { opacity: 0.4; }
 
-.name { text-align: right; font-size: var(--case-card-text-size); }
+.name { text-align: right; font-size: var(--case-text-sm-size); }
 .row[data-highlight] .name { font-weight: var(--font-weight-semibold); }
 
 .track { position: relative; height: var(--chart-bar-height); margin-right: 4em; }
@@ -53,7 +53,7 @@
   top: 50%;
   left: var(--value-left);
   translate: var(--chart-gap-sm) -50%;
-  font-size: var(--case-card-text-size);
+  font-size: var(--case-text-sm-size);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

@@ -8,7 +8,7 @@
 }
 
 .text {
-  font-size: var(--text-heading-sm-size);
+  font-size: var(--case-subhead-size);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
   letter-spacing: -0.01em;

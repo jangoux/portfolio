@@ -17,7 +17,7 @@
 }
 
 .body {
-  font-size: var(--case-card-text-size);
+  font-size: var(--case-text-sm-size);
 }
 
 .body > * + * {
