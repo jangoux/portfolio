@@ -5,6 +5,7 @@ import { ScreenStack } from './ScreenStack'
 import { StickyQuotes } from './StickyQuotes'
 import { BigNumbers } from './BigNumbers'
 import { BuscaClone2, BuscaClone3 } from '../../interactive/BuscaClone'
+import { SearchRoadmap } from '../../interactive/SearchRoadmap'
 import { BarChart } from './BarChart'
 import { Callout } from './Callout'
 import { sectionId } from './CaseTimeline'
@@ -38,6 +39,7 @@ export const mdxComponents: MDXComponents = {
   StickyQuotes,
   BigNumbers,
   BuscaClone2,
+  SearchRoadmap,
   BuscaClone3,
   DiscoverySteps,
   DiscoveryStep,

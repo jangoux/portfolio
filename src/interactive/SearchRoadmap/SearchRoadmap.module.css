@@ -1,0 +1,309 @@
+/* Mesma moldura dos clones da busca: bloco azul-claro, dica em cima */
+.roadmap {
+  margin-block: var(--space-stack-lg);
+  padding: 28px clamp(16px, 3vw, 40px) clamp(24px, 3vw, 40px);
+  border-radius: var(--screen-stack-radius);
+  background: var(--screen-stack-backdrop);
+}
+
+.hint {
+  margin-bottom: var(--space-stack-md);
+  font-size: var(--case-text-sm-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--screen-stack-hint);
+}
+
+/* ---------- Linha do tempo horizontal ---------- */
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: var(--space-stack-lg);
+}
+
+/* A linha passa pelo centro das bolinhas, da primeira à última */
+.line {
+  position: absolute;
+  top: 9px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 2px;
+  background: var(--busca-border);
+}
+
+.lineFill {
+  display: block;
+  height: 100%;
+  background: var(--busca-primary);
+  transition: width var(--motion-enter);
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--busca-muted);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  margin-bottom: 6px;
+  border: 2px solid var(--busca-border);
+  border-radius: 50%;
+  background: var(--busca-bg);
+  transition: background-color var(--motion-ui), border-color var(--motion-ui), transform var(--motion-ui);
+}
+
+.stop[data-state='past'] .dot {
+  border-color: var(--busca-primary);
+  background: var(--busca-primary-soft);
+}
+
+.stop[data-state='current'] .dot {
+  border-color: var(--busca-primary);
+  background: var(--busca-primary);
+  transform: scale(1.15);
+}
+
+.stop:hover .dot {
+  border-color: var(--busca-primary);
+}
+
+.stopLabel {
+  font-size: var(--text-label-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-label-tracking);
+  text-transform: uppercase;
+}
+
+.stopPeriod {
+  font-size: var(--case-text-sm-size);
+}
+
+.stop[data-state='current'] {
+  color: var(--busca-text);
+}
+
+.stop:focus-visible {
+  outline: 2px solid var(--busca-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ---------- Palco: painel de busca + porquês ---------- */
+.stage {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--busca-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+}
+
+.stageInner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(20px, 3vw, 40px);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.mockWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stageTitle {
+  font-size: var(--text-heading-sm-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  color: var(--busca-text);
+}
+
+/* Painel no visual do Busca Legislação, só com a forma dos campos */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--busca-panel);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--busca-border);
+  border-radius: 6px;
+  background: var(--busca-bg);
+  overflow: visible;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--busca-muted);
+  transition: box-shadow var(--motion-ui), border-color var(--motion-ui);
+}
+
+.field[data-kind='botao'] {
+  justify-content: center;
+  border-color: var(--busca-link);
+  background: var(--busca-link);
+  color: var(--busca-on-primary);
+  font-weight: 600;
+}
+
+.field[data-kind='link'] {
+  justify-content: center;
+  border-color: transparent;
+  background: none;
+  color: var(--busca-link);
+  font-weight: 600;
+}
+
+.field[data-kind='rotulo'],
+.field[data-kind='check'],
+.field[data-kind='vazio'] {
+  border-color: transparent;
+  background: none;
+  padding-inline: 2px;
+  color: var(--busca-text);
+}
+
+.field[data-kind='nota'] {
+  border-style: dashed;
+  background: none;
+  color: var(--busca-text);
+}
+
+.field[data-kind='recolhido'] {
+  border-style: dashed;
+  background: var(--busca-primary-soft);
+  color: var(--busca-primary);
+  font-weight: 600;
+}
+
+.caret {
+  margin-left: auto;
+  color: var(--busca-muted);
+}
+
+.box {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--busca-primary);
+}
+
+/* Número da mudança, no canto do elemento */
+.badge {
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.field[data-hl] {
+  border-color: var(--busca-primary);
+  box-shadow: 0 0 0 3px var(--busca-primary-soft);
+}
+
+/* ---------- Porquês ---------- */
+.why {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.changes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.change {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--busca-text);
+  transition: background-color var(--motion-ui);
+}
+
+.change[data-active] {
+  background: var(--busca-panel);
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.changeName {
+  display: block;
+  font-weight: 600;
+}
+
+.changeWhy {
+  display: block;
+  font-size: var(--case-text-sm-size);
+  line-height: 1.5;
+  color: var(--busca-muted);
+}
+
+.result {
+  padding: 10px 12px;
+  border-left: 3px solid var(--busca-primary);
+  background: var(--busca-panel);
+  font-size: var(--case-text-sm-size);
+  font-style: italic;
+  color: var(--busca-text);
+}
+
+@media (max-width: 900px) {
+  .stageInner {
+    grid-template-columns: 1fr;
+  }
+
+  .stopPeriod {
+    font-size: 11px;
+  }
+}
