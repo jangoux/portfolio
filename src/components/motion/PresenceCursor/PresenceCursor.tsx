@@ -78,9 +78,10 @@ export function PresenceCursor({ name, note, area, from = { x: 0.9, y: 0.3 }, ta
       <svg className={styles.arrow} width="18" height="22" viewBox="0 0 18 22">
         <path d="M1 1 L1 18 L6 13.5 L9.5 21 L12.5 19.6 L9 12.3 L16 12.3 Z" />
       </svg>
-      <span className={styles.tag}>{name}</span>
-      <span className={styles.note} data-on={noteOn || undefined}>
-        {note}
+      {/* O recado sai da própria etiqueta, como o chat de cursor do Figma */}
+      <span className={styles.tag} data-open={noteOn || undefined}>
+        <span className={styles.name}>{name}</span>
+        <span className={styles.note}>{note}</span>
       </span>
     </div>
   )
