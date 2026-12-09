@@ -1,4 +1,5 @@
 import { Children, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import styles from './DiscoverySteps.module.css'
 
 type Tone = 'rose' | 'mint' | 'peach' | 'sky'
@@ -11,8 +12,9 @@ export interface DiscoveryStepProps {
   stat?: string
   statLabel?: string
   tone?: Tone
-  /** Conteúdo do card (Objetivo, O que foi feito, Resultado...). */
-  children: ReactNode
+  goal: string
+  done: string
+  result: string
 }
 
 /** Marcador: só carrega as props. Quem desenha é o DiscoverySteps. */
@@ -28,6 +30,7 @@ const TONES: Tone[] = ['rose', 'mint', 'peach', 'sky']
  * A etapa ativa é a do card que passou do meio da tela. Clicar numa etapa leva ao card.
  */
 export function DiscoverySteps({ children }: { children: ReactNode }) {
+  const { t } = useTranslation()
   const steps = Children.toArray(children).filter(
     (c): c is ReactElement<DiscoveryStepProps> => isValidElement(c) && c.type === DiscoveryStep,
   )
@@ -80,6 +83,7 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
                 onClick={() => go(i)}
                 aria-current={i === active ? 'step' : undefined}
               >
+                <span className={styles.stepNumber}>{String(i + 1).padStart(2, '0')}</span>
                 <span className={styles.stepTitle}>{s.props.title}</span>
                 <span className={styles.stepSummary}>{s.props.summary}</span>
               </button>
@@ -101,14 +105,31 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
               data-tone={tone}
               aria-label={s.props.title}
             >
-              <p className={styles.cardTitle}>{s.props.title}</p>
-              {s.props.stat && (
-                <p className={styles.stat}>
-                  <span className={styles.statValue}>{s.props.stat}</span>
-                  {s.props.statLabel && <span className={styles.statLabel}>{s.props.statLabel}</span>}
+              <header className={styles.cardHead}>
+                <p className={styles.cardTitle}>
+                  <span>{String(i + 1).padStart(2, '0')}</span> {s.props.title}
                 </p>
-              )}
-              <div className={styles.cardBody}>{s.props.children}</div>
+                {s.props.stat && (
+                  <p className={styles.stat}>
+                    <span className={styles.statValue}>{s.props.stat}</span>
+                    {s.props.statLabel && <span className={styles.statLabel}>{s.props.statLabel}</span>}
+                  </p>
+                )}
+              </header>
+              <dl className={styles.facts}>
+                {(
+                  [
+                    ['goal', s.props.goal],
+                    ['done', s.props.done],
+                    ['result', s.props.result],
+                  ] as const
+                ).map(([key, value]) => (
+                  <div key={key} className={styles.fact}>
+                    <dt>{t(`case.discovery.${key}`)}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </article>
           )
         })}

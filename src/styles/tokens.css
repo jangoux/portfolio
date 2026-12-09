@@ -248,7 +248,8 @@
 
   /* Discovery fixo: etapas à esquerda, cards rolando à direita */
   --discovery-sticky-top: var(--primitive-space-24);
-  --discovery-card-min-height: 70vh;
+  --discovery-card-min-height: 60vh;
+  --discovery-step-size: 28px;   /* número e título das etapas */
   --discovery-rose: var(--primitive-rose-100);
   --discovery-rose-strong: var(--primitive-rose-500);
   --discovery-mint: var(--primitive-mint-100);
