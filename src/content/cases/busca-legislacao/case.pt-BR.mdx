@@ -105,24 +105,31 @@ Os alertas acabaram esquecidos no backlog; a IA virou o próximo passo.
 
 O novo Busca Legislação entrou no ar em dezembro de 2024, com o site antigo ainda disponível em paralelo. Esta é a primeira versão, o MVP:
 
-<AnnotatedFigure
-  src={img01bMvpCapa}
-  alt="Capa do MVP do Busca Legislação: barra de busca no centro, abas de atos publicados, links externos e sobre, e uma grade de ícones por tipo de ato"
-  ratio={1440 / 998}
-  notes={[
-    { x: 29.9, y: 29.7, label: "Busca em primeiro plano, com “Buscar em” para escolher onde procurar" },
-    { x: 47.2, y: 44.5, label: "Abas separam atos publicados, links externos e o sobre" },
-    { x: 65.7, y: 59.9, label: "Atalhos por tipo de ato, da Constituição às soluções de consulta" },
-  ]}
-/>
-
-<AnnotatedFigure
-  src={img02Modelo1MvpResultadosFiltrosLaterais}
-  alt="MVP do Busca Legislação: página de resultados com barra de busca única no topo, filtros na lateral esquerda e a lista de atos"
-  ratio={1440 / 1350}
-  notes={[
-    { x: 74.6, y: 20.7, label: "A busca continua à mão em todos os resultados" },
-    { x: 26.8, y: 40.7, label: "Filtros laterais no estilo de e-commerce: período e categoria" },
+<ScreenStack
+  hint="Passe o mouse nas bolinhas. Clique na tela de trás para trazê-la para frente."
+  screens={[
+    {
+      src: img01bMvpCapa,
+      name: "Capa",
+      ratio: 1440 / 908,
+      alt: "Capa do MVP do Busca Legislação: barra de busca no centro, abas de atos publicados, links externos e sobre, e uma grade de ícones por tipo de ato",
+      spots: [
+        { x: 29.9, y: 22.7, label: "Busca em primeiro plano, com “Buscar em” para escolher onde procurar" },
+        { x: 47.2, y: 39, label: "Abas separam atos publicados, links externos e o sobre" },
+        { x: 65.7, y: 55.9, label: "Atalhos por tipo de ato, da Constituição às soluções de consulta" },
+      ],
+    },
+    {
+      src: img02Modelo1MvpResultadosFiltrosLaterais,
+      name: "Resultados",
+      ratio: 1440 / 1230,
+      alt: "Resultados do MVP: barra de busca única no topo, filtros na lateral esquerda e a lista de atos",
+      spots: [
+        { x: 29.9, y: 16.3, label: "A busca continua à mão em todos os resultados" },
+        { x: 15.6, y: 38.2, label: "Filtros laterais no estilo de e-commerce: período e categoria" },
+        { x: 29.9, y: 30.1, label: "O ícone diz se o ato abre um link externo ou baixa o arquivo" },
+      ],
+    },
   ]}
 />
 
