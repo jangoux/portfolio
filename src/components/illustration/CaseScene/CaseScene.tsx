@@ -15,9 +15,9 @@ export interface CaseSceneProps {
   /**
    * `spread`: as peças se espalham no hover, como um recorte do produto.
    * `assemble`: as peças começam soltas e se encaixam no hover, como um fluxo que se fecha.
-   * `zoom`: uma tela só, grande; no hover ela se aproxima.
+   * `fill`: uma imagem só, ocupando o bloco inteiro.
    */
-  layout?: 'spread' | 'assemble' | 'zoom'
+  layout?: 'spread' | 'assemble' | 'fill'
 }
 
 /**

@@ -93,14 +93,9 @@
   transform: rotate(0deg) translate(-8%, -6%);
 }
 
-/* ---------- zoom: uma tela só, grande, que se aproxima no hover ---------- */
-.scene[data-layout='zoom'] .back {
-  top: 9%;
-  left: 7%;
-  width: 86%;
-  transform-origin: 30% 20%;
-}
-
-.scene[data-layout='zoom'][data-active] .back {
-  transform: scale(1.14);
+/* ---------- fill: uma imagem só, ocupando o bloco inteiro, parada ---------- */
+.scene[data-layout='fill'] .back {
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }

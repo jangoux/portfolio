@@ -1,4 +1,8 @@
+/* Captura que cobre o bloco inteiro, alinhada pelo topo */
 .shot {
   display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
 }

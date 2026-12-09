@@ -57,9 +57,7 @@ export const trendExtra = (
 
 /** A capa do Storybook do Antichaos: mostra que existe um design system de verdade. */
 export const storybookBack = (
-  <DeviceFrame bar="Antichaos · Storybook">
-    <img src={storybookCover} alt="" className={styles.shot} />
-  </DeviceFrame>
+  <img src={storybookCover} alt="" className={styles.shot} />
 )
 
 export const testExtra = <MockTestCard {...testMock} />
@@ -69,7 +67,7 @@ export function sceneFor(slug: CaseSummary['slug'], props: Pick<CaseSceneProps, 
   return slug === 'busca-legislacao' ? (
     <CaseScene back={searchBack} front={findFront} extra={trendExtra} {...props} />
   ) : (
-    <CaseScene back={storybookBack} layout="zoom" tone="inverse" {...props} />
+    <CaseScene back={storybookBack} layout="fill" tone="inverse" {...props} />
   )
 }
 
