@@ -93,9 +93,9 @@
   transform: rotate(0deg) translate(-8%, -6%);
 }
 
-/* ---------- fill: uma imagem só, ocupando o bloco inteiro, parada ---------- */
-.scene[data-layout='fill'] .back {
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* ---------- still: uma tela só, emoldurada e parada (só o card se mexe) ---------- */
+.scene[data-layout='still'] .back {
+  top: 9%;
+  left: 7%;
+  width: 86%;
 }
