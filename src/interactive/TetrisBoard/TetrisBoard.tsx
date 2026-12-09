@@ -108,7 +108,7 @@ export function TetrisBoard({ labels, describedBy, onFirstLine }: TetrisBoardPro
           <Label>{labels.next}</Label>
           <span
             className={styles.next}
-            style={{ gridTemplateColumns: `repeat(${nextShape[0].length}, var(--tetris-preview-cell))` }}
+            style={{ '--next-columns': nextShape[0].length } as React.CSSProperties}
             aria-hidden="true"
           >
             {nextShape.flat().map((v, i) => (

@@ -168,7 +168,7 @@ export function CaseTimeline({ milestones, label, containerId }: CaseTimelinePro
 
       {/* Celular: barra fina no topo com a seção e o marco atual */}
       <div className={styles.bar} aria-hidden="true">
-        <div className={styles.barFill} style={{ width: pct }} />
+        <div className={styles.barFill} style={{ '--fill': pct } as React.CSSProperties} />
         {openSection && (
           <p className={styles.barLabel}>
             <span>{openSection.label}</span>

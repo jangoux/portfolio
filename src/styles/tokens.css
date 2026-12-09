@@ -85,6 +85,7 @@
   --color-bg: var(--primitive-gray-50);
   --color-surface: var(--primitive-gray-100);
   --color-surface-hover: var(--primitive-gray-150);
+  --color-surface-muted: var(--primitive-gray-300);
   --color-surface-accent: var(--primitive-slate-400);   /* bloco ardósia */
   --color-surface-accent-hover: var(--primitive-slate-300);
   --color-surface-inverse: var(--primitive-slate-800);  /* painel/card escuro */
@@ -141,8 +142,8 @@
   --space-stack-md: var(--primitive-space-6);
   --space-stack-lg: var(--primitive-space-12);
   --space-section: var(--primitive-space-24);
-  --space-page-gutter: var(--primitive-space-12);
-  --layout-max-width: 1280px;
+  --space-page-gutter: var(--primitive-space-8);
+  --layout-max-width: 1920px;
 
   /* Raios com papel */
   --radius-block: var(--primitive-radius-3);
@@ -230,14 +231,13 @@
   --toc-top: var(--primitive-space-24);
   --case-card-radius-outer: var(--primitive-radius-7);
 
-  --client-strip-name-size: 22px;
+  --client-strip-name-size: 18px;
 
-  /* Sobre em dois lados (AboutSide) e fotos (Photo) */
+  /* Sobre em dois lados */
   --about-side-title-size: 26px;
   /* Faixa do "sobre": pêssego misturado ao fundo, puxando para o bege */
-  --about-bg: color-mix(in srgb, var(--color-accent) 45%, var(--color-bg));
+  --about-bg: color-mix(in srgb, var(--color-surface-muted) 30%, white);
   --about-fg: var(--color-text);
-  --about-photo-width: 380px;
   --photo-radius: 28px;
   --photo-placeholder-bg: var(--color-surface-accent);
   --photo-placeholder-fg: var(--color-text-on-accent);
@@ -316,7 +316,6 @@
     --tetris-cell: 22px;
     --contact-card-radius: 32px;
     --contact-card-title-size: 26px;
-    --about-photo-width: 100%;
       --farewell-doodle-width: 200px;
     --farewell-photo-height: 160px;
   }

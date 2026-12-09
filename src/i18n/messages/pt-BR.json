@@ -28,6 +28,7 @@
       "firstName": "Ivan",
       "lastName": "Jangoux",
       "lead": "Design de produto · Design systems · IA",
+      "location": "Belém–PA–Brasil",
       "highlight": "Design",
       "cursorName": "Ivan",
       "cursorNote": "Prazer! É isso que eu faço.",
@@ -37,7 +38,7 @@
       "title": "Já colaborei com"
     },
     "cases": {
-      "title": "Cases selecionados",
+      "title": "Cases",
       "counter": "{{current}} — {{total}}",
       "ongoing": "{{start}} — hoje",
       "cta": "Ver case",
@@ -45,30 +46,31 @@
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
         "illustrationAlt": "Tela inicial do Busca Legislação, com formulário de busca e categorias, e o Ctrl+F do site destacando o termo “Estadual” nos resultados.",
-        "description": "Uma busca nova que os usuários não adotaram, dois anos medindo o uso e três redesenhos até as pessoas largarem o site antigo."
+        "description": "Te conto como foi a construção de um novo sistema de busca para encontrar 7.900 atos normativos e os desafios para aumentar a adesão a ele depois de entrar em produção."
       },
       "antichaos": {
         "kicker": "Design system agêntico",
         "title": "Antichaos",
         "illustrationAlt": "Catálogo de componentes do Antichaos e, na frente, o editor em que a IA consulta o design system e gera um botão conforme.",
-        "description": "O design system deixou de ser coisa de designer e virou realidade quando passou a servir dev, QA, produto e os agentes de IA que programam junto com o time."
+        "description": "O caos, o design e a inteligência artificial: como mudar o foco e mostrar impacto em outras áreas ajudou a levar o design system da SEFA à produção e como meu time de agentes de IA nos ajudou a concretizar isso."
       }
     },
     "about": {
       "title": "Sobre mim",
+      "imageAlt": "Colagem de fotos do Ivan com família, viagens, música e basquete",
       "professional": {
         "title": "O lado profissional",
         "paragraphs": [
-          "Sou graduado em Ciência da Computação e comecei minha jornada em UX e UI Design em 2020. Hoje sou Product Designer na SEFA/PA, pela FADESP, e cuido do produto do discovery ao código: pesquisa, interface, design system e front-end com IA.",
-          "No caminho, colaborei com OdontoPrev, Paguru, Encibra e 2GoBank, de planos odontológicos a fintech.",
-          "Gosto de pegar sistema público complexo e deixar simples para quem usa, trabalhando junto com dev, QA e produto."
+          "Sou bacharel em Ciência da Computação e tive uma longa jornada até o design de produto. Fui músico e produtor musical por mais de 15 anos, até a vida reescrever minha história: trabalhei por cinco anos como fiscal de garagem de uma empresa de ônibus. Descobri UX design na pandemia e agora vivo essa jornada incrível de construir e colaborar para impactar pessoas e empresas.",
+          "Hoje sou UX Designer na FADESP, onde ajudei a construir o Antichaos (design system da SEFA-PA) e produtos de impacto para o Estado do Pará, como o Busca Legislação e sistemas internos de auditoria fiscal. Também colaborei com empresas como Banco Cora, 2GoBank, Paguru, OdontoPrev e Encibra.",
+          "Nos últimos dois anos, venho atuando com IA na criação de produtos inovadores e na aceleração do design em escala, desenvolvendo design systems, ferramentas para equipes e soluções com mais autonomia."
         ]
       },
       "personal": {
         "title": "O lado pessoal",
         "paragraphs": [
-          "Sou natural do Pará. Minha história com tecnologia começa criança, vendo meu pai brincar com a linguagem Basic. Mas o mundo dá voltas: assim que saí da faculdade, virei Produtor Musical, e foram cerca de 15 anos nessa profissão.",
-          "Fora do trabalho, sou pai de gato, apaixonado por aviação, games e basquete, e viajo para ficar perto das minhas filhas, de 15 e 17 anos, que moram a 7 mil km, do outro lado do Atlântico."
+          "Natural do Pará, minha história com tecnologia começou ainda criança, vendo meu pai brincar com a linguagem BASIC. Me apaixonei, montei meu primeiro computador aos 10 anos (era uma aventura!) e, hoje, aquilo que era diversão virou uma grande parte da minha vida.",
+          "Sou gateiro, apaixonado por aviação, basquete e coisas geek em geral, como games, anime e séries. Também adoro viajar para ficar perto das minhas filhas, que moram em Portugal. Elas são a minha vida e, sempre que a vida permite, dou um pulo lá do outro lado do Atlântico para comermos pastel de nata juntos e desbravarmos Portugal nas road trips que adoramos fazer."
         ]
       }
     },

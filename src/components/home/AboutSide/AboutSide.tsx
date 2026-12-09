@@ -1,16 +1,12 @@
-import { Photo, type PhotoProps } from '../../ui/Photo'
 import styles from './AboutSide.module.css'
 
 export interface AboutSideProps {
   title: string
   paragraphs: readonly string[]
-  photo: Pick<PhotoProps, 'src' | 'alt' | 'placeholder'>
-  /** Altura da foto; varia entre os lados para o ritmo não ficar duro. */
-  photoHeight?: string
 }
 
-/** Um lado do "sobre": texto à esquerda, foto arredondada à direita (embaixo no celular). */
-export function AboutSide({ title, paragraphs, photo, photoHeight = '380px' }: AboutSideProps) {
+/** Um bloco de texto do lado profissional ou pessoal. */
+export function AboutSide({ title, paragraphs }: AboutSideProps) {
   return (
     <div className={styles.side}>
       <div className={styles.text}>
@@ -18,9 +14,6 @@ export function AboutSide({ title, paragraphs, photo, photoHeight = '380px' }: A
         {paragraphs.map((p) => (
           <p key={p}>{p}</p>
         ))}
-      </div>
-      <div className={styles.photo}>
-        <Photo {...photo} height={photoHeight} />
       </div>
     </div>
   )

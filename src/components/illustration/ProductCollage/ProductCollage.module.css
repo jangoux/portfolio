@@ -17,6 +17,10 @@
 
 .piece {
   position: absolute;
+  left: var(--piece-x);
+  top: var(--piece-y);
+  width: var(--piece-width);
+  rotate: var(--piece-rotate, 0deg);
   will-change: transform;
 }
 

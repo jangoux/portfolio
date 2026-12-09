@@ -19,7 +19,7 @@ export function ChartTooltip({ open, x, y, children }: ChartTooltipProps) {
         <motion.div
           aria-hidden="true"
           className={styles.tip}
-          style={{ left: `${x}%`, top: `${y}%` }}
+          style={{ '--tooltip-x': `${x}%`, '--tooltip-y': `${y}%` } as React.CSSProperties}
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 4 }}

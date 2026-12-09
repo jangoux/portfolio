@@ -71,14 +71,14 @@ export function BarChart({ data }: { data: BarChartData }) {
               <span className={styles.track}>
                 <motion.span
                   className={styles.bar}
-                  style={{ width: `${pct}%` }}
+                  style={{ '--bar-width': `${pct}%` } as React.CSSProperties}
                   initial={reduced ? false : { scaleX: 0 }}
                   animate={inView || reduced ? { scaleX: 1 } : { scaleX: 0 }}
                   transition={{ duration: 0.9, ease: ease.enter, delay: i * 0.08 }}
                 />
                 <motion.span
                   className={styles.value}
-                  style={{ left: `${pct}%` }}
+                  style={{ '--value-left': `${pct}%` } as React.CSSProperties}
                   initial={reduced ? false : { opacity: 0 }}
                   animate={inView || reduced ? { opacity: 1 } : { opacity: 0 }}
                   transition={{ duration: 0.3, delay: 0.5 + i * 0.08 }}

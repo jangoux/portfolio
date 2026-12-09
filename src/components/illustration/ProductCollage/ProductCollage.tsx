@@ -38,12 +38,12 @@ function Piece({ piece, index, pointerX, pointerY, scroll, still }: PieceProps) 
     <motion.div
       className={styles.piece}
       style={{
-        left: `${piece.x}%`,
-        top: `${piece.y}%`,
-        width: `${piece.width}%`,
-        rotate: piece.rotate ?? 0,
+        '--piece-x': `${piece.x}%`,
+        '--piece-y': `${piece.y}%`,
+        '--piece-width': `${piece.width}%`,
+        '--piece-rotate': `${piece.rotate ?? 0}deg`,
         ...(still ? {} : { x, y }),
-      }}
+      } as unknown as React.CSSProperties}
       initial={still ? false : { opacity: 0, y: 24 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.7, delay: 0.08 * index, ease: [0.16, 1, 0.3, 1] }}

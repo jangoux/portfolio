@@ -36,6 +36,7 @@
   position: absolute;
   inset-block: 0;
   left: 0;
+  width: var(--bar-width);
   border-radius: var(--chart-bar-radius);
   background: var(--chart-base);
   transform-origin: left center;
@@ -50,6 +51,7 @@
 .value {
   position: absolute;
   top: 50%;
+  left: var(--value-left);
   translate: var(--chart-gap-sm) -50%;
   font-size: var(--case-card-text-size);
   font-variant-numeric: tabular-nums;

@@ -1,5 +1,7 @@
 .tip {
   position: absolute;
+  left: var(--tooltip-x);
+  top: var(--tooltip-y);
   z-index: 2;
   translate: -50% calc(-100% - var(--chart-gap-md));
   min-width: max-content;

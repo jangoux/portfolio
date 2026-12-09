@@ -6,13 +6,16 @@ import { Highlight, splitTerm } from '../../motion/Highlight'
 import { PresenceCursor } from '../../motion/PresenceCursor'
 import { Button } from '../../ui/Button'
 import { Container } from '../../ui/Container'
-import { Label } from '../../ui/Label'
+import type { Client } from '../../../content/clients'
+import { ClientStrip } from '../ClientStrip'
 import { GiantName } from '../GiantName'
 import styles from './Hero.module.css'
 
 export interface HeroProps {
   /** Âncora da lista de cases, para o botão. */
   casesHref: string
+  clientTitle: string
+  clients: readonly Client[]
 }
 
 /**
@@ -20,7 +23,7 @@ export interface HeroProps {
  * "Ivan" marca as palavras do termo destacado e deixa um recado.
  * Sem mouse ou com movimento reduzido: as marcas já aparecem acesas, sem cursor.
  */
-export function Hero({ casesHref }: HeroProps) {
+export function Hero({ casesHref, clientTitle, clients }: HeroProps) {
   const { t } = useTranslation()
   const reduced = useReducedMotion()
   const fine = useFinePointer()
@@ -31,21 +34,23 @@ export function Hero({ casesHref }: HeroProps) {
   const [ready, setReady] = useState(false)
 
   const term = t('home.hero.highlight')
-  const lines = [t('home.hero.eyebrow'), t('home.hero.lead')]
+  const lead = t('home.hero.lead')
+  const location = t('home.hero.location')
+  const countrySeparator = location.lastIndexOf('–')
+  const region = countrySeparator >= 0 ? location.slice(0, countrySeparator + 1) : ''
+  const country = countrySeparator >= 0 ? location.slice(countrySeparator + 1) : location
 
-  // Monta as duas linhas com as ocorrências marcáveis, numerando na ordem de leitura
+  // Marca as ocorrências do termo destacado em uma única linha de apoio.
   let count = 0
-  const [eyebrow, lead] = lines.map((text) =>
-    splitTerm(text, term).map((part, i) => {
-      if (i % 2 === 0) return part
-      const n = count++
-      return (
-        <Highlight key={i} on={!withCursor || n <= reached}>
-          {part}
-        </Highlight>
-      )
-    }),
-  )
+  const leadParts = splitTerm(lead, term).map((part, i) => {
+    if (i % 2 === 0) return part
+    const n = count++
+    return (
+      <Highlight key={i} on={!withCursor || n <= reached}>
+        {part}
+      </Highlight>
+    )
+  })
 
   const onSettled = useCallback(() => setReady(true), [])
 
@@ -59,10 +64,28 @@ export function Hero({ casesHref }: HeroProps) {
             onSettled={onSettled}
           />
           <div className={styles.row}>
-            <Label as="p" tone="muted">{eyebrow}</Label>
-            <p className={styles.lead}>{lead}</p>
-            <div className={styles.cta}>
-              <Button to={casesHref} arrow>{t('home.hero.cta')}</Button>
+            <div className={styles.details}>
+              <p className={styles.lead}>
+                <span>{leadParts}</span>
+                <span className={styles.location}>
+                  <span aria-hidden="true">· </span>
+                  {region}
+                  <span className={styles.country}>
+                    {country}
+                    <svg className={styles.paraFlag} viewBox="0 0 30 20" aria-hidden="true">
+                      <rect width="30" height="20" fill="#ef2b2d" />
+                      <path d="M-2 0h8l26 18v6h-8L-2 6z" fill="#fff" />
+                      <polygon points="15,6 16.2,9.7 20.2,9.7 17,12 18.2,16 15,13.7 11.8,16 13,12 9.8,9.7 13.8,9.7" fill="#1e3a8a" />
+                    </svg>
+                  </span>
+                </span>
+              </p>
+              <div className={styles.clients}>
+                <ClientStrip title={clientTitle} clients={clients} contained={false} layout="strip" />
+              </div>
+              <div className={styles.cta}>
+                <Button to={casesHref} size="lg" arrow>{t('home.hero.cta')}</Button>
+              </div>
             </div>
           </div>
         </div>

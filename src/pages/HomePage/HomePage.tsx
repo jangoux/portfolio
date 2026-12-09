@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { About } from '../../components/home/About'
 import { CaseGrid } from '../../components/home/CaseGrid'
-import { ClientStrip } from '../../components/home/ClientStrip'
 import { ContactCard, type ContactLink } from '../../components/home/ContactCard'
 import { FarewellDoodle } from '../../components/home/FarewellDoodle'
 import { Hero } from '../../components/home/Hero'
@@ -13,6 +12,8 @@ import { photos } from '../../content/photos'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useLocale } from '../../hooks/useLocale'
 import styles from './HomePage.module.css'
+import aboutCollage from '../../../referencia/about-collage.webp'
+import farewellPhoto from '../../../referencia/farewell-photo.webp'
 
 /** Âncoras usadas pelo cabeçalho (`#/pt-BR#cases`). */
 const HOME_SECTIONS = { cases: 'cases', about: 'about', contact: 'contact' } as const
@@ -23,7 +24,7 @@ export function HomePage() {
   useDocumentTitle(t('meta.title'))
 
   const contactLinks: ContactLink[] = [
-    { key: 'email', label: t('home.contact.email'), href: mailto(links.email), primary: true },
+    { key: 'email', label: t('home.contact.email'), href: mailto(links.email), email: true },
     ...(links.cv ? [{ key: 'cv', label: t('home.contact.cv'), href: publicAsset(links.cv), external: true }] : []),
     { key: 'linkedin', label: t('home.contact.linkedin'), href: links.linkedin, external: true },
     ...(links.whatsapp
@@ -40,25 +41,29 @@ export function HomePage() {
   return (
     <PageLayout header="overlay">
       <div className={styles.stack}>
-        <Hero casesHref={`#${HOME_SECTIONS.cases}`} />
-        <ClientStrip title={t('home.clients.title')} clients={clients} />
+        <Hero
+          casesHref={`#${HOME_SECTIONS.cases}`}
+          clientTitle={t('home.clients.title')}
+          clients={clients}
+        />
         <CaseGrid id={HOME_SECTIONS.cases} cases={cases} locale={locale} />
         <About
           id={HOME_SECTIONS.about}
           title={t('home.about.title')}
+          image={{
+            src: aboutCollage,
+            alt: t('home.about.imageAlt'),
+          }}
           sides={[
             {
               key: 'professional',
               title: t('home.about.professional.title'),
               paragraphs: t('home.about.professional.paragraphs', { returnObjects: true }),
-              photo: photo('professional'),
             },
             {
               key: 'personal',
               title: t('home.about.personal.title'),
               paragraphs: t('home.about.personal.paragraphs', { returnObjects: true }),
-              photo: photo('personal'),
-              photoHeight: '460px',
             },
           ]}
         />
@@ -69,7 +74,10 @@ export function HomePage() {
           newTabLabel={t('home.contact.newTab')}
         />
       </div>
-      <FarewellDoodle title={t('home.farewell.title')} photo={photo('waving')} />
+      <FarewellDoodle
+        title={t('home.farewell.title')}
+        photo={{ ...photo('waving'), src: farewellPhoto }}
+      />
     </PageLayout>
   )
 }

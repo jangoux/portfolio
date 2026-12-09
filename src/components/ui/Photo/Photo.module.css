@@ -1,7 +1,7 @@
 .photo {
   display: block;
   width: 100%;
-  height: var(--photo-height, auto);
+  height: 100%;
   border-radius: var(--photo-radius);
   object-fit: cover;
 }

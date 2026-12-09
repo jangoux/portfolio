@@ -1,0 +1,80 @@
+body{margin:0;background:#F8F8F8}
+a{color:#1C2028;text-decoration:none}a:hover{color:#606067}
+:root{--color-bg:#F8F8F8;--color-surface:#E9E6E7;--color-surface-hover:#DEDADC;--color-surface-muted:#C5C8D0;--about-bg:color-mix(in srgb,var(--color-surface-muted) 30%,white)}
+.dc-inline-1{background: #F8F8F8; color: #1C2028; font-family: 'Archivo', sans-serif; min-height: 100%}
+.dc-inline-2{max-width: 1920px; margin: 0 auto; padding: 0 48px}
+.dc-inline-3{display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0}
+.dc-inline-4{font-family: 'Archivo', sans-serif; font-weight: 600; letter-spacing: -0.03em; font-size: 18px; letter-spacing: -0.01em; line-height: 1}
+.dc-inline-5{display: flex; flex-wrap: wrap; gap: 28px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em}
+.dc-inline-6{display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch; padding: 40px 0 40px}
+.dc-inline-7{flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px}
+.dc-inline-8{margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #606067}
+.dc-inline-9{margin: 0; font-family: 'Archivo', sans-serif; font-weight: 600; letter-spacing: -0.03em; font-size: clamp(56px, 6vw, 84px); line-height: 0.95}
+.dc-inline-10{display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between}
+.dc-inline-11{margin: 0; max-width: 380px; font-size: 18px; line-height: 1.55}
+.dc-inline-12{display: inline-flex; align-items: center; min-height: 64px; padding: 0 64px; border-radius: 999px; background: #1C2028; color: #F8F8F8; font-size: 16px; font-weight: 600; letter-spacing: 0.14em}
+.dc-inline-13{flex: 1 1 520px; min-width: 0; background: #8B94A7; border-radius: 6px; padding: 44px 32px; display: flex; justify-content: center; align-items: center; gap: 28px}
+.dc-inline-14{width: 190px; height: 380px; flex: none; box-sizing: border-box; background: #E9E6E7; border-radius: 30px; padding: 9px}
+.dc-inline-15{height: 100%; box-sizing: border-box; border-radius: 22px; background: #2F3745; padding: 30px 16px 16px; display: flex; flex-direction: column; gap: 10px}
+.dc-inline-16{font-size: 9px; font-weight: 600; letter-spacing: 0.14em; color: #F0D0B0}
+.dc-inline-17{font-family: 'Archivo', sans-serif; font-weight: 600; letter-spacing: -0.03em; font-size: 20px; line-height: 1.05; color: #F8F8F8}
+.dc-inline-18{height: 28px; border-radius: 6px; background: #F8F8F8; margin-top: 6px}
+.dc-inline-19{display: flex; gap: 5px}
+.dc-inline-20{width: 38px; height: 10px; border-radius: 3px; background: #F0D0B0}
+.dc-inline-21{width: 30px; height: 10px; border-radius: 3px; background: #606067}
+.dc-inline-22{width: 34px; height: 10px; border-radius: 3px; background: #606067}
+.dc-inline-23{height: 46px; border-radius: 6px; background: #3A4354; margin-top: 4px}
+.dc-inline-24{height: 46px; border-radius: 6px; background: #3A4354}
+.dc-inline-25{width: 190px; height: 380px; flex: none; box-sizing: border-box; background: #2F3745; border-radius: 30px; padding: 9px; margin-top: 56px}
+.dc-inline-26{height: 100%; box-sizing: border-box; border-radius: 22px; background: #F8F8F8; padding: 30px 16px 16px; display: flex; flex-direction: column; gap: 10px}
+.dc-inline-27{font-size: 9px; font-weight: 600; letter-spacing: 0.14em; color: #606067}
+.dc-inline-28{font-family: 'Archivo', sans-serif; font-weight: 600; letter-spacing: -0.03em; font-size: 20px; line-height: 1.05; color: #1C2028}
+.dc-inline-29{display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px}
+.dc-inline-30{height: 26px; border-radius: 13px; background: #1C2028}
+.dc-inline-31{height: 26px; border-radius: 13px; border: 1.5px solid #1C2028; box-sizing: border-box}
+.dc-inline-32{height: 30px; border-radius: 6px; border: 1.5px solid #E9E6E7; box-sizing: border-box}
+.dc-inline-33{display: flex; gap: 8px; align-items: center}
+.dc-inline-34{width: 30px; height: 16px; border-radius: 8px; background: #F0D0B0}
+.dc-inline-35{width: 70px; height: 6px; border-radius: 3px; background: #E9E6E7}
+.dc-inline-36{width: 14px; height: 14px; border-radius: 3px; background: #1C2028}
+.dc-inline-37{width: 80px; height: 6px; border-radius: 3px; background: #E9E6E7}
+.dc-inline-38{height: 52px; border-radius: 6px; background: #E9E6E7; margin-top: auto}
+.dc-inline-39{border-top: 1px solid #E9E6E7; border-bottom: 1px solid #E9E6E7; padding: 24px 0; margin-bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px}
+.dc-inline-40{margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #606067}
+.dc-inline-41{list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 48px; flex: 1 1 auto; justify-content: space-between}
+.dc-inline-42{font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: #606067}
+.dc-inline-43{margin-inline:64px; padding-block:32px 8px; border-radius:28px; background: var(--color-surface-muted)}
+.dc-inline-44{display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #1C2028; padding-top: 18px; margin-bottom: 32px}
+.dc-inline-45{margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.16em}
+.dc-inline-46{display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; padding: 24px; background: transparent}
+.dc-inline-47,.dc-inline-56{position: relative; display: block; padding: 14px 14px 52px; border-radius: 28px; background: var(--color-surface); color: #F8F8F8; transition: box-shadow 200ms ease, transform 200ms ease}
+.dc-inline-47:hover,.dc-inline-56:hover{background:var(--color-bg);box-shadow: 0 12px 28px rgba(28,32,40,.16);transform:rotate(.5deg)}
+.dc-inline-48{display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 400px; padding: 32px; border-radius: 18px; background: #2F3745}
+.dc-inline-50{font-family: 'League Gothic', sans-serif; font-size: 160px; line-height: 0.85; color: #F0D0B0}
+.dc-inline-51{margin: 12px 0 0; max-width: 360px; font-size: 18px; line-height: 1.5; color: #E9E6E7}
+.dc-inline-52{align-self: flex-end; font-size: 12px; font-weight: 600; letter-spacing: 0.14em}
+.dc-inline-53{position: absolute; left: 32px; bottom: 18px; padding: 16px 20px; border-radius: 16px; background: #1C2028; color: #F8F8F8; box-shadow: 0 12px 24px rgba(28, 32, 40, 0.18)}
+.dc-inline-54{margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1}
+.dc-inline-55{margin: 4px 0 0; font-size: 16px; color: #C5C8D0}
+.dc-inline-56{color: #1C2028}
+.dc-inline-57{display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 400px; padding: 32px; border-radius: 18px; background: #8B94A7}
+.dc-inline-59{font-family: 'League Gothic', sans-serif; font-size: 160px; line-height: 0.85; color: #1C2028}
+.dc-inline-60{margin: 12px 0 0; max-width: 360px; font-size: 18px; line-height: 1.5; color: #1C2028}
+.dc-inline-61{margin-left:64px; margin-right:32px; border-top: 1px solid #E9E6E7; padding-block:32px 8px; border-radius:28px; background:var(--about-bg); display: flex; flex-direction: column; gap: 80px}
+.dc-inline-61 > .dc-inline-40{padding-bottom:12px; border-bottom:1px solid #1C2028; font-size:28px; color:#1C2028}
+.about-layout{display:grid; grid-template-columns:minmax(0,1fr) minmax(527px,790px); align-items:start; column-gap:0; row-gap:48px; margin-bottom:-68px}
+.about-copy{display:flex; flex-direction:column; gap:48px}
+.dc-inline-63{display: flex; flex-direction: column; gap: 24px; font-size: 22px; line-height: 1.6}
+.dc-inline-64{margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em}
+.dc-inline-65{margin: 0}
+.about-photo{display:block; width:100%; height:auto; border-radius:28px; transform:translate(32px,-104px) rotate(3deg)}
+@media(max-width:1400px){.about-layout{grid-template-columns:1fr; margin-bottom:0}.about-photo{width:min(100%,790px); justify-self:center; transform:translateX(32px) rotate(3deg)}}
+.dc-inline-68{display: flex; flex-direction: column; align-items: center; padding: 16px 0 0}
+.dc-inline-69{display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 40px 44px; border-radius: 48px; background: #1C2028; color: #F8F8F8; box-shadow: 0 16px 32px rgba(28, 32, 40, 0.2); text-align: center}
+.dc-inline-70{margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.02em}
+.dc-inline-71{display: flex; flex-wrap: wrap; justify-content: center; gap: 16px}
+.dc-inline-72,.dc-inline-73{display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 30px; border-radius: 999px; font-size: 17px; font-weight: 500; background: #3A4354; color: #F8F8F8; border: 1px solid #606067}
+.dc-inline-74{margin-top: 72px}
+.dc-inline-75{margin: 28px 0 32px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em}
+.dc-inline-76{display:block; width:460px; max-width:100%; height:220px; border-radius:120px 120px 0 0; object-fit:cover}
+.dc-inline-77{display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #E9E6E7; padding: 24px 0 40px; font-size: 13px; color: #606067}

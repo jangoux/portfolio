@@ -1,30 +1,84 @@
 /* Nome gigante na largura toda; embaixo, rótulo e frase juntos, o botão logo abaixo */
 .hero {
   position: relative;
-  padding-block: var(--space-section);
+  padding-block: var(--space-section) var(--space-stack-lg);
   overflow-x: clip;
 }
 
 .stack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-stack-lg);
+  align-items: center;
+  gap: var(--space-stack-md);
 }
 
 .row {
   display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.details {
+  display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-stack-sm);
+  align-items: center;
+  gap: 16px;
+  text-align: center;
 }
 
 .lead {
-  font-size: var(--text-body-lg-size);
+  font-size: clamp(24px, 2.1vw, 30px);
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.01em;
 }
 
+.location {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.country {
+  margin-left: 6px;
+}
+
+.paraFlag {
+  display: inline-block;
+  width: 24px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin-left: 6px;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgb(28 32 40 / 0.14);
+  vertical-align: middle;
+  transform: translateY(-2px) rotate(-14deg);
+}
+
 .cta {
-  margin-top: var(--space-stack-md);
+  margin-top: 28px;
+}
+
+.clients {
+  width: 100%;
+}
+
+.cta > a {
+  min-height: 64px;
+  padding-inline: var(--primitive-space-16);
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .row {
+    align-items: center;
+  }
+
+  .lead {
+    font-size: 22px;
+  }
+
+  .cta > a {
+    font-size: 14px;
+  }
 }
 

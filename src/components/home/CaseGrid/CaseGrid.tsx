@@ -11,8 +11,6 @@ export interface CaseGridProps {
   locale: string
 }
 
-const pad = (n: number) => String(n).padStart(2, '0')
-
 export function CaseGrid({ id, cases, locale }: CaseGridProps) {
   const { t } = useTranslation()
 
@@ -20,21 +18,16 @@ export function CaseGrid({ id, cases, locale }: CaseGridProps) {
     <Section
       id={id}
       label={t('home.cases.title')}
-      aside={t('home.cases.counter', { current: pad(1), total: pad(cases.length) })}
+      tone="surface"
       spacing="none"
     >
       <ul role="list" className={styles.grid}>
-        {cases.map((c, i) => {
+        {cases.map((c) => {
           const copy = `home.cases.${c.slug}` as const
-          const period = c.endYear
-            ? `${c.startYear} — ${c.endYear}`
-            : t('home.cases.ongoing', { start: c.startYear })
           return (
             <li key={c.slug}>
               <CaseCard
                 to={`/${locale}/cases/${c.slug}`}
-                kicker={`${pad(i + 1)} · ${t(`${copy}.kicker`)}`}
-                period={period}
                 description={t(`${copy}.description`)}
                 title={t(`${copy}.title`)}
                 cta={t('home.cases.cta')}

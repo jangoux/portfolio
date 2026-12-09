@@ -108,7 +108,10 @@ export function LineChart({ data }: { data: LineChartData }) {
         {/* Faixas invisíveis por mês: alvo do mouse e do teclado */}
         <div
           className={styles.hits}
-          style={{ left: `${(PAD.left / W) * 100}%`, right: `${(PAD.right / W) * 100}%` }}
+          style={{
+            '--hits-left': `${(PAD.left / W) * 100}%`,
+            '--hits-right': `${(PAD.right / W) * 100}%`,
+          } as React.CSSProperties}
           role="list"
         >
           {months.map((m, i) => (

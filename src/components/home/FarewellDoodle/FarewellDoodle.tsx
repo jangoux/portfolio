@@ -50,7 +50,7 @@ export function FarewellDoodle({ title, photo }: FarewellDoodleProps) {
       </svg>
       <p className={styles.title}>{title}</p>
       <div className={styles.photo}>
-        <Photo {...photo} tone="inverse" shape="arch" height="var(--farewell-photo-height)" />
+        <Photo {...photo} tone="inverse" shape="arch" />
       </div>
     </section>
   )

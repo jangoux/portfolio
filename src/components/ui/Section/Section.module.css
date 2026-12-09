@@ -5,7 +5,16 @@
 .section[data-spacing='default'] { padding-block: var(--space-section); }
 .section[data-spacing='compact'] { padding-block: var(--space-stack-lg); }
 
-.section[data-tone='surface'] { background: var(--color-surface); }
+.section[data-tone='surface'] {
+  margin-inline: 64px;
+  padding-block: 32px;
+  border-radius: var(--case-card-radius-outer);
+  background: var(--color-surface-muted);
+}
+
+.section[id='cases'] .header h2 {
+  font-size: 28px;
+}
 
 .section[data-tone='inverse'] {
   background: var(--color-surface-inverse);

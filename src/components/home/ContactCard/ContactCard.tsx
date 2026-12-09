@@ -8,8 +8,7 @@ export interface ContactLink {
   label: string
   href: string
   external?: boolean
-  /** Email em destaque claro; o resto em grafite. */
-  primary?: boolean
+  email?: boolean
 }
 
 export interface ContactCardProps {
@@ -35,12 +34,11 @@ export function ContactCard({ id, title, links, newTabLabel }: ContactCardProps)
               <li key={l.key}>
                 <a
                   className={styles.button}
-                  data-primary={l.primary || undefined}
                   href={l.href}
                   {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                 >
                   {l.label}
-                  {l.primary && (
+                  {l.email && (
                     <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M22 2 2 10.5l7.5 3L12 21l10-19Z" />
                     </svg>

@@ -8,24 +8,26 @@ import styles from './ClientStrip.module.css'
 export interface ClientStripProps {
   title: string
   clients: readonly Client[]
+  contained?: boolean
+  layout?: 'strip' | 'side' | 'inline'
 }
 
-export function ClientStrip({ title, clients }: ClientStripProps) {
+export function ClientStrip({ title, clients, contained = true, layout = 'strip' }: ClientStripProps) {
   const headingId = useId()
-  return (
-    <Container>
-      <section className={styles.strip} aria-labelledby={headingId}>
-        <Label as="h2" id={headingId} tone="muted">
-          {title}
-        </Label>
-        <ul role="list" className={styles.list}>
-          {clients.map((c) => (
-            <li key={c.name}>
-              {c.logo ? <img className={styles.logo} src={publicAsset(c.logo)} alt={c.name} /> : c.name}
-            </li>
-          ))}
-        </ul>
-      </section>
-    </Container>
+  const strip = (
+    <section className={styles.strip} data-layout={layout} aria-labelledby={headingId}>
+      <Label as="h2" id={headingId} tone="muted">
+        {title}
+      </Label>
+      <ul role="list" className={styles.list}>
+        {clients.map((c) => (
+          <li key={c.name}>
+            {c.logo ? <img className={styles.logo} src={publicAsset(c.logo)} alt={c.name} /> : c.name}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
+
+  return contained ? <Container>{strip}</Container> : strip
 }

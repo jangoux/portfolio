@@ -1,13 +1,14 @@
 /* font-size vem do useFitText (inline); aqui só a forma */
 .name {
   width: 100%;
+  max-width: 1500px;
   font-family: var(--font-display);
   font-weight: var(--font-weight-regular);
   line-height: 0.82;
-  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--color-text);
+
 }
 
 .line {

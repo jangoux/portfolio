@@ -28,6 +28,7 @@
       "firstName": "Ivan",
       "lastName": "Jangoux",
       "lead": "Design produit · Design systems · IA",
+      "location": "Belém–PA–Brésil",
       "highlight": "Design",
       "cursorName": "Ivan",
       "cursorNote": "Salut ! Voilà ce que je fais.",
@@ -56,6 +57,7 @@
     },
     "about": {
       "title": "À propos",
+      "imageAlt": "Collage de photos d’Ivan avec sa famille, en voyage, en musique et au basket",
       "professional": {
         "title": "Côté pro",
         "paragraphs": [

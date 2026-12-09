@@ -5,15 +5,16 @@
   gap: var(--space-stack-md);
   padding: var(--space-stack-md);
   border-radius: var(--case-card-radius-outer);
-  background: var(--case-card-bg);
+  background: var(--color-surface);
   color: var(--case-card-fg);
-  transition: background-color var(--motion-ui), transform var(--motion-enter);
+  transition: background-color var(--motion-ui), box-shadow var(--motion-ui), transform var(--motion-enter);
 }
 
 /* Hover/foco: o card sobe e escurece um pouco, a cena se mexe, o botão acende */
 .card[data-active] {
-  background: var(--case-card-bg-hover);
-  transform: translateY(calc(var(--space-stack-sm) * -1));
+  background: var(--color-bg);
+  box-shadow: 0 12px 28px rgb(28 32 40 / 0.16);
+  transform: translateY(calc(var(--space-stack-sm) * -1)) rotate(0.5deg);
 }
 
 .visual {
@@ -25,7 +26,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-stack-md);
+  gap: var(--space-stack-sm);
   padding: var(--space-stack-sm) calc(var(--space-stack-md) - var(--space-stack-sm)) 0;
 }
 
@@ -50,8 +51,7 @@
 }
 
 .description {
-  max-width: 30em;
-  font-size: var(--text-body-size);
+  font-size: calc(var(--text-body-size) + 2px);
   line-height: 1.5;
 }
 

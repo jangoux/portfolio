@@ -1,7 +1,7 @@
 .wrap {
   display: flex;
   justify-content: center;
-  padding-top: var(--space-stack-md);
+  padding-top: var(--space-stack-sm);
   scroll-margin-top: var(--space-stack-md);
 }
 
@@ -52,17 +52,6 @@
 .button:hover {
   background: var(--color-surface-inverse);
   color: var(--contact-button-fg);
-}
-
-.button[data-primary] {
-  border-color: var(--contact-button-primary-bg);
-  background: var(--contact-button-primary-bg);
-  color: var(--contact-button-primary-fg);
-}
-
-.button[data-primary]:hover {
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
 }
 
 .button:focus-visible {

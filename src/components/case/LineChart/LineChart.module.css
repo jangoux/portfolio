@@ -27,7 +27,7 @@
 .series[data-highlight] .dot { stroke: var(--chart-highlight); }
 .series[data-highlight] .end { fill: var(--chart-highlight-text); font-weight: var(--font-weight-semibold); }
 
-.hits { position: absolute; inset-block: 0; display: flex; }
+.hits { position: absolute; inset-block: 0; left: var(--hits-left); right: var(--hits-right); display: flex; }
 .hit { flex: 1; outline-offset: -2px; border-radius: var(--radius-block); }
 /* centra cada faixa no seu mês: primeira e última pela metade */
 .hit:first-child, .hit:last-child { flex: 0.5; }
