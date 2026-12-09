@@ -99,3 +99,10 @@
   left: 7%;
   width: 86%;
 }
+
+/* A tela não se mexe nem no hover: anula a regra geral de hover acima */
+.scene[data-layout='still'] .back,
+.scene[data-layout='still'][data-active] .back {
+  transform: none;
+  transition: none;
+}
