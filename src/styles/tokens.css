@@ -34,6 +34,11 @@
   --primitive-busca-gray-600: #5B6472;
   --primitive-busca-ink: #1E2633;
   --primitive-busca-mark: #F7C948;
+  --primitive-busca-gray-100: #ECEDEF;
+  --primitive-busca-gray-50: #FAFAFB;
+  --primitive-busca-gold: #F2C230;
+  --primitive-busca-teal: #2E9E8F;
+  --primitive-font-roboto: Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   /* Sinal: cores de dado, fora da paleta da marca, para contraste nos gráficos */
   --primitive-signal-orange-500: #FF5A1F;
@@ -308,6 +313,15 @@
   --about-side-title-size: 26px;
   /* Faixa do "sobre": pêssego misturado ao fundo, puxando para o bege */
   --about-bg: color-mix(in srgb, var(--color-surface-muted) 30%, white);
+  /* Gradiente quase imperceptível: um pouco mais claro em cima à esquerda, um pouco mais frio embaixo à direita */
+  --about-bg-gradient: linear-gradient(155deg,
+    color-mix(in srgb, var(--about-bg) 94%, var(--primitive-white)),
+    var(--about-bg) 55%,
+    color-mix(in srgb, var(--about-bg) 95%, var(--color-surface-accent)));
+  --section-surface-bg: linear-gradient(155deg,
+    color-mix(in srgb, var(--color-surface-muted) 92%, var(--primitive-white)),
+    var(--color-surface-muted) 55%,
+    color-mix(in srgb, var(--color-surface-muted) 94%, var(--color-surface-accent)));
   --about-fg: var(--color-text);
   --photo-radius: 28px;
 
@@ -386,6 +400,12 @@
   --busca-text: var(--primitive-busca-ink);
   --busca-muted: var(--primitive-busca-gray-600);
   --busca-mark: var(--primitive-busca-mark);
+  --busca-bg: var(--primitive-white);
+  --busca-surface: var(--primitive-busca-gray-50);
+  --busca-chip: var(--primitive-busca-gray-100);
+  --busca-dot-gold: var(--primitive-busca-gold);
+  --busca-dot-teal: var(--primitive-busca-teal);
+  --busca-font: var(--primitive-font-roboto);
 }
 
 /* Componentes que encolhem no celular (depois da camada 3 para valer) */

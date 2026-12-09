@@ -24,9 +24,8 @@ import img02Modelo1MvpResultadosFiltrosLaterais from './imagens/02b-mvp-resultad
 import img01bMvpCapa from './imagens/01b-mvp-capa-recorte.jpg'
 import imgCardSorting from './imagens/discovery-card-sorting.png'
 import imgTestePapel from './imagens/discovery-teste-papel.jpg'
-import img03Modelo2HomeFormularioPge from './imagens/03-modelo2-home-formulario-pge.png'
-import img05Modelo3ResultadosNovosCards from './imagens/05-modelo3-resultados-novos-cards.png'
 import origemAcessos from './dados/origem-acessos-atos.json'
+import buscaClone from './dados/busca-clone.json'
 import img04PropostaPopoverSubcategorias from './imagens/04-proposta-popover-subcategorias.png'
 import voltaSiteAntigo from './dados/volta-ao-site-antigo.json'
 import img06CtrlfCaixaDeBusca from './imagens/06-ctrlf-caixa-de-busca.png'
@@ -182,7 +181,7 @@ Depois do MVP, a busca mudou mais duas vezes. Cada modelo respondeu a uma hipót
 
 Eu discordei dessa mudança. Para mim, o problema estava na qualidade dos resultados, e não na forma de buscar. Mas era uma decisão conjunta, e seguimos em frente pelo bem do time. Deixei minha posição registrada e acompanhei os dados.
 
-<Figure src={img03Modelo2HomeFormularioPge} alt="Modelo 2: formulário no estilo da PGE-PA, com busca avançada" />
+<BuscaClone2 data={buscaClone} hint="Experimente: abra a busca avançada, troque de aba ou clique numa categoria." />
 
 **Fim de 2026 · Modelo 3: menu por tipo de ato**
 
@@ -190,7 +189,7 @@ Eu discordei dessa mudança. Para mim, o problema estava na qualidade dos result
 - **O que fizemos:** um menu por tipo de ato no lugar de categoria e subcategoria.
 - **Impacto:** recém-lançado, ainda sem dados.
 
-<Figure src={img05Modelo3ResultadosNovosCards} alt="Modelo 3: página de resultados com o campo &quot;Tipo de ato&quot; e os novos cards" />
+<BuscaClone3 data={buscaClone} hint="Experimente: mude a ementa, filtre por situação, ordene ou salve um ato." />
 
 ### Encurtar o caminho até o ato
 

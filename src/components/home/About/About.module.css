@@ -5,7 +5,7 @@
   /* Somado aos 48px que já vêm dos cards, o vão fica 3× maior (144px) */
   margin-top: var(--space-stack-sm);
   margin-bottom: var(--space-stack-lg);
-  background: var(--about-bg);
+  background: var(--about-bg-gradient);
   color: var(--about-fg);
   scroll-margin-top: var(--space-stack-md);
 }

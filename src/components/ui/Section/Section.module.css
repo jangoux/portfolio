@@ -9,7 +9,7 @@
   margin-inline: 64px;
   padding-block: 32px;
   border-radius: var(--case-card-radius-outer);
-  background: var(--color-surface-muted);
+  background: var(--section-surface-bg);
 }
 
 .section[id='cases'] .header h2 {
