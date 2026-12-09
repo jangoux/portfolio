@@ -131,3 +131,8 @@
     margin-right: 0;
   }
 }
+
+/* Lista em destaque no meio do texto: <ol data-weight="semibold"> */
+.body [data-weight='semibold'] {
+  font-weight: var(--font-weight-semibold);
+}
