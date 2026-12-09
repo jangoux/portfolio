@@ -30,6 +30,8 @@ export function CaseGrid({ id, cases, locale }: CaseGridProps) {
                 to={`/${locale}/cases/${c.slug}`}
                 description={t(`${copy}.description`)}
                 title={t(`${copy}.title`)}
+                tags={t(`${copy}.tags`, { returnObjects: true })}
+                tagsLabel={t('home.cases.tagsLabel')}
                 cta={t('home.cases.cta')}
                 illustration={(active) => sceneFor(c.slug, { active })}
                 illustrationAlt={t(`${copy}.illustrationAlt`)}

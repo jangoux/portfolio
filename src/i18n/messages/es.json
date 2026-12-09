@@ -46,14 +46,27 @@
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
         "illustrationAlt": "Pantalla inicial de Busca Legislação, con el formulario de búsqueda y las categorías, y el Ctrl+F del sitio resaltando el término “Estadual” en los resultados.",
-        "description": "Una búsqueda nueva que los usuarios no adoptaron, dos años midiendo el uso y tres rediseños hasta que la gente dejó el sitio antiguo."
+        "description": "Una búsqueda nueva que los usuarios no adoptaron, dos años midiendo el uso y tres rediseños hasta que la gente dejó el sitio antiguo.",
+        "tags": [
+          "Discovery",
+          "Producto",
+          "Ciclo de vida",
+          "Métricas"
+        ]
       },
       "antichaos": {
         "kicker": "Design system agéntico",
         "title": "Antichaos",
         "illustrationAlt": "Catálogo de componentes de Antichaos y, delante, el editor en el que la IA consulta el design system y genera un botón conforme.",
-        "description": "El design system dejó de ser cosa de diseñadores y se hizo realidad cuando empezó a servir a dev, QA, producto y a los agentes de IA que programan junto al equipo."
-      }
+        "description": "El design system dejó de ser cosa de diseñadores y se hizo realidad cuando empezó a servir a dev, QA, producto y a los agentes de IA que programan junto al equipo.",
+        "tags": [
+          "Design system",
+          "Agéntico",
+          "IA",
+          "Ops"
+        ]
+      },
+      "tagsLabel": "Temas"
     },
     "about": {
       "title": "Sobre mí",
@@ -71,6 +84,22 @@
         "paragraphs": [
           "Soy de Pará, en la Amazonia brasileña. Mi historia con la tecnología empieza de niño, viendo a mi padre jugar con el lenguaje BASIC. Pero la vida da vueltas: nada más salir de la universidad me hice Productor Musical, y fueron unos 15 años en esa profesión.",
           "Fuera del trabajo, soy padre de un gato, apasionado por la aviación, los videojuegos y el baloncesto, y viajo para estar cerca de mis hijas, de 15 y 17 años, que viven a 7.000 km, al otro lado del Atlántico."
+        ]
+      },
+      "photos": {
+        "hint": "Haz clic en una foto para verla",
+        "close": "Cerrar foto",
+        "items": [
+          "Con mi hija menor en París",
+          "En el museo de la aviación",
+          "En Lisboa, a orillas del río Tajo",
+          "Jugando básquet en el campeonato máster",
+          "En el museo de Brasilia, durante la pandemia",
+          "En Oporto",
+          "Rock 'n' roll!!! 🤘",
+          "Max :)",
+          "En la Serra da Estrela, Portugal",
+          "Tomando un gelato con frío"
         ]
       }
     },
@@ -112,7 +141,8 @@
     },
     "notFound": "No encontramos este caso.",
     "metrics": "Resultados destacados",
-    "timeline": "En este caso de estudio"
+    "timeline": "En este caso de estudio",
+    "now": "Hoy"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Hecho en Belém, Brasil",

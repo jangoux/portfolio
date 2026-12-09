@@ -8,6 +8,10 @@ export interface CaseCardProps {
   /** Uma frase: o problema que o case resolveu. */
   description: string
   title: string
+  /** Do que o case trata: "Discovery", "Métricas"... */
+  tags: readonly string[]
+  /** Nome da lista de tags para leitor de tela. */
+  tagsLabel: string
   cta: string
   /** Recebe se o card está em hover/foco, para animar a ilustração. */
   illustration: (active: boolean) => ReactNode
@@ -20,6 +24,8 @@ export function CaseCard({
   to,
   description,
   title,
+  tags,
+  tagsLabel,
   cta,
   illustration,
   illustrationAlt,
@@ -42,6 +48,11 @@ export function CaseCard({
       </div>
 
       <div className={styles.content}>
+        <ul role="list" className={styles.tags} aria-label={tagsLabel}>
+          {tags.map((tag) => (
+            <li key={tag} className={styles.tag}>{tag}</li>
+          ))}
+        </ul>
         <h3 className={styles.title}>
           <Link to={to} className={styles.link}>
             {title}

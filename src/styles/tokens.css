@@ -216,6 +216,7 @@
 
   /* Gráficos e índice dos cases */
   --chart-bg: var(--primitive-white);
+  --mock-card-bg: var(--primitive-white);
   --chart-highlight: var(--primitive-signal-orange-500);      /* série em destaque (barra, linha) */
   --chart-highlight-text: var(--primitive-signal-orange-700); /* texto em laranja: AA sobre branco */
   --chart-highlight-hover: var(--primitive-signal-orange-700);
@@ -229,6 +230,8 @@
   --chart-gap-sm: var(--primitive-space-2);
   --chart-gap-md: var(--primitive-space-3);
   --toc-top: var(--primitive-space-24);
+  --timeline-year-size: 34px;  /* ano da seção (League Gothic) */
+  --timeline-date-size: 22px;  /* data do marco */
   --case-card-radius-outer: var(--primitive-radius-7);
 
   --client-strip-name-size: 18px;
@@ -239,6 +242,16 @@
   --about-bg: color-mix(in srgb, var(--color-surface-muted) 30%, white);
   --about-fg: var(--color-text);
   --photo-radius: 28px;
+
+  /* Mural de polaroids do "sobre" */
+  --polaroid-paper: color-mix(in srgb, var(--color-surface) 70%, var(--color-accent) 12%);
+  --polaroid-tape: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --polaroid-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 18%, transparent),
+    0 6px 14px color-mix(in srgb, var(--color-text) 14%, transparent);
+  --polaroid-shadow-lift: 0 2px 4px color-mix(in srgb, var(--color-text) 16%, transparent),
+    0 22px 36px color-mix(in srgb, var(--color-text) 22%, transparent);
+  --polaroid-backdrop: color-mix(in srgb, var(--color-surface-inverse-strong) 78%, transparent);
+  --polaroid-caption-size: 20px;
   --photo-placeholder-bg: var(--color-surface-accent);
   --photo-placeholder-fg: var(--color-text-on-accent);
   --photo-placeholder-inverse-bg: var(--color-surface-inverse);

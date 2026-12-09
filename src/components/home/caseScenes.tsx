@@ -60,7 +60,7 @@ export function sceneFor(slug: CaseSummary['slug'], props: Pick<CaseSceneProps, 
   return slug === 'busca-legislacao' ? (
     <CaseScene back={searchBack} front={findFront} extra={trendExtra} {...props} />
   ) : (
-    <CaseScene back={mcpBack} front={complianceFront} extra={testExtra} {...props} />
+    <CaseScene back={mcpBack} front={complianceFront} extra={testExtra} layout="assemble" tone="surface" {...props} />
   )
 }
 

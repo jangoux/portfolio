@@ -46,14 +46,27 @@
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
         "illustrationAlt": "Tela inicial do Busca Legislação, com formulário de busca e categorias, e o Ctrl+F do site destacando o termo “Estadual” nos resultados.",
-        "description": "Te conto como foi a construção de um novo sistema de busca para encontrar 7.900 atos normativos e os desafios para aumentar a adesão a ele depois de entrar em produção."
+        "description": "Te conto como foi a construção de um novo sistema de busca para encontrar 7.900 atos normativos e os desafios para aumentar a adesão a ele depois de entrar em produção.",
+        "tags": [
+          "Discovery",
+          "Produto",
+          "Ciclo de vida",
+          "Métricas"
+        ]
       },
       "antichaos": {
         "kicker": "Design system agêntico",
         "title": "Antichaos",
         "illustrationAlt": "Catálogo de componentes do Antichaos e, na frente, o editor em que a IA consulta o design system e gera um botão conforme.",
-        "description": "O caos, o design e a inteligência artificial: como mudar o foco e mostrar impacto em outras áreas ajudou a levar o design system da SEFA à produção e como meu time de agentes de IA nos ajudou a concretizar isso."
-      }
+        "description": "O caos, o design e a inteligência artificial: como mudar o foco e mostrar impacto em outras áreas ajudou a levar o design system da SEFA à produção e como meu time de agentes de IA nos ajudou a concretizar isso.",
+        "tags": [
+          "Design system",
+          "Agêntico",
+          "IA",
+          "Ops"
+        ]
+      },
+      "tagsLabel": "Temas"
     },
     "about": {
       "title": "Sobre mim",
@@ -71,6 +84,22 @@
         "paragraphs": [
           "Natural do Pará, minha história com tecnologia começou ainda criança, vendo meu pai brincar com a linguagem BASIC. Me apaixonei, montei meu primeiro computador aos 10 anos (era uma aventura!) e, hoje, aquilo que era diversão virou uma grande parte da minha vida.",
           "Sou gateiro, apaixonado por aviação, basquete e coisas geek em geral, como games, anime e séries. Também adoro viajar para ficar perto das minhas filhas, que moram em Portugal. Elas são a minha vida e, sempre que a vida permite, dou um pulo lá do outro lado do Atlântico para comermos pastel de nata juntos e desbravarmos Portugal nas road trips que adoramos fazer."
+        ]
+      },
+      "photos": {
+        "hint": "Clique na foto para vê-la",
+        "close": "Fechar foto",
+        "items": [
+          "Com minha filha caçula em Paris",
+          "No Museu da Aviação",
+          "Em Lisboa, às margens do Rio Tejo",
+          "Jogando basquete no campeonato master",
+          "No Museu de Brasília, durante a pandemia",
+          "No Porto",
+          "Rock 'n' roll!!! 🤘",
+          "Max :)",
+          "Na Serra da Estrela, em Portugal",
+          "Tomando um gelato no frio"
         ]
       }
     },
@@ -112,7 +141,8 @@
     },
     "notFound": "Não encontramos esse case.",
     "metrics": "Resultados em destaque",
-    "timeline": "Neste case"
+    "timeline": "Neste case",
+    "now": "Hoje"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Feito em Belém, PA",

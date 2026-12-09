@@ -12,15 +12,20 @@ export interface CaseSceneProps {
   tone?: 'accent' | 'inverse' | 'surface'
   /** `true` inclina a peça da frente (o card controla via hover/foco). */
   active?: boolean
+  /**
+   * `spread`: as peças se espalham no hover, como um recorte do produto.
+   * `assemble`: as peças começam soltas e se encaixam no hover, como um fluxo que se fecha.
+   */
+  layout?: 'spread' | 'assemble'
 }
 
 /**
  * Composição de duas telas: uma ao fundo e uma peça na frente, como num recorte do produto.
  * Tudo escala com a largura do bloco (container query), então serve no hero e nos cards.
  */
-export function CaseScene({ back, front, extra, tone = 'accent', active = false }: CaseSceneProps) {
+export function CaseScene({ back, front, extra, tone = 'accent', active = false, layout = 'spread' }: CaseSceneProps) {
   return (
-    <div className={styles.scene} data-tone={tone} data-active={active || undefined}>
+    <div className={styles.scene} data-tone={tone} data-layout={layout} data-active={active || undefined}>
       <div className={styles.stage}>
         <div className={styles.back}>{back}</div>
         {extra && <div className={styles.extra}>{extra}</div>}

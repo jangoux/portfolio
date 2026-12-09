@@ -47,14 +47,27 @@
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
         "illustrationAlt": "Ecrã inicial do Busca Legislação, com formulário de pesquisa e categorias, e o Ctrl+F do site a destacar o termo “Estadual” nos resultados.",
-        "description": "Uma pesquisa nova que os utilizadores não adotaram, dois anos a medir a utilização e três redesenhos até as pessoas largarem o site antigo."
+        "description": "Uma pesquisa nova que os utilizadores não adotaram, dois anos a medir a utilização e três redesenhos até as pessoas largarem o site antigo.",
+        "tags": [
+          "Discovery",
+          "Produto",
+          "Ciclo de vida",
+          "Métricas"
+        ]
       },
       "antichaos": {
         "kicker": "Design system agêntico",
         "title": "Antichaos",
         "illustrationAlt": "Catálogo de componentes do Antichaos e, à frente, o editor em que a IA consulta o design system e gera um botão conforme.",
-        "description": "O design system deixou de ser coisa de designer e tornou-se realidade quando passou a servir dev, QA, produto e os agentes de IA que programam com a equipa."
-      }
+        "description": "O design system deixou de ser coisa de designer e tornou-se realidade quando passou a servir dev, QA, produto e os agentes de IA que programam com a equipa.",
+        "tags": [
+          "Design system",
+          "Agêntico",
+          "IA",
+          "Ops"
+        ]
+      },
+      "tagsLabel": "Temas"
     },
     "about": {
       "title": "Sobre mim",
@@ -72,6 +85,22 @@
         "paragraphs": [
           "Sou natural do Pará. A minha história com a tecnologia começa em criança, a ver o meu pai brincar com a linguagem Basic. Mas o mundo dá voltas: mal saí da faculdade, tornei-me Produtor Musical, e foram cerca de 15 anos nessa profissão.",
           "Fora do trabalho, sou pai de um gato, apaixonado por aviação, videojogos e basquetebol, e viajo para estar perto das minhas filhas, de 15 e 17 anos, que vivem a 7 mil km, do outro lado do Atlântico."
+        ]
+      },
+      "photos": {
+        "hint": "Clique na foto para a ver",
+        "close": "Fechar foto",
+        "items": [
+          "Com a minha filha mais nova em Paris",
+          "No Museu do Ar",
+          "Em Lisboa, à beira do Rio Tejo",
+          "A jogar basquetebol no campeonato master",
+          "No Museu de Brasília, durante a pandemia",
+          "No Porto",
+          "Rock 'n' roll!!! 🤘",
+          "Max :)",
+          "Na Serra da Estrela, em Portugal",
+          "A comer um gelato ao frio"
         ]
       }
     },
@@ -113,7 +142,8 @@
     },
     "notFound": "Não encontrámos este caso.",
     "metrics": "Resultados em destaque",
-    "timeline": "Neste caso"
+    "timeline": "Neste caso",
+    "now": "Hoje"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Feito em Belém, PA",

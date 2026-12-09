@@ -46,14 +46,27 @@
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
         "illustrationAlt": "Écran d’accueil de Busca Legislação, avec le formulaire de recherche et les catégories, et le Ctrl+F du site qui surligne le terme « Estadual » dans les résultats.",
-        "description": "Une nouvelle recherche que les utilisateurs n’ont pas adoptée, deux ans à mesurer l’usage et trois refontes avant que les gens lâchent l’ancien site."
+        "description": "Une nouvelle recherche que les utilisateurs n’ont pas adoptée, deux ans à mesurer l’usage et trois refontes avant que les gens lâchent l’ancien site.",
+        "tags": [
+          "Discovery",
+          "Produit",
+          "Cycle de vie",
+          "Métriques"
+        ]
       },
       "antichaos": {
         "kicker": "Design system agentique",
         "title": "Antichaos",
         "illustrationAlt": "Catalogue de composants d’Antichaos et, au premier plan, l’éditeur où l’IA consulte le design system et génère un bouton conforme.",
-        "description": "Le design system a cessé d’être un truc de designers pour devenir réel quand il a servi les devs, la QA, le produit et les agents IA qui codent avec l’équipe."
-      }
+        "description": "Le design system a cessé d’être un truc de designers pour devenir réel quand il a servi les devs, la QA, le produit et les agents IA qui codent avec l’équipe.",
+        "tags": [
+          "Design system",
+          "Agentique",
+          "IA",
+          "Ops"
+        ]
+      },
+      "tagsLabel": "Thèmes"
     },
     "about": {
       "title": "À propos",
@@ -71,6 +84,22 @@
         "paragraphs": [
           "Je viens du Pará, en Amazonie brésilienne. Mon histoire avec la technologie commence enfant, en regardant mon père s’amuser avec le BASIC. Mais la vie fait des détours : à la sortie de la fac, je suis devenu producteur de musique, un métier que j’ai exercé une quinzaine d’années.",
           "En dehors du travail, je suis papa d’un chat, passionné d’aviation, de jeux vidéo et de basket, et je voyage pour être près de mes filles, 15 et 17 ans, qui vivent à 7 000 km, de l’autre côté de l’Atlantique."
+        ]
+      },
+      "photos": {
+        "hint": "Cliquez sur une photo pour la voir",
+        "close": "Fermer la photo",
+        "items": [
+          "Avec ma fille cadette à Paris",
+          "Au musée de l'aviation",
+          "À Lisbonne, au bord du Tage",
+          "En match de basket, championnat master",
+          "Au musée de Brasília, pendant la pandémie",
+          "À Porto",
+          "Rock 'n' roll !!! 🤘",
+          "Max :)",
+          "Dans la Serra da Estrela, au Portugal",
+          "Une glace en plein froid"
         ]
       }
     },
@@ -112,7 +141,8 @@
     },
     "notFound": "Nous n’avons pas trouvé ce projet.",
     "metrics": "Résultats clés",
-    "timeline": "Dans cette étude de cas"
+    "timeline": "Dans cette étude de cas",
+    "now": "Aujourd'hui"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Fait à Belém, Brésil",

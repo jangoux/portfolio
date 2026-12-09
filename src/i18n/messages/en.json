@@ -46,14 +46,27 @@
         "kicker": "SEFA/PA",
         "title": "Busca Legislação",
         "illustrationAlt": "Busca Legislação home screen, with the search form and categories, and the site's Ctrl+F highlighting the term “Estadual” in the results.",
-        "description": "A new search users didn't adopt, two years measuring usage and three redesigns until people let go of the old site."
+        "description": "A new search users didn't adopt, two years measuring usage and three redesigns until people let go of the old site.",
+        "tags": [
+          "Discovery",
+          "Product",
+          "Lifecycle",
+          "Metrics"
+        ]
       },
       "antichaos": {
         "kicker": "Agentic design system",
         "title": "Antichaos",
         "illustrationAlt": "Antichaos component catalog and, in front, the editor where AI queries the design system and generates a compliant button.",
-        "description": "The design system stopped being a designer thing and became real once it served dev, QA, product and the AI agents coding alongside the team."
-      }
+        "description": "The design system stopped being a designer thing and became real once it served dev, QA, product and the AI agents coding alongside the team.",
+        "tags": [
+          "Design system",
+          "Agentic",
+          "AI",
+          "Ops"
+        ]
+      },
+      "tagsLabel": "Topics"
     },
     "about": {
       "title": "About me",
@@ -71,6 +84,22 @@
         "paragraphs": [
           "I'm from Pará, in the Brazilian Amazon. My story with technology starts as a kid, watching my dad play around with BASIC. But life takes turns: right after college I became a Music Producer, and spent about 15 years in that job.",
           "Outside work, I'm a cat dad, into aviation, games and basketball, and I travel to be close to my daughters, 15 and 17, who live 7,000 km away, on the other side of the Atlantic."
+        ]
+      },
+      "photos": {
+        "hint": "Click a photo to see it",
+        "close": "Close photo",
+        "items": [
+          "With my youngest daughter in Paris",
+          "At the aviation museum",
+          "In Lisbon, by the Tagus River",
+          "Playing basketball in the masters league",
+          "At the Brasília museum, during the pandemic",
+          "In Porto",
+          "Rock 'n' roll!!! 🤘",
+          "Max :)",
+          "In Serra da Estrela, Portugal",
+          "Having a gelato in the cold"
         ]
       }
     },
@@ -112,7 +141,8 @@
     },
     "notFound": "We couldn't find this case study.",
     "metrics": "Key results",
-    "timeline": "In this case study"
+    "timeline": "In this case study",
+    "now": "Now"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Made in Belém, Brazil",

@@ -57,3 +57,38 @@
 .scene[data-active] .front {
   transform: translate(-6%, -16%) rotate(-6deg) scale(1.08);
 }
+
+/* ---------- assemble: peças soltas que se encaixam no hover ---------- */
+.scene[data-layout='assemble'] .back {
+  top: 16%;
+  left: 4%;
+  width: 62%;
+  transform: rotate(-3deg) translate(-2%, 4%);
+}
+
+.scene[data-layout='assemble'] .extra {
+  top: 8%;
+  right: 3%;
+  width: 34%;
+  transform: rotate(8deg) translate(6%, -4%);
+}
+
+.scene[data-layout='assemble'] .front {
+  right: 4%;
+  bottom: 6%;
+  width: 40%;
+  transform: rotate(-7deg) translate(4%, 10%);
+}
+
+/* No hover, tudo endireita e encosta: código, teste e componente conforme viram um fluxo só */
+.scene[data-layout='assemble'][data-active] .back {
+  transform: rotate(0deg) translate(0, 0);
+}
+
+.scene[data-layout='assemble'][data-active] .extra {
+  transform: rotate(0deg) translate(-6%, 18%);
+}
+
+.scene[data-layout='assemble'][data-active] .front {
+  transform: rotate(0deg) translate(-8%, -6%);
+}
