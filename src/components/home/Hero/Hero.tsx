@@ -62,6 +62,7 @@ export function Hero({ casesHref, clientTitle, clients }: HeroProps) {
             id="hero-title"
             words={[t('home.hero.firstName'), t('home.hero.lastName')]}
             onSettled={onSettled}
+            highlight="UX"
           />
           <div className={styles.row}>
             <div className={styles.details}>

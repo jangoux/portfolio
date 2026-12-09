@@ -12,13 +12,15 @@ export interface GiantNameProps {
   words: readonly string[]
   /** Avisado quando as letras terminam de subir. */
   onSettled?: () => void
+  /** Trecho da última palavra que muda de cor no hover (ex.: "UX" de Jangoux). */
+  highlight?: string
 }
 
 const STAGGER = 0.035
 const RISE = 0.9
 
 /** Nome em League Gothic na largura toda. As letras sobem de uma máscara uma vez; depois ficam paradas. */
-export function GiantName({ id, words, onSettled }: GiantNameProps) {
+export function GiantName({ id, words, onSettled, highlight }: GiantNameProps) {
   const { target, content } = useFitText<HTMLHeadingElement, HTMLSpanElement>()
   const reduced = useReducedMotion()
   const [settled, setSettled] = useState(reduced)
@@ -37,6 +39,15 @@ export function GiantName({ id, words, onSettled }: GiantNameProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // posições (no nome todo) das letras do trecho destacado, procurado na última palavra
+  const marked = new Set<number>()
+  if (highlight) {
+    const last = words[words.length - 1]
+    const at = last.toUpperCase().lastIndexOf(highlight.toUpperCase())
+    const offset = total - last.length
+    if (at >= 0) for (let k = 0; k < highlight.length; k++) marked.add(offset + at + k)
+  }
+
   let index = 0
   return (
     <h1 id={id} ref={target} className={styles.name}>
@@ -47,7 +58,13 @@ export function GiantName({ id, words, onSettled }: GiantNameProps) {
             {[...word].map((ch) => {
               const i = index++
               return (
-                <Letter key={i} char={ch} index={i} animateIn={!reduced} />
+                <Letter
+                  key={i}
+                  char={ch}
+                  index={i}
+                  animateIn={!reduced}
+                  highlight={marked.has(i)}
+                />
               )
             })}
           </span>
@@ -61,12 +78,14 @@ interface LetterProps {
   char: string
   index: number
   animateIn: boolean
+  highlight: boolean
 }
 
-function Letter({ char, index, animateIn }: LetterProps) {
+function Letter({ char, index, animateIn, highlight }: LetterProps) {
   return (
     <motion.span
       className={styles.char}
+      data-lit={highlight || undefined}
       initial={animateIn ? { y: '105%' } : false}
       animate={{ y: 0 }}
       transition={{ duration: RISE, ease: ease.enter, delay: index * STAGGER }}

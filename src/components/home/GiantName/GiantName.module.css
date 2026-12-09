@@ -29,3 +29,18 @@
 .char {
   display: inline-block;
 }
+
+/* O "UX" de Jangoux acende quando o mouse passa pelo nome */
+.char[data-lit] {
+  transition: color var(--motion-ui);
+}
+
+.char[data-lit] + .char[data-lit] {
+  transition-delay: 60ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .name:hover .char[data-lit] {
+    color: var(--giant-name-highlight);
+  }
+}

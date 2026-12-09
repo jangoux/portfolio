@@ -265,6 +265,9 @@
   --about-fg: var(--color-text);
   --photo-radius: 28px;
 
+  /* "UX" de Jangoux no hover do nome: pêssego escurecido, legível no fundo claro */
+  --giant-name-highlight: color-mix(in srgb, var(--color-accent), var(--color-text) 30%);
+
   /* Mural de polaroids do "sobre" */
   --polaroid-paper: color-mix(in srgb, var(--color-surface) 70%, var(--color-accent) 12%);
   --polaroid-tape: color-mix(in srgb, var(--color-surface-muted) 70%, transparent);
