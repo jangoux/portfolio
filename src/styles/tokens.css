@@ -229,9 +229,9 @@
   --chart-gap-xs: var(--primitive-space-1);
   --chart-gap-sm: var(--primitive-space-2);
   --chart-gap-md: var(--primitive-space-3);
-  --toc-top: var(--primitive-space-24);
-  --timeline-year-size: 34px;  /* ano da seção (League Gothic) */
-  --timeline-date-size: 22px;  /* data do marco */
+  --toc-top: var(--primitive-space-12);
+  --timeline-year-size: 44px;  /* ano da seção (League Gothic) */
+  --timeline-date-size: 26px;  /* data do marco */
   --case-card-radius-outer: var(--primitive-radius-7);
 
   --client-strip-name-size: 18px;
