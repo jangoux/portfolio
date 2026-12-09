@@ -145,6 +145,10 @@
 }
 
 .hint {
+  /* As fotos terminam em ~94% da altura da parede; sobe a dica para colar nelas.
+     Margem em % é sobre a largura (altura = 4/3 da largura), então acompanha o tamanho. */
+  margin-top: -7%;
+  text-align: center;
   font-size: 14px;
   color: var(--color-text-muted);
 }

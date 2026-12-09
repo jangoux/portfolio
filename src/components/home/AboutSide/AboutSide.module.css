@@ -19,16 +19,18 @@
 
 
 .favorites {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-stack-sm);
+  /* Grade: rótulos numa coluna, textos alinhados na mesma vertical */
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-stack-md);
+  row-gap: var(--space-stack-sm);
   margin: 0;
 }
 
 .favorite {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--space-stack-sm) / 2);
+  /* Rótulo e texto na mesma linha da grade */
+  display: contents;
 }
 
 .favoriteLabel {
@@ -53,7 +55,19 @@
 }
 
 .curiositiesTitle {
-  font-size: var(--text-heading-sm-size);
+  /* Mesmo tamanho de "O lado pessoal" */
+  font-size: calc(var(--about-side-title-size) + 2px);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+
+/* Celular estreito: rótulo em cima do texto */
+@media (max-width: 600px) {
+  .favorites {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .favoriteItems {
+    margin-bottom: var(--space-stack-sm);
+  }
 }

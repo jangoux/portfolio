@@ -20,7 +20,7 @@ export interface HeroProps {
 
 /**
  * Nome gigante, uma linha de apoio e o botão. Depois que o nome sobe, um cursor
- * "Ivan" marca as palavras do termo destacado e deixa um recado.
+ * "Ivan" marca a primeira ocorrência do termo destacado e deixa um recado nela.
  * Sem mouse ou com movimento reduzido: as marcas já aparecem acesas, sem cursor.
  */
 export function Hero({ casesHref, clientTitle, clients }: HeroProps) {
@@ -40,13 +40,13 @@ export function Hero({ casesHref, clientTitle, clients }: HeroProps) {
   const region = countrySeparator >= 0 ? location.slice(0, countrySeparator + 1) : ''
   const country = countrySeparator >= 0 ? location.slice(countrySeparator + 1) : location
 
-  // Marca as ocorrências do termo destacado em uma única linha de apoio.
+  // Marca só a primeira ocorrência do termo: o cursor vai até ela e deixa o recado apontando para ela.
   let count = 0
   const leadParts = splitTerm(lead, term).map((part, i) => {
     if (i % 2 === 0) return part
-    const n = count++
+    if (count++ > 0) return part
     return (
-      <Highlight key={i} on={!withCursor || n <= reached}>
+      <Highlight key={i} on={!withCursor || reached >= 0}>
         {part}
       </Highlight>
     )
