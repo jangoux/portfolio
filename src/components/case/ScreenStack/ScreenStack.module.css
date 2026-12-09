@@ -31,12 +31,12 @@
   justify-self: end;
   margin-top: var(--screen-stack-drop);
 }
-.screen[data-front] {
+.screen[data-slot='top'] {
   justify-self: start;
   margin-top: 0;
   rotate: -1deg;
 }
-.screen:not([data-front]) { rotate: 2deg; }
+.screen[data-slot='bottom'] { rotate: 2deg; }
 
 
 .shot {

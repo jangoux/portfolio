@@ -82,10 +82,12 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
           return (
             <motion.div
               key={s.src}
-              layout={!reduced}
-              transition={{ type: 'spring', stiffness: 260, damping: 26 }}
               className={styles.screen}
               data-front={isFront || undefined}
+              data-slot={i === 0 ? 'top' : 'bottom'}
+              initial={false}
+              animate={isFront && !reduced ? { scale: [0.97, 1.02, 1] } : { scale: 1 }}
+              transition={{ duration: 0.35, ease: ease.enter }}
               style={{ zIndex: isFront ? 2 : 1 }}
             >
               <div className={styles.shot} style={{ aspectRatio: String(s.ratio) }}>
