@@ -4,6 +4,8 @@ import { AgentReadinessMeter } from '../../interactive/AgentReadinessMeter'
 import { ScreenStack } from './ScreenStack'
 import { StickyQuotes } from './StickyQuotes'
 import { BigNumbers } from './BigNumbers'
+import { SearchModels } from '../../interactive/SearchModels'
+import { ShortcutsDemo } from '../../interactive/ShortcutsDemo'
 import { BarChart } from './BarChart'
 import { Callout } from './Callout'
 import { sectionId } from './CaseTimeline'
@@ -36,6 +38,8 @@ export const mdxComponents: MDXComponents = {
   ScreenStack,
   StickyQuotes,
   BigNumbers,
+  SearchModels,
+  ShortcutsDemo,
   DiscoverySteps,
   DiscoveryStep,
   BarChart,
