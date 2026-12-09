@@ -71,6 +71,7 @@ export function HomePage() {
               key: 'personal',
               title: t('home.about.personal.title'),
               paragraphs: t('home.about.personal.paragraphs', { returnObjects: true }),
+              favorites: t('home.about.personal.favorites', { returnObjects: true }),
             },
           ]}
         />

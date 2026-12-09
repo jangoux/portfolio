@@ -84,6 +84,30 @@
         "paragraphs": [
           "I'm from Pará, in the Brazilian Amazon. My story with technology starts as a kid, watching my dad play around with BASIC. But life takes turns: right after college I became a Music Producer, and spent about 15 years in that job.",
           "Outside work, I'm a cat dad, into aviation, games and basketball, and I travel to be close to my daughters, 15 and 17, who live 7,000 km away, on the other side of the Atlantic."
+        ],
+        "favorites": [
+          {
+            "label": "Favorite bands",
+            "items": [
+              "Novelists",
+              "Dashboard Confessional",
+              "Paramore"
+            ]
+          },
+          {
+            "label": "Favorite books",
+            "items": [
+              "Design That Scales — Dan Mall",
+              "Continuous Discovery Habits — Teresa Torres"
+            ]
+          },
+          {
+            "label": "Favorite games",
+            "items": [
+              "Yakuza 0",
+              "Resident Evil 2"
+            ]
+          }
         ]
       },
       "photos": {

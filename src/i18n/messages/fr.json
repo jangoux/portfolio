@@ -84,6 +84,30 @@
         "paragraphs": [
           "Je viens du Pará, en Amazonie brésilienne. Mon histoire avec la technologie commence enfant, en regardant mon père s’amuser avec le BASIC. Mais la vie fait des détours : à la sortie de la fac, je suis devenu producteur de musique, un métier que j’ai exercé une quinzaine d’années.",
           "En dehors du travail, je suis papa d’un chat, passionné d’aviation, de jeux vidéo et de basket, et je voyage pour être près de mes filles, 15 et 17 ans, qui vivent à 7 000 km, de l’autre côté de l’Atlantique."
+        ],
+        "favorites": [
+          {
+            "label": "Groupes préférés",
+            "items": [
+              "Novelists",
+              "Dashboard Confessional",
+              "Paramore"
+            ]
+          },
+          {
+            "label": "Livres préférés",
+            "items": [
+              "Design That Scales — Dan Mall",
+              "Continuous Discovery Habits — Teresa Torres"
+            ]
+          },
+          {
+            "label": "Jeux préférés",
+            "items": [
+              "Yakuza 0",
+              "Resident Evil 2"
+            ]
+          }
         ]
       },
       "photos": {
