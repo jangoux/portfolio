@@ -48,10 +48,56 @@ A busca antiga não ajudava ninguém a encontrar o ato que procurava, e publicar
 
 O discovery levou a uma estrutura de três níveis para os atos, a uma busca com filtros laterais em árvore e a um publicador que dispensa HTML.
 
-- **Benchmarking:** SEFAZ de SP, SC e BA; Gov.uk, França, EUA e Portugal; Jusbrasil. O foco eram padrões de categorização e filtro.
-- **Arquitetura de informação:** com os gestores, defini uma hierarquia aderente à legislação e escalável. Ela guiou a navegação e o banco de dados.
-- **Teste de conceito:** duas rodadas com cerca de 10 contadores, um dos principais públicos.
-- **Teste não moderado:** 14 usuários, entre contribuintes e servidores. Nenhum problema grave de fluxo; as oportunidades viraram backlog.
+<DiscoverySteps>
+  <DiscoveryStep
+    title="Benchmarking"
+    summary="O que as SEFAZ de referência e outros governos faziam, e o que dava para trazer para a nossa realidade."
+    stat="8"
+    statLabel="referências analisadas"
+  >
+    **Objetivo:** entender padrões de categorização e filtro em buscas de legislação.
+
+    **O que foi feito:** análise das SEFAZ de SP, SC e BA, de Gov.uk, França, EUA e Portugal, e do Jusbrasil.
+
+    **Resultado:** proposta inicial de layout, com filtros em barra lateral e categorias em árvore.
+  </DiscoveryStep>
+  <DiscoveryStep
+    title="Arquitetura de informação"
+    summary="Com os gestores, uma hierarquia aderente à legislação e que aguentasse crescer."
+    stat="3"
+    statLabel="níveis para organizar os atos"
+  >
+    **Objetivo:** criar uma estrutura de navegação sólida.
+
+    **O que foi feito:** com os gestores, defini uma hierarquia aderente ao que a legislação permite e escalável.
+
+    **Resultado:** os atos passaram a ser organizados em três níveis. A estrutura guiou a navegação e o banco de dados.
+  </DiscoveryStep>
+  <DiscoveryStep
+    title="Teste de conceito"
+    summary="As primeiras propostas na mão de quem usa a busca todo dia."
+    stat="~10"
+    statLabel="contadores, em duas rodadas"
+  >
+    **Objetivo:** saber se a solução fazia sentido para quem usa e se estava no caminho certo.
+
+    **O que foi feito:** duas rodadas de teste com cerca de 10 contadores, um dos principais públicos.
+
+    **Resultado:** o layout foi ajustado com o que apareceu nas sessões.
+  </DiscoveryStep>
+  <DiscoveryStep
+    title="Teste não moderado"
+    summary="O fluxo completo, sem ninguém ajudando, com contribuintes e servidores."
+    stat="14"
+    statLabel="usuários, entre contribuintes e servidores"
+  >
+    **Objetivo:** encontrar problemas de fluxo antes do lançamento.
+
+    **O que foi feito:** teste não moderado com 14 usuários.
+
+    **Resultado:** nenhum problema grave de fluxo. As oportunidades viraram backlog.
+  </DiscoveryStep>
+</DiscoverySteps>
 
 Desse backlog saíram duas apostas: resumos em linguagem simples gerados por IA e alertas de alteração por e-mail ou WhatsApp. Os alertas acabaram esquecidos no backlog; a IA virou o próximo passo.
 

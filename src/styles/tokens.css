@@ -42,6 +42,16 @@
   --primitive-signal-gray-300: #CDD1D8;
   --primitive-signal-gray-500: #8A909C;
 
+  /* Cards do discovery (tons claros + traço forte) */
+  --primitive-rose-100: #FBE7EE;
+  --primitive-rose-500: #E0679A;
+  --primitive-mint-100: #E3F5EC;
+  --primitive-mint-500: #2FA36B;
+  --primitive-peach-100: #FCEBDD;
+  --primitive-peach-500: #E8803A;
+  --primitive-sky-100: #E4EEFB;
+  --primitive-sky-500: #3D7BD9;
+
   /* Famílias */
   --primitive-font-archivo: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --primitive-font-league-gothic: 'League Gothic', 'Archivo Narrow', Impact, sans-serif;
@@ -232,6 +242,18 @@
   --toc-top: var(--primitive-space-12);
   --timeline-year-size: 44px;  /* ano da seção (League Gothic) */
   --timeline-date-size: 26px;  /* data do marco */
+
+  /* Discovery fixo: etapas à esquerda, cards rolando à direita */
+  --discovery-sticky-top: var(--primitive-space-24);
+  --discovery-card-min-height: 70vh;
+  --discovery-rose: var(--primitive-rose-100);
+  --discovery-rose-strong: var(--primitive-rose-500);
+  --discovery-mint: var(--primitive-mint-100);
+  --discovery-mint-strong: var(--primitive-mint-500);
+  --discovery-peach: var(--primitive-peach-100);
+  --discovery-peach-strong: var(--primitive-peach-500);
+  --discovery-sky: var(--primitive-sky-100);
+  --discovery-sky-strong: var(--primitive-sky-500);
   --case-card-radius-outer: var(--primitive-radius-7);
 
   --client-strip-name-size: 18px;

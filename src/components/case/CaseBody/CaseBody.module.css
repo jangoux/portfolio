@@ -91,12 +91,14 @@
 
 .body > h2,
 .body > figure,
-.body > table {
+.body > table,
+.body > [data-wide] {
   clear: both;
 }
 
 .body > figure,
-.body > table {
+.body > table,
+.body > [data-wide] {
   max-width: none;
   margin-right: calc(-1 * (var(--aside-width) + var(--aside-gap)));
 }
@@ -123,6 +125,7 @@
   }
   .body > figure,
   .body > table,
+  .body > [data-wide],
   .body figure[data-size='wide'] {
     margin-right: 0;
   }

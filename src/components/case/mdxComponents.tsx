@@ -4,6 +4,7 @@ import { AgentReadinessMeter } from '../../interactive/AgentReadinessMeter'
 import { BarChart } from './BarChart'
 import { Callout } from './Callout'
 import { sectionId } from './CaseTimeline'
+import { DiscoveryStep, DiscoverySteps } from './DiscoverySteps'
 import { Figure } from './Figure'
 import { LineChart } from './LineChart'
 import { Quote } from './Quote'
@@ -29,6 +30,8 @@ export const mdxComponents: MDXComponents = {
   Quote,
   Callout,
   Stat,
+  DiscoverySteps,
+  DiscoveryStep,
   BarChart,
   LineChart,
   h2: ({ children }) => <h2 id={sectionId(textOf(children))}>{children}</h2>,
