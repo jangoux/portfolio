@@ -8,9 +8,14 @@
       "linhas": [
         [
           {
+            "texto": "Epígrafe",
+            "tipo": "select",
+            "largura": 2
+          },
+          {
             "texto": "Pesquise por número, ementa ou palavra-chave",
             "tipo": "input",
-            "largura": 6
+            "largura": 4
           },
           {
             "texto": "Buscar",
@@ -20,24 +25,9 @@
         ],
         [
           {
-            "texto": "Buscar em:",
-            "tipo": "rotulo",
-            "largura": 2
-          },
-          {
-            "texto": "Epígrafe",
-            "tipo": "check",
-            "largura": 1
-          },
-          {
-            "texto": "Ementa",
-            "tipo": "check",
-            "largura": 1
-          },
-          {
-            "texto": "",
-            "tipo": "vazio",
-            "largura": 4
+            "texto": "Onde buscar: Epígrafe · Ementa · Texto do ato",
+            "tipo": "nota",
+            "largura": 8
           }
         ],
         [
@@ -50,7 +40,7 @@
       ],
       "modelo": "mvp",
       "problema": "O site antigo era uma página longa, em que a busca de verdade era o Ctrl+F do navegador.",
-      "fizemos": "Uma barra de busca única, a opção “Buscar em” epígrafe ou ementa, e filtros em árvore na lateral dos resultados, como num e-commerce.",
+      "fizemos": "Uma barra de busca única com um seletor de onde buscar (epígrafe, ementa ou texto do ato) e filtros em árvore na lateral dos resultados, como num e-commerce.",
       "impacto": "Os usuários mais pesados não adotaram: “Não conseguimos mais encontrar os atos.” “Não sabemos usar a busca.”"
     },
     {
