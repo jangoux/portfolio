@@ -208,6 +208,11 @@
 
   /* Gráficos e índice dos cases */
   --chart-bg: var(--primitive-white);
+  --chart-highlight: var(--primitive-busca-blue-700);     /* série em destaque */
+  --chart-highlight-hover: var(--primitive-busca-ink);
+  --chart-highlight-soft: var(--primitive-busca-blue-100); /* guia do hover */
+  --chart-base: var(--primitive-gray-150);                 /* demais séries */
+  --chart-base-hover: var(--primitive-slate-400);
   --chart-bar-height: 32px;
   --chart-bar-radius: var(--primitive-radius-2);
   --chart-gap-xs: var(--primitive-space-1);

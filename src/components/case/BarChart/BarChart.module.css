@@ -37,14 +37,15 @@
   inset-block: 0;
   left: 0;
   border-radius: var(--chart-bar-radius);
-  background: var(--color-surface-hover);
+  background: var(--chart-base);
   transform-origin: left center;
   transition: background var(--motion-hover);
 }
 
-.row[data-highlight] .bar { background: var(--color-surface-inverse); }
-.row:hover .bar, .row:focus-visible .bar { background: var(--color-surface-accent); }
-.row[data-highlight]:hover .bar, .row[data-highlight]:focus-visible .bar { background: var(--color-surface-inverse-strong); }
+.row[data-highlight] .bar { background: var(--chart-highlight); }
+.row[data-highlight] .name, .row[data-highlight] .value { color: var(--chart-highlight); }
+.row:hover .bar, .row:focus-visible .bar { background: var(--chart-base-hover); }
+.row[data-highlight]:hover .bar, .row[data-highlight]:focus-visible .bar { background: var(--chart-highlight-hover); }
 
 .value {
   position: absolute;

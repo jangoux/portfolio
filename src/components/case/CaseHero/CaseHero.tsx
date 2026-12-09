@@ -14,7 +14,7 @@ export interface CaseHeroMetric {
 export interface CaseHeroProps {
   title: string
   summary?: string
-  /** O case abre pelo resultado: o primeiro número ganha o maior destaque. */
+  /** Logo abaixo do título e do resumo: o primeiro número ganha o maior destaque. */
   metrics?: readonly CaseHeroMetric[]
   /** Rótulo acessível da lista de métricas. */
   metricsLabel?: string
@@ -26,16 +26,6 @@ export interface CaseHeroProps {
 export function CaseHero({ title, summary, metrics = [], metricsLabel, meta }: CaseHeroProps) {
   return (
     <header className={styles.hero}>
-      {metrics.length > 0 && (
-        <ul role="list" className={styles.metrics} aria-label={metricsLabel}>
-          {metrics.map((m) => (
-            <li key={m.label} className={styles.metric}>
-              <span className={styles.metricValue}>{m.value}</span>
-              <span className={styles.metricLabel}>{m.label}</span>
-            </li>
-          ))}
-        </ul>
-      )}
       <div className={styles.intro}>
         <h1 className={styles.title}>{title}</h1>
         {summary && <p className={styles.summary}>{summary}</p>}
@@ -51,6 +41,16 @@ export function CaseHero({ title, summary, metrics = [], metricsLabel, meta }: C
             </div>
           ))}
         </dl>
+      )}
+      {metrics.length > 0 && (
+        <ul role="list" className={styles.metrics} aria-label={metricsLabel}>
+          {metrics.map((m) => (
+            <li key={m.label} className={styles.metric}>
+              <span className={styles.metricValue}>{m.value}</span>
+              <span className={styles.metricLabel}>{m.label}</span>
+            </li>
+          ))}
+        </ul>
       )}
     </header>
   )

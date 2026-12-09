@@ -51,9 +51,9 @@
   display: grid;
   grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
   gap: var(--space-stack-md);
-  margin: 0 0 var(--space-stack-lg);
-  padding-bottom: var(--space-stack-lg);
-  border-bottom: var(--divider-strong);
+  margin: 0;
+  padding-top: var(--space-stack-lg);
+  border-top: var(--divider-strong);
 }
 
 .metric {
