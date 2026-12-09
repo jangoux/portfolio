@@ -7,14 +7,20 @@
   display: grid;
   padding: clamp(24px, 4vw, 56px);
   padding-bottom: clamp(40px, 6vw, 80px);
-  border-radius: var(--radius-block);
+  border-radius: var(--screen-stack-radius);
   background: var(--screen-stack-backdrop);
 }
 
 .switch {
   grid-area: 1 / 1;
-  justify-self: center;
-  margin-bottom: var(--space-stack-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+  gap: var(--space-stack-sm);
+  margin-bottom: var(--space-stack-sm);
 }
 
 .screen {
@@ -148,17 +154,19 @@
 
 .hint {
   display: flex;
-  align-items: flex-end;
+  flex-direction: row-reverse;
+  align-items: flex-start;
   gap: 4px;
-  margin-top: var(--space-stack-sm);
-  padding-left: 8%;
+  margin: 0;
   font-size: var(--case-text-sm-size);
   font-weight: var(--font-weight-semibold);
   color: var(--screen-stack-hint);
 }
 
 .doodle {
-  width: 90px;
+  width: 64px;
+  margin-bottom: -48px;
+  scale: 1 -1;
   height: auto;
   overflow: visible;
 }
@@ -203,5 +211,5 @@
 
 @media (max-width: 900px) {
   .screen { width: 88%; }
-  .hint { margin-top: var(--space-stack-sm); padding-left: 0; }
+  .doodle { display: none; }
 }

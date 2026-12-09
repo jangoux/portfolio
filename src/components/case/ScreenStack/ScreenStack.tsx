@@ -56,6 +56,20 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
     <figure ref={root} className={styles.root} data-wide data-shown={show || undefined}>
       <div className={styles.stack}>
         <div className={styles.switch}>
+          <p className={styles.hint}>
+            <svg className={styles.doodle} viewBox="0 0 130 160" fill="none" aria-hidden="true">
+              <defs>
+                <mask id={maskId} maskUnits="userSpaceOnUse" x="-10" y="-10" width="150" height="180">
+                  <path d={DOODLE} pathLength={1} className={styles.reveal} />
+                </mask>
+              </defs>
+              <g mask={`url(#${maskId})`}>
+                <path d={DOODLE} className={styles.line} />
+              </g>
+              <path d={HEAD} className={styles.head} />
+            </svg>
+            <span>{hint}</span>
+          </p>
           <SegmentedControl
             label={switchLabel}
             value={front}
@@ -124,20 +138,6 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
         })}
       </div>
 
-      <figcaption className={styles.hint}>
-        <svg className={styles.doodle} viewBox="0 0 130 160" fill="none" aria-hidden="true">
-          <defs>
-            <mask id={maskId} maskUnits="userSpaceOnUse" x="-10" y="-10" width="150" height="180">
-              <path d={DOODLE} pathLength={1} className={styles.reveal} />
-            </mask>
-          </defs>
-          <g mask={`url(#${maskId})`}>
-            <path d={DOODLE} className={styles.line} />
-          </g>
-          <path d={HEAD} className={styles.head} />
-        </svg>
-        <span>{hint}</span>
-      </figcaption>
 
     </figure>
   )
