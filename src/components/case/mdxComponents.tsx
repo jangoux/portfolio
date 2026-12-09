@@ -1,13 +1,36 @@
 import type { MDXComponents } from 'mdx/types'
+import { Children, isValidElement, type ReactNode } from 'react'
+import { BarChart } from './BarChart'
 import { Callout } from './Callout'
+import { sectionId } from './CaseTimeline'
 import { Figure } from './Figure'
+import { LineChart } from './LineChart'
 import { Quote } from './Quote'
+import { Stat } from './Stat'
+
+/** Texto puro de um título do MDX, para gerar a âncora. */
+function textOf(node: ReactNode): string {
+  return Children.toArray(node)
+    .map((c) =>
+      typeof c === 'string' || typeof c === 'number'
+        ? String(c)
+        : isValidElement<{ children?: ReactNode }>(c)
+          ? textOf(c.props.children)
+          : '',
+    )
+    .join('')
+}
 
 /** Componentes disponíveis dentro dos MDX dos cases, sem precisar importar. */
 export const mdxComponents: MDXComponents = {
   Figure,
   Quote,
   Callout,
+  Stat,
+  BarChart,
+  LineChart,
+  h2: ({ children }) => <h2 id={sectionId(textOf(children))}>{children}</h2>,
+  h3: ({ children }) => <h3 id={sectionId(textOf(children))}>{children}</h3>,
   img: ({ src = '', alt = '' }) => <Figure src={src} alt={alt} />,
   a: ({ href = '', children }) => {
     const external = /^https?:/.test(href)

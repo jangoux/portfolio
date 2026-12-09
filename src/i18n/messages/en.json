@@ -109,7 +109,8 @@
       "tools": "Tools"
     },
     "notFound": "We couldn't find this case study.",
-    "metrics": "Key results"
+    "metrics": "Key results",
+    "timeline": "In this case"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Made in Belém, Brazil",

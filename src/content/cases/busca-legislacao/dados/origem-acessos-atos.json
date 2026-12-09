@@ -5,9 +5,35 @@
   "unidade": "%",
   "nota": "Link direto reúne favoritos do navegador, atalhos e links colados. Outros caminhos somam categorias, Teams, portal da SEFA e outros sites.",
   "itens": [
-    { "id": "link", "nome": "Link direto", "valor": 30.3, "destaque": false },
-    { "id": "destaques", "nome": "Destaques da home", "valor": 29.2, "destaque": true },
-    { "id": "busca", "nome": "Busca", "valor": 28.7, "destaque": false },
-    { "id": "outros", "nome": "Outros caminhos", "valor": 11.7, "destaque": false }
-  ]
+    {
+      "id": "link",
+      "nome": "Link direto",
+      "valor": 30.3,
+      "destaque": false,
+      "detalhe": "Favoritos do navegador, atalhos e links colados: quem já sabe exatamente qual ato quer."
+    },
+    {
+      "id": "destaques",
+      "nome": "Destaques da home",
+      "valor": 29.2,
+      "destaque": true,
+      "detalhe": "Só 1,1 ponto atrás do link direto, sem digitar nada. Entre os externos, sobe para 34%."
+    },
+    {
+      "id": "busca",
+      "nome": "Busca",
+      "valor": 28.7,
+      "destaque": false,
+      "detalhe": "Já não é a principal porta: os destaques passaram a busca em 0,5 ponto."
+    },
+    {
+      "id": "outros",
+      "nome": "Outros caminhos",
+      "valor": 11.7,
+      "destaque": false,
+      "detalhe": "Categorias, Teams, portal da SEFA e outros sites somados."
+    }
+  ],
+  "total": 14322,
+  "totalRotulo": "acessos a atos"
 }

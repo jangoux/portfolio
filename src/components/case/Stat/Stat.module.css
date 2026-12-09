@@ -1,0 +1,19 @@
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chart-gap-xs);
+  padding-top: var(--space-stack-sm);
+  border-top: var(--divider-strong);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: calc(var(--text-display-number-size) * 0.6);
+  line-height: var(--text-display-line);
+}
+
+.label {
+  max-width: 22ch;
+  font-size: var(--case-card-text-size);
+  color: var(--color-text-muted);
+}

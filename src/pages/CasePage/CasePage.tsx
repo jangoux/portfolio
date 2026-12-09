@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 import { CaseBody } from '../../components/case/CaseBody'
 import { CaseHero, type CaseMetaItem } from '../../components/case/CaseHero'
+import { CaseTimeline, type TimelineMilestone } from '../../components/case/CaseTimeline'
 import { Callout } from '../../components/case/Callout'
 import { mdxComponents } from '../../components/case/mdxComponents'
 import { PageLayout } from '../../components/layout/PageLayout'
@@ -14,7 +15,14 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useLocale } from '../../hooks/useLocale'
 import styles from './CasePage.module.css'
 
-function CaseArticle({ source }: { source: CaseSource }) {
+/** Timeline de cada case, quando existir: `cases/<slug>/dados/timeline.json`. */
+const timelines = import.meta.glob<{ marcos: TimelineMilestone[] }>('../../content/cases/*/dados/timeline.json', {
+  eager: true,
+  import: 'default',
+})
+const timelineFor = (slug: string) => timelines[`../../content/cases/${slug}/dados/timeline.json`]?.marcos
+
+function CaseArticle({ source, slug }: { source: CaseSource; slug: string }) {
   const { t } = useTranslation()
   const { locale, locales } = useLocale()
   const { default: Content, frontmatter: fm } = use(source.module)
@@ -30,6 +38,7 @@ function CaseArticle({ source }: { source: CaseSource }) {
     ] as const
   ).flatMap(([key, value]) => (value ? [{ label: t(`case.meta.${key}`), value }] : []))
 
+  const milestones = timelineFor(slug)
   const language = locales.find((l) => l.code === locale)?.label
 
   return (
@@ -46,13 +55,20 @@ function CaseArticle({ source }: { source: CaseSource }) {
         metricsLabel={t('case.metrics')}
         meta={meta}
       />
-      <Container width="narrow">
-        <CaseBody>
-          <MDXProvider components={mdxComponents}>
-            <Content />
-          </MDXProvider>
-        </CaseBody>
-      </Container>
+      <div className={styles.layout} data-timeline={milestones ? true : undefined}>
+        {milestones && (
+          <div className={styles.timeline}>
+            <CaseTimeline milestones={milestones} label={t('case.timeline')} containerId="case-body" />
+          </div>
+        )}
+        <div id="case-body" className={styles.body}>
+          <CaseBody>
+            <MDXProvider components={mdxComponents}>
+              <Content />
+            </MDXProvider>
+          </CaseBody>
+        </div>
+      </div>
     </article>
   )
 }
@@ -73,7 +89,7 @@ export function CasePage() {
         </div>
         {source ? (
           <Suspense fallback={null}>
-            <CaseArticle source={source} />
+            <CaseArticle source={source} slug={slug} />
           </Suspense>
         ) : (
           <p className={styles.missing}>{t('case.notFound')}</p>

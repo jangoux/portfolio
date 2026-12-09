@@ -109,7 +109,8 @@
       "tools": "Herramientas"
     },
     "notFound": "No encontramos este caso.",
-    "metrics": "Resultados destacados"
+    "metrics": "Resultados destacados",
+    "timeline": "En este caso"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Hecho en Belém, Brasil",

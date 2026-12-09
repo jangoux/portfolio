@@ -109,7 +109,8 @@
       "tools": "Outils"
     },
     "notFound": "Nous n’avons pas trouvé ce projet.",
-    "metrics": "Résultats clés"
+    "metrics": "Résultats clés",
+    "timeline": "Dans ce cas"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Fait à Belém, Brésil",

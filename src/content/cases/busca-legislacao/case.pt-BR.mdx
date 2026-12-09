@@ -24,15 +24,15 @@ import img01Modelo1MvpHome from './imagens/01-modelo1-mvp-home.jpg'
 import img02Modelo1MvpResultadosFiltrosLaterais from './imagens/02-modelo1-mvp-resultados-filtros-laterais.png'
 import img03Modelo2HomeFormularioPge from './imagens/03-modelo2-home-formulario-pge.png'
 import img05Modelo3ResultadosNovosCards from './imagens/05-modelo3-resultados-novos-cards.png'
-import imgGrafico02OrigemAcessosAtos from './imagens/grafico-02-origem-acessos-atos.png'
+import origemAcessos from './dados/origem-acessos-atos.json'
 import img04PropostaPopoverSubcategorias from './imagens/04-proposta-popover-subcategorias.png'
-import imgGrafico01VoltaAoSiteAntigo from './imagens/grafico-01-volta-ao-site-antigo.png'
+import voltaSiteAntigo from './dados/volta-ao-site-antigo.json'
 import img06CtrlfCaixaDeBusca from './imagens/06-ctrlf-caixa-de-busca.png'
 import img07CtrlfOcorrenciasDestacadas from './imagens/07-ctrlf-ocorrencias-destacadas.png'
 import img09CtrlfMultipaginaPagina4De43 from './imagens/09-ctrlf-multipagina-pagina-4-de-43.jpg'
 import img08FiltrosAplicadosEtiquetas from './imagens/08-filtros-aplicados-etiquetas.png'
 
-{/* Convertido de case-01-busca-legislacao/case.md. Os gráficos ainda são as imagens de referência; viram <Chart> a partir de dados/*.json numa próxima etapa. */}
+{/* Convertido de case-01-busca-legislacao/case.md. Gráficos desenhados de dados/*.json; os PNGs em imagens/ ficam só como referência. <Stat> vai para a margem direita, ao lado do parágrafo seguinte. */}
 
 
 
@@ -132,17 +132,17 @@ Se a busca ainda não levava as pessoas até os atos, a saída foi encurtar o ca
 
 #### Destaques
 
+<Stat value="29%" label="dos acessos aos atos chegam pelos destaques" />
+
 Reúnem na home os atos que a SEFA/PA precisa divulgar e os de amplo interesse público. Quem procura um desses atos não precisa buscar.
 
 O impacto na encontrabilidade foi direto: os destaques já levam quase tantos acessos aos atos quanto a própria busca. Entre os usuários externos, são a principal porta de entrada (34%).
 
-<Figure src={imgGrafico02OrigemAcessosAtos} alt="Gráfico: destaques já levam 29% dos acessos aos atos, quase o mesmo que a busca" />
-
-*Fonte: relatório PostHog de out–dez de 2026. Dados em `dados/origem-acessos-atos.json`.*
-
-Link direto reúne favoritos do navegador, atalhos e links colados. Outros caminhos somam categorias, Teams, portal da SEFA e outros sites.
+<BarChart data={origemAcessos} />
 
 #### Favoritos
+
+<Stat value="34%" label="dos usuários externos entram pelos destaques" />
 
 Os destaques atendem ao interesse geral, mas cada usuário tem os atos que consulta no dia a dia. Com os favoritos, cada pessoa monta os próprios destaques, com autonomia para decidir o que fica a um clique.
 
@@ -154,11 +154,11 @@ Os destaques atendem ao interesse geral, mas cada usuário tem os atos que consu
 
 ## Resultados
 
+<Stat value="−42%" label="volta ao site antigo entre usuários externos, de agosto a novembro" />
+
 Com destaques, favoritos e as mudanças nos filtros no ar, a volta ao site antigo cai mês a mês nos dois perfis desde agosto, quando começamos a medir.
 
-<Figure src={imgGrafico01VoltaAoSiteAntigo} alt="Gráfico: volta ao site antigo cai 30% entre servidores e 42% entre externos" />
-
-*Fonte: relatórios PostHog de ago–set e out–dez de 2026. Dados em `dados/volta-ao-site-antigo.json`.*
+<LineChart data={voltaSiteAntigo} />
 
 De agosto a novembro, a queda foi de cerca de 30% entre os servidores e de 42% entre os usuários externos. No mesmo período, o acervo chegou a cerca de 7.900 atos.
 

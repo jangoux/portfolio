@@ -69,3 +69,61 @@
   background: var(--color-surface);
   font-size: 0.9em;
 }
+
+/* Margem direita: o texto fica à esquerda e o <Stat> flutua na margem, ao lado do parágrafo seguinte.
+   Gráficos, figuras e tabelas ocupam texto + margem. */
+.body {
+  --aside-width: clamp(200px, 22vw, 300px);
+  --aside-gap: var(--space-stack-lg);
+  padding-right: calc(var(--aside-width) + var(--aside-gap));
+}
+
+.body > * {
+  max-width: 40em;
+}
+
+.body > [data-stat] {
+  float: right;
+  clear: right;
+  width: var(--aside-width);
+  margin-right: calc(-1 * (var(--aside-width) + var(--aside-gap)));
+}
+
+.body > h2,
+.body > figure,
+.body > table {
+  clear: both;
+}
+
+.body > figure,
+.body > table {
+  max-width: none;
+  margin-right: calc(-1 * (var(--aside-width) + var(--aside-gap)));
+}
+
+.body h2,
+.body h3 {
+  scroll-margin-top: var(--space-stack-lg);
+}
+
+.body figure[data-size='wide'] {
+  width: auto;
+  margin-inline: 0 calc(-1 * (var(--aside-width) + var(--aside-gap)));
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .body {
+    padding-right: 0;
+  }
+  .body > [data-stat] {
+    float: none;
+    width: auto;
+    margin-right: 0;
+  }
+  .body > figure,
+  .body > table,
+  .body figure[data-size='wide'] {
+    margin-right: 0;
+  }
+}

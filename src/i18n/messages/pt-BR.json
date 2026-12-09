@@ -109,7 +109,8 @@
       "tools": "Ferramentas"
     },
     "notFound": "Não encontramos esse case.",
-    "metrics": "Resultados em destaque"
+    "metrics": "Resultados em destaque",
+    "timeline": "Neste case"
   },
   "footer": {
     "rights": "© {{year}} Ivan Jangoux · Feito em Belém, PA",

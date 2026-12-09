@@ -6,3 +6,32 @@
   padding-block: var(--space-section);
   font-size: var(--text-body-lg-size);
 }
+
+/* Timeline (3 colunas) | corpo do case (9) */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-inline-gap);
+  padding-bottom: var(--space-section);
+}
+
+.body {
+  grid-column: 1 / -1;
+}
+
+.layout[data-timeline] .timeline {
+  grid-column: 1 / 4;
+}
+
+.layout[data-timeline] .body {
+  grid-column: 4 / 13;
+}
+
+@media (max-width: 900px) {
+  .layout[data-timeline] .timeline {
+    grid-column: 1 / -1;
+  }
+  .layout[data-timeline] .body {
+    grid-column: 1 / -1;
+  }
+}
