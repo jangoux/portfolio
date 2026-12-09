@@ -141,21 +141,30 @@
 }
 
 .tag {
-  padding: 0.45em 0.9em;
+  padding: 0.4em 0.7em;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-control);
   font-size: var(--text-label-size);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--text-label-tracking);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1;
   color: var(--color-text-muted);
 }
 
-/* Título e tags na mesma linha; as tags quebram para baixo se faltar espaço */
+/* Título e tags sempre na mesma linha, nos dois cards; se faltar espaço,
+   as tags quebram dentro da própria coluna, ainda ao lado do título */
 .heading {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: var(--space-stack-sm) var(--space-stack-md);
+  gap: var(--space-stack-md);
+}
+
+.heading .title {
+  flex-shrink: 0;
+}
+
+.heading .tags {
+  gap: calc(var(--space-stack-sm) / 2);
 }
