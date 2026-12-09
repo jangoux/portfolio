@@ -31,9 +31,16 @@
       "aproximada": true
     },
     {
+      "id": "medicao",
+      "data": "Mai/2026",
+      "titulo": "Começamos a medir com o PostHog",
+      "secao": "O choque com a realidade",
+      "aproximada": true
+    },
+    {
       "id": "posthog-destaques",
       "data": "Mai/2026",
-      "titulo": "PostHog, destaques e favoritos",
+      "titulo": "Destaques e favoritos",
       "secao": "Encurtar o caminho até o ato",
       "aproximada": true
     },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { scrollToSection } from './scrollToSection'
 import { sectionId } from './sectionId'
 import styles from './CaseTimeline.module.css'
@@ -117,6 +117,24 @@ export function CaseTimeline({ milestones, label, containerId, nowLabel }: CaseT
     scrollToSection(id)
   }
 
+  // Mantém a seção aberta visível dentro da coluna, sem mexer na rolagem da página
+  const navRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const nav = navRef.current
+    const item = currentSection ? nav?.querySelector<HTMLElement>(`[data-section="${currentSection}"]`) : null
+    if (!nav || !item) return
+    const t = window.setTimeout(() => {
+      const top = item.offsetTop - nav.offsetTop
+      const bottom = top + item.offsetHeight
+      if (top < nav.scrollTop) nav.scrollTo({ top: top - 8, behavior: 'smooth' })
+      else if (bottom > nav.scrollTop + nav.clientHeight) nav.scrollTo({ top: bottom - nav.clientHeight + 8, behavior: 'smooth' })
+    }, 220)
+    return () => window.clearTimeout(t)
+  }, [currentSection])
+
+  // O ano só aparece quando muda em relação à seção de cima
+  const yearLabels = sections.map((s) => (s.milestones.length ? yearsOf(s.milestones, nowLabel) : ''))
+
   const pct = `${Math.round(progress * 100)}%`
   const openSection = sections.find((s) => s.id === currentSection)
   const activeMilestone =
@@ -124,20 +142,23 @@ export function CaseTimeline({ milestones, label, containerId, nowLabel }: CaseT
 
   return (
     <>
-      <nav className={styles.nav} aria-label={label}>
+      <nav ref={navRef} className={styles.nav} aria-label={label}>
         <p className={styles.heading}>{label}</p>
         <ol role="list" className={styles.list} style={{ '--fill': pct } as React.CSSProperties}>
-          {sections.map((s) => {
+          {sections.map((s, i) => {
             const open = s.id === currentSection
+            const year = yearLabels[i]
+            const prev = yearLabels.slice(0, i).filter(Boolean).pop()
+            const showYear = !!year && (year !== prev || open)
             return (
-              <li key={s.id} className={styles.section} data-current={open || undefined}>
+              <li key={s.id} className={styles.section} data-current={open || undefined} data-section={s.id}>
                 <a
                   href={`#${s.id}`}
                   onClick={go(s.id)}
                   aria-current={open ? 'location' : undefined}
                   className={styles.sectionLink}
                 >
-                  {s.milestones.length > 0 && <span className={styles.year}>{yearsOf(s.milestones, nowLabel)}</span>}
+                  {showYear && <span className={styles.year}>{year}</span>}
                   <span className={styles.label}>{s.label}</span>
                 </a>
                 {s.milestones.length > 0 && (

@@ -86,15 +86,15 @@
   letter-spacing: -0.01em;
 }
 
-/* Fora de foco: mesmo tamanho, menos peso visual */
+/* Fora de foco: mesmo tamanho, cinza médio (contraste AA), sem opacidade */
 .section:not([data-current]) .year,
 .section:not([data-current]) .label {
-  opacity: 0.35;
-  transition: opacity var(--motion-ui);
+  color: var(--color-text-muted);
+  transition: color var(--motion-ui);
 }
 .section:not([data-current]) .sectionLink:hover .year,
 .section:not([data-current]) .sectionLink:hover .label {
-  opacity: 0.8;
+  color: var(--color-text);
 }
 
 .section[data-current] .sectionLink { color: var(--color-text); }
@@ -158,11 +158,10 @@
   line-height: 1.3;
 }
 
-/* Marcos fora de foco também recuam */
-.milestone:not([data-active]) .date,
-.milestone:not([data-active]) .title {
-  opacity: 0.45;
-}
+/* Marcos fora de foco: só a data, para a lista não crescer demais */
+.milestone:not([data-active]) .title { display: none; }
+.milestone:not([data-active]) .date { color: var(--color-text-muted); }
+.milestone:not([data-active]) a:hover .title { display: block; }
 
 /* Barra do celular */
 .bar { display: none; }
