@@ -88,13 +88,30 @@ O discovery levou a uma estrutura de três níveis para os atos, a uma busca com
   />
 </DiscoverySteps>
 
-Desse backlog saíram duas apostas: resumos em linguagem simples gerados por IA e alertas de alteração por e-mail ou WhatsApp. Os alertas acabaram esquecidos no backlog; a IA virou o próximo passo.
+A partir do discovery, definimos não só o MVP, mas também várias ideias de funcionalidades como possíveis evoluções para o sistema. Entre elas:
 
-## Lançamento
+- resumos dos atos em linguagem simples, gerados por IA;
+- assinatura dos atos de interesse, com alertas de alteração por e-mail ou WhatsApp.
 
-O novo Busca Legislação entrou no ar em dezembro de 2024, com o site antigo ainda disponível em paralelo.
+Os alertas acabaram esquecidos no backlog; a IA virou o próximo passo.
 
-A aposta era que uma estrutura clara, filtros em árvore e categorias resolveriam a encontrabilidade.
+## MVP e lançamento
+
+O novo Busca Legislação entrou no ar em dezembro de 2024, com o site antigo ainda disponível em paralelo. Esta é a primeira versão, o MVP:
+
+<AnnotatedFigure
+  src={img02Modelo1MvpResultadosFiltrosLaterais}
+  alt="MVP do Busca Legislação: página de resultados com barra de busca única no topo, filtros na lateral esquerda e a lista de atos"
+  ratio={1440 / 1600}
+  notes={[
+    { x: 74.6, y: 30.6, label: "Barra única com “Buscar em” para escolher onde procurar" },
+    { x: 26.8, y: 47.5, label: "Filtros laterais no estilo de e-commerce: período, categoria e situação" },
+    { x: 63.8, y: 74.4, label: "Situação do ato direto no resultado" },
+    { x: 75.6, y: 97.4, label: "Paginação com 5 resultados por página" },
+  ]}
+/>
+
+A aposta era que uma estrutura clara, filtros em árvore e categorias resolveriam a encontrabilidade. Com o discovery feito, o time estava confiante de que a aceitação viria.
 
 Os primeiros meses de 2025 foram de estabilização: correção de bugs técnicos, ordenação dos atos por relevância conforme as regras de negócio e ajustes de responsividade.
 
@@ -141,7 +158,6 @@ A busca mudou três vezes em dois anos. Cada modelo respondeu a uma hipótese di
 
 <Figure src={img01Modelo1MvpHome} alt="Modelo 1: home do MVP, com barra única de busca e atalhos por tipo de ato" />
 
-<Figure src={img02Modelo1MvpResultadosFiltrosLaterais} alt="Modelo 1: resultados com filtros laterais no estilo de e-commerce" />
 
 **Jun–jul/2026 · Modelo 2: o formulário da PGE-PA**
 

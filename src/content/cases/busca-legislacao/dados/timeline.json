@@ -1,15 +1,76 @@
 {
   "nota": "Marcos para a timeline flutuante. 'secao' aponta para o título da seção em case.md que cada marco destaca durante o scroll. Datas aproximadas estão marcadas com aproximada: true.",
   "marcos": [
-    { "id": "discovery", "data": "Mai/2024", "titulo": "Início do discovery", "secao": "Discovery", "aproximada": false },
-    { "id": "lancamento", "data": "Dez/2024", "titulo": "Lançamento do MVP", "secao": "Lançamento", "aproximada": true, "observacao": "O portfólio atual indica jan/2025. Confirmar." },
-    { "id": "estabilizacao", "data": "Início de 2025", "titulo": "Estabilização: bugs, ordenação por relevância, responsividade", "secao": "Lançamento", "aproximada": true },
-    { "id": "problema-real", "data": "2025", "titulo": "O problema real aparece: \"não conseguem encontrar\"", "secao": "O choque com a realidade", "aproximada": true },
-    { "id": "posthog-destaques", "data": "Mai/2026", "titulo": "PostHog, destaques e favoritos", "secao": "Encurtar o caminho até o ato", "aproximada": true },
-    { "id": "modelo-2", "data": "Jun–jul/2026", "titulo": "Modelo 2: formulário da PGE-PA", "secao": "A busca passou por três modelos", "aproximada": true },
-    { "id": "estudo-1", "data": "Ago–set/2026", "titulo": "Primeiro estudo de comportamento", "secao": "O choque com a realidade", "aproximada": false },
-    { "id": "estudo-2", "data": "Out–dez/2026", "titulo": "Segundo estudo: queda de 30% e 42% na volta ao site antigo", "secao": "Resultados", "aproximada": false },
-    { "id": "modelo-3", "data": "Fim de 2026", "titulo": "Modelo 3: menu por tipo de ato", "secao": "A busca passou por três modelos", "aproximada": true },
-    { "id": "proximos", "data": "Em andamento", "titulo": "Ctrl+F nativo com 50 por página, gestão de destaques e IA", "secao": "Próximos passos", "aproximada": false }
+    {
+      "id": "discovery",
+      "data": "Mai/2024",
+      "titulo": "Início do discovery",
+      "secao": "Discovery",
+      "aproximada": false
+    },
+    {
+      "id": "lancamento",
+      "data": "Dez/2024",
+      "titulo": "Lançamento do MVP",
+      "secao": "MVP e lançamento",
+      "aproximada": true,
+      "observacao": "O portfólio atual indica jan/2025. Confirmar."
+    },
+    {
+      "id": "estabilizacao",
+      "data": "Início de 2025",
+      "titulo": "Estabilização: bugs, ordenação por relevância, responsividade",
+      "secao": "MVP e lançamento",
+      "aproximada": true
+    },
+    {
+      "id": "problema-real",
+      "data": "2025",
+      "titulo": "O problema real aparece: \"não conseguem encontrar\"",
+      "secao": "O choque com a realidade",
+      "aproximada": true
+    },
+    {
+      "id": "posthog-destaques",
+      "data": "Mai/2026",
+      "titulo": "PostHog, destaques e favoritos",
+      "secao": "Encurtar o caminho até o ato",
+      "aproximada": true
+    },
+    {
+      "id": "modelo-2",
+      "data": "Jun–jul/2026",
+      "titulo": "Modelo 2: formulário da PGE-PA",
+      "secao": "A busca passou por três modelos",
+      "aproximada": true
+    },
+    {
+      "id": "estudo-1",
+      "data": "Ago–set/2026",
+      "titulo": "Primeiro estudo de comportamento",
+      "secao": "O choque com a realidade",
+      "aproximada": false
+    },
+    {
+      "id": "estudo-2",
+      "data": "Out–dez/2026",
+      "titulo": "Segundo estudo: queda de 30% e 42% na volta ao site antigo",
+      "secao": "Resultados",
+      "aproximada": false
+    },
+    {
+      "id": "modelo-3",
+      "data": "Fim de 2026",
+      "titulo": "Modelo 3: menu por tipo de ato",
+      "secao": "A busca passou por três modelos",
+      "aproximada": true
+    },
+    {
+      "id": "proximos",
+      "data": "Em andamento",
+      "titulo": "Ctrl+F nativo com 50 por página, gestão de destaques e IA",
+      "secao": "Próximos passos",
+      "aproximada": false
+    }
   ]
 }

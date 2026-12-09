@@ -255,6 +255,7 @@
   --timeline-year-size: 44px;  /* ano da seção (League Gothic) */
   --timeline-date-size: 26px;  /* data do marco */
   --case-timeline-max-width: 280px;  /* coluna da timeline no case */
+  --annotation-dot-size: 26px;  /* ponto numerado nos prints com setas */
 
   /* Discovery fixo: etapas à esquerda, cards rolando à direita */
   --discovery-sticky-top: var(--primitive-space-24);
