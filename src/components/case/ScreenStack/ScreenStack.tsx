@@ -112,9 +112,9 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
                         aria-expanded={open === j}
                         aria-label={p.label}
                         onClick={() => setOpen(open === j ? null : j)}
-                        onMouseEnter={() => setOpen(j)}
-                        onMouseLeave={() => setOpen(null)}
-                        onFocus={() => setOpen(j)}
+                        onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(j)}
+                        onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(null)}
+                        onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(j)}
                         onBlur={() => setOpen(null)}
                       >
                         {j + 1}
@@ -140,7 +140,12 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
         })}
       </div>
 
-
+      {/* Celular: o texto da bolinha aparece aqui embaixo, sem sair da tela */}
+      {open !== null && screens[front].spots[open] && (
+        <p className={styles.caption} aria-hidden="true">
+          <span>{open + 1}</span> {screens[front].spots[open].label}
+        </p>
+      )}
     </figure>
   )
 }

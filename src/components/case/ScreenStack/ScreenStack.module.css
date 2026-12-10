@@ -210,7 +210,28 @@
   .root[data-shown] .head { transition: none; }
 }
 
+.caption { display: none; }
+
 @media (max-width: 900px) {
   .screen { width: 88%; }
+  .tip { display: none; }
+  .caption {
+    display: flex;
+    gap: var(--space-stack-sm);
+    align-items: baseline;
+    margin: var(--space-stack-sm) 0 0;
+    padding: 12px 16px;
+    border: 3px solid var(--screen-stack-tip-border);
+    border-radius: 18px;
+    background: var(--screen-stack-tip-bg);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--case-text-sm-size);
+    line-height: 1.25;
+  }
+  .caption span {
+    font-family: var(--font-display);
+    font-size: 1.4em;
+    color: var(--screen-stack-dot-fg);
+  }
   .doodle { display: none; }
 }
