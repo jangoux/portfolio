@@ -235,6 +235,15 @@
   line-height: 1.55;
   color: var(--color-text);
 }
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.bullets li { margin: 0; }
 
 /* Painel do MVP: os campos direto na página, sem o bloco azul-claro dos modelos seguintes */
 .panel {

@@ -102,7 +102,13 @@ export function SearchRoadmap({ data, busca, hint, label }: SearchRoadmapProps) 
               </div>
               <div className={styles.storyItem}>
                 <dt className={styles.storyLabel}>{rotulos.fizemos}</dt>
-                <dd className={styles.storyText}>{etapa.fizemos}</dd>
+                <dd className={styles.storyText}>
+                  <ul className={styles.bullets}>
+                    {etapa.fizemos.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
               <div className={styles.storyItem}>
                 <dt className={styles.storyLabel}>{rotulos.impacto}</dt>

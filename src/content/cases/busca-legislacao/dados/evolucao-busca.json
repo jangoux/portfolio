@@ -27,7 +27,11 @@
       ],
       "modelo": "mvp",
       "problema": "O site antigo era uma página longa, em que a busca de verdade era o Ctrl+F do navegador.",
-      "fizemos": "Uma barra de busca única com um seletor de onde buscar (epígrafe, ementa ou texto do ato) e filtros em árvore na lateral dos resultados, como num e-commerce.",
+      "fizemos": [
+        "Barra de busca única",
+        "Seletor de onde buscar: epígrafe, ementa ou texto",
+        "Filtros em árvore ao lado dos resultados"
+      ],
       "impacto": "Os usuários mais pesados não adotaram: “Não conseguimos mais encontrar os atos.” “Não sabemos usar a busca.”",
       "abas": [
         "Legislação",
@@ -40,7 +44,11 @@
       "titulo": "O formulário da PGE-PA",
       "modelo": "2",
       "problema": "Para a área de negócio, a falha era de interface: os usuários estariam acostumados a buscas com campos separados, como a da PGE-PA.",
-      "fizemos": "Os filtros laterais saíram. Um formulário com tipo, número, ano, ementa e texto passou a fazer busca e filtro ao mesmo tempo, com uma busca avançada recolhida.",
+      "fizemos": [
+        "Saem os filtros laterais",
+        "Formulário com tipo, número, ano, ementa e texto",
+        "Busca avançada recolhida"
+      ],
       "impacto": "Só 9% dos cliques iam para a busca avançada. Já “Nº do Ato” e “Ano” eram muito usados: muita gente chega sabendo qual norma procura."
     },
     {
@@ -49,7 +57,12 @@
       "titulo": "Menu por tipo de ato",
       "modelo": "3",
       "problema": "A busca avançada quase não era usada, e categoria e subcategoria pediam dois passos para chegar ao tipo de ato.",
-      "fizemos": "Um menu por tipo de ato no lugar de categoria e subcategoria, Nº e Ano agrupados no começo e os filtros de situação e período sempre à vista. Também trocamos termos de jurista por palavras do dia a dia: “Epígrafe” virou “Título”, e “Categoria / Subcategoria” virou “Tipo de ato”.",
+      "fizemos": [
+        "Menu por tipo de ato no lugar de categoria e subcategoria",
+        "Nº e Ano juntos, logo no começo",
+        "Situação e período sempre à vista",
+        "“Epígrafe” vira “Título”; “Categoria” vira “Tipo de ato”"
+      ],
       "impacto": "Recém-lançado, ainda sem dados."
     }
   ],
