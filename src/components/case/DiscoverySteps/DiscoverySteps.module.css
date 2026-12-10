@@ -187,7 +187,7 @@
   .stat { gap: var(--space-stack-sm); }
   .statLabel { max-width: none; }
   /* fita do post-it não encosta no título da seção */
-  .root { padding-top: var(--space-stack-lg); }
+  .root { padding-top: var(--space-stack-md); }
 }
 
 /* ── Pilha de post-its no celular ───────── */
