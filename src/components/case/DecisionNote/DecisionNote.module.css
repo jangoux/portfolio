@@ -4,7 +4,7 @@
   flex-direction: column;
   gap: var(--space-stack-sm);
   margin-block: var(--space-stack-md);
-  padding: var(--space-stack-md);
+  padding: var(--space-stack-sm) var(--space-stack-md);
   border: var(--divider-strong);
   background: var(--callout-beige-bg);
   border-radius: var(--radius-block);
@@ -23,6 +23,23 @@
   color: var(--color-text-muted);
 }
 .summary > * { margin: 0; }
+
+/* Abre a modal, mas com cara de link do texto */
+.more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--decision-link);
+  font: inherit;
+  font-size: var(--case-text-sm-size);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.more:hover { text-decoration-thickness: 2px; }
 
 /* ── Modal ─────────────────────────────── */
 .dialog {

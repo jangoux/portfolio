@@ -22,11 +22,9 @@ export function DecisionNote({ title, summary, action, children }: DecisionNoteP
     <aside className={styles.card}>
       <p className={styles.title}>{title}</p>
       <div className={styles.summary}>{summary}</div>
-      <div>
-        <Button variant="secondary" onClick={() => dialog.current?.showModal()} arrow>
-          {action}
-        </Button>
-      </div>
+      <button type="button" className={styles.more} onClick={() => dialog.current?.showModal()}>
+        {action} <span aria-hidden="true">→</span>
+      </button>
 
       <dialog
         ref={dialog}

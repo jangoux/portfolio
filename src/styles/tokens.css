@@ -278,6 +278,7 @@
   --screen-stack-tip-bg: var(--primitive-white);
   --screen-stack-doodle: var(--primitive-sky-500);
   --screen-stack-hint: var(--primitive-busca-blue-700);
+  --decision-link: var(--primitive-busca-blue-700);
 
   /* Bilhetes colados (case/StickyQuotes) */
   --sticky-tape-sheen: var(--primitive-white);

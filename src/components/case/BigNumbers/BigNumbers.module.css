@@ -91,3 +91,8 @@
   border-left-width: 3px;
   rotate: 45deg;
 }
+
+@media (max-width: 900px) {
+  .grid { gap: 8px; }
+  .grid > .card { margin: 0; }
+}
