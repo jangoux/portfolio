@@ -194,7 +194,24 @@
   font-size: 14px;
 }
 .field input::placeholder { color: var(--busca-muted); }
-.field select { cursor: pointer; }
+.field select {
+  cursor: pointer;
+  appearance: none;
+  padding-right: 36px;
+}
+/* chevron próprio no lugar da seta nativa (que muda de sistema pra sistema) */
+.field[data-select]::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  translate: 0 -50%;
+  background: var(--busca-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
 .field:focus-within {
   outline: 2px solid var(--busca-primary);
   outline-offset: -1px;
