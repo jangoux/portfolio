@@ -2,7 +2,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-stack-sm);
+  gap: 6px;
   margin-block: var(--space-stack-md);
   padding: var(--space-stack-sm) var(--space-stack-md);
   border: var(--divider-strong);
@@ -23,6 +23,7 @@
   color: var(--color-text-muted);
 }
 .summary > * { margin: 0; }
+.more { margin-top: 4px; }
 
 /* Abre a modal, mas com cara de link do texto */
 .more {
