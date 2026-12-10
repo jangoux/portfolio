@@ -4,6 +4,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
 import { Icon } from './Icon'
 import { Results } from './Results'
+import { ResultsSkeleton, SearchButton } from './Loading'
 import { OldSiteLink } from './OldSiteLink'
 import { applyFilters, emptyFilters, type Filters } from './types'
 import type { BuscaModeloProps } from './BuscaModelo3'
@@ -26,9 +27,14 @@ export function BuscaModelo2({ data, searchOnly = false }: BuscaModeloProps) {
   const [advanced, setAdvanced] = useState(false)
   const [tab, setTab] = useState(1)
   const set = (k: keyof Filters) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }))
+  // Busca "de mentira" com um respiro: spinner no botão e esqueleto nos resultados
+  const [loading, setLoading] = useState(false)
   const search = (f: Filters) => {
     setDraft(f)
     setApplied(f)
+    if (reduced) return
+    setLoading(true)
+    window.setTimeout(() => setLoading(false), 650)
   }
 
   const destaques = data.destaques.map((id) => atos.find((a) => a.id === id)).filter((a) => !!a)
@@ -142,9 +148,7 @@ export function BuscaModelo2({ data, searchOnly = false }: BuscaModeloProps) {
             >
               {ui.limpar}
             </button>
-            <button type="submit" className={styles.submit}>
-              <Icon name="search" size={16} /> {ui.buscar}
-            </button>
+            <SearchButton label={ui.buscar} loading={loading} />
           </div>
         </div>
       </form>
@@ -159,7 +163,7 @@ export function BuscaModelo2({ data, searchOnly = false }: BuscaModeloProps) {
             transition={{ duration: 0.2, ease: ease.enter }}
           >
             <div className={styles.divider} />
-            <Results data={data} list={applyFilters(atos, applied)} />
+            {loading ? <ResultsSkeleton /> : <Results data={data} list={applyFilters(atos, applied)} />}
           </motion.div>
         ) : (
           <motion.div

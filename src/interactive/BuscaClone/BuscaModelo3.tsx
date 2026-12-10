@@ -4,6 +4,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
 import { Icon } from './Icon'
 import { Results } from './Results'
+import { ResultsSkeleton, SearchButton } from './Loading'
 import { TipoAtoMenu } from './TipoAtoMenu'
 import { OldSiteLink } from './OldSiteLink'
 import { applyFilters, emptyFilters, type BuscaClone, type Filters } from './types'
@@ -27,9 +28,14 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
   const [tab, setTab] = useState(0)
   const [more, setMore] = useState<string[]>([])
   const set = (k: keyof Filters) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }))
+  // Busca "de mentira" com um respiro: spinner no botão e esqueleto nos resultados
+  const [loading, setLoading] = useState(false)
   const search = (f: Filters) => {
     setDraft(f)
     setApplied(f)
+    if (reduced) return
+    setLoading(true)
+    window.setTimeout(() => setLoading(false), 650)
   }
   const fade = {
     initial: reduced ? false : { opacity: 0, y: 8 },
@@ -124,9 +130,7 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
             >
               {ui.limpar}
             </button>
-            <button type="submit" className={styles.submit}>
-              <Icon name="search" size={16} /> {ui.buscar}
-            </button>
+            <SearchButton label={ui.buscar} loading={loading} />
           </div>
         </div>
       </form>
@@ -135,7 +139,7 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
         {applied ? (
           <motion.div key="results" {...fade}>
             <div className={styles.divider} />
-            <Results data={data} list={applyFilters(atos, applied)} />
+            {loading ? <ResultsSkeleton /> : <Results data={data} list={applyFilters(atos, applied)} />}
           </motion.div>
         ) : (
           <motion.div key="home" className={searchOnly ? styles.outOfFocus : undefined} inert={searchOnly} aria-hidden={searchOnly || undefined} {...fade}>

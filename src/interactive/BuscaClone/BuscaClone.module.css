@@ -802,3 +802,39 @@
 /* vence as regras de lista do corpo do case, que zeravam o padding do card */
 .cards { padding: 0 !important; margin-left: 0 !important; list-style: none; }
 .cards > .card { margin: 0; padding: 10px 12px 12px; }
+
+/* ── Carregando ─────────────────────────── */
+.submit:disabled {
+  background: var(--busca-border);
+  color: var(--busca-muted);
+  cursor: progress;
+  filter: none;
+}
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: buscaSpin 0.7s linear infinite;
+}
+@keyframes buscaSpin { to { rotate: 360deg; } }
+
+.skelLine,
+.skelBlock {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--busca-chip-soft) 25%, var(--busca-bg) 50%, var(--busca-chip-soft) 75%);
+  background-size: 300% 100%;
+  animation: buscaShimmer 1s ease-in-out infinite;
+}
+.skelBlock { height: 48px; margin-top: 6px; }
+.results > .skelLine { margin-bottom: 12px; }
+@keyframes buscaShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .skelLine,
+  .skelBlock { animation: none; }
+}
