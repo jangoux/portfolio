@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { Icon } from './Icon'
 import styles from './BuscaClone.module.css'
 
 /** "Acessar site antigo": não leva a lugar nenhum, só mostra um balão triste por uns segundos. */
@@ -18,7 +17,7 @@ export function OldSiteLink({ ui }: { ui: Record<string, string> }) {
   return (
     <span className={styles.oldSiteWrap}>
       <button type="button" className={styles.oldSite} onClick={sulk}>
-        {ui.siteAntigo} <Icon name="external" size={14} />
+        {ui.siteAntigo}
       </button>
       <AnimatePresence>
         {sad && (
