@@ -75,3 +75,9 @@ a:hover {
 [tabindex='-1']:focus {
   outline: none;
 }
+
+/* Nada de rolagem lateral: post-its girados e animações de entrada podem passar da borda. clip não cria contexto de rolagem, então o sticky continua funcionando. */
+html,
+body {
+  overflow-x: clip;
+}

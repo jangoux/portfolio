@@ -195,17 +195,23 @@
   display: grid;
   gap: 0;
   padding-bottom: 0;
+  /* espaço pros cards de trás, que espiam à direita, não estourarem a tela */
+  padding-right: 12px;
   touch-action: pan-y;
 }
 .cards[data-deck] .card {
   grid-area: 1 / 1;
   transition: translate 260ms ease, rotate 260ms ease;
-  translate: calc(var(--pos) * 6px) calc(var(--pos) * 8px);
-  rotate: calc(var(--pos) * 2.5deg - 0.6deg);
+  translate: calc(var(--pos) * 4px) calc(var(--pos) * 8px);
+  rotate: -0.6deg;
   user-select: none;
   touch-action: pan-y;
 }
 .cards[data-deck] .card[data-pos='0'] { cursor: grab; }
+/* inclinações pequenas e alternadas: num card alto, ângulo grande joga o canto pra fora da tela */
+.cards[data-deck] .card[data-pos='1'] { rotate: 1.4deg; }
+.cards[data-deck] .card[data-pos='2'] { rotate: -1.6deg; }
+.cards[data-deck] .card[data-pos='3'] { rotate: 1deg; }
 /* a pilha tem a altura do maior card: conteúdo sobe e o rabisco preenche o fim */
 .cards[data-deck] .card { justify-content: flex-start; }
 /* rabisco vertical ocupa só a sobra; se a sobra for pequena, some */

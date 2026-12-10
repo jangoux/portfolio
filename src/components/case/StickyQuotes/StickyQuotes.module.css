@@ -72,11 +72,11 @@
 }
 
 @media (max-width: 900px) {
-  .root { margin-block: var(--space-stack-md); translate: none; }
-  .board { grid-template-columns: 1fr; gap: 12px; padding-right: 0; }
+  .root { margin-block: var(--space-stack-md); padding-top: var(--space-stack-md); translate: none; }
+  .board { grid-template-columns: 1fr; gap: 12px; padding-right: 10px; }
   .note:nth-child(even) { margin-top: 0; }
   /* post-its se sobrepõem: menos altura e cada um sobe sobre o anterior */
   .note { min-height: 104px; }
   .note + .note { margin-top: -28px; }
-  .note:nth-child(even) { margin-left: 18px; margin-right: -6px; }
+  .note:nth-child(even) { margin-left: 14px; }
 }

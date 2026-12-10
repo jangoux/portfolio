@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { motion, useInView } from 'motion/react'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
@@ -27,6 +28,8 @@ export interface ScreenStackProps {
   screens: readonly StackScreen[]
   /** Dica manuscrita ao lado do rabisco. */
   hint: string
+  /** Dica no celular, onde não há mouse. */
+  touchHint?: string
   /** Nome do seletor de telas, para leitores de tela. */
   switchLabel?: string
 }
@@ -39,7 +42,7 @@ const HEAD = 'M104 14 L116 6 L119 21'
  * Prints empilhados: a tela da frente mostra bolinhas nas features (o texto aparece
  * no hover, no foco ou no toque); a de trás espia ao lado e vem para frente no clique.
  */
-export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: ScreenStackProps) {
+export function ScreenStack({ screens, hint, touchHint, switchLabel = 'Escolher a tela' }: ScreenStackProps) {
   const root = useRef<HTMLElement>(null)
   const inView = useInView(root, { once: true, margin: inViewMargin })
   const reduced = useReducedMotion()
@@ -78,7 +81,8 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
               </g>
               <path d={HEAD} className={styles.head} />
             </svg>
-            <span>{hint}</span>
+            <span className={touchHint ? styles.mouseOnly : undefined}>{hint}</span>
+            {touchHint && <span className={styles.touchOnly}>{touchHint}</span>}
           </p>
           <SegmentedControl
             label={switchLabel}
@@ -151,7 +155,7 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
       </div>
 
       {/* Celular: a bolinha abre uma modal com o detalhe ampliado */}
-      {open !== null && screens[front].spots[open] && (
+      {open !== null && screens[front].spots[open] && createPortal(
         <div className={styles.modal} onClick={() => setOpen(null)}>
           <div
             className={styles.sheet}
@@ -160,13 +164,26 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
             aria-label={screens[front].spots[open].label}
             onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className={styles.zoom}
-              style={{
-                backgroundImage: `url(${screens[front].src})`,
-                backgroundPosition: `${screens[front].spots[open].x}% ${screens[front].spots[open].y}%`,
-              }}
-            />
+            <div className={styles.zoom}>
+              <div
+                className={styles.zoomInner}
+                style={
+                  {
+                    '--x': screens[front].spots[open].x / 100,
+                    '--y': screens[front].spots[open].y / 100,
+                    '--r': screens[front].ratio,
+                  } as CSSProperties
+                }
+              >
+                <img src={screens[front].src} alt="" />
+                <span
+                  className={styles.zoomDot}
+                  style={{ left: `${screens[front].spots[open].x}%`, top: `${screens[front].spots[open].y}%` }}
+                >
+                  {open + 1}
+                </span>
+              </div>
+            </div>
             <p className={styles.sheetText}>
               <span>{open + 1}</span> {screens[front].spots[open].label}
             </p>
@@ -192,7 +209,8 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </figure>
   )
