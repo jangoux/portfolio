@@ -216,6 +216,11 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
                   </div>
                 ))}
               </dl>
+              {mobile && (
+                <svg className={styles.scribble} viewBox="0 0 160 40" aria-hidden="true">
+                  <path d="M4 26 C 18 6, 26 36, 40 18 S 62 4, 70 24 S 92 36, 102 16 S 124 6, 132 26 c 6 12, 18 4, 24 -6" />
+                </svg>
+              )}
             </article>
           )
         })}
