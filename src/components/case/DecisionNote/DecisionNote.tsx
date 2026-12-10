@@ -37,9 +37,11 @@ export function DecisionNote({ title, summary, action, children }: DecisionNoteP
         <div className={styles.sheet}>
           <p className={styles.dialogTitle}>{title}</p>
           <div className={styles.body}>{children}</div>
-          <form method="dialog" className={styles.foot}>
-            <Button variant="primary">{t('case.decisionNote.close')}</Button>
-          </form>
+          <div className={styles.foot}>
+            <Button variant="primary" onClick={() => dialog.current?.close()}>
+              {t('case.decisionNote.close')}
+            </Button>
+          </div>
         </div>
       </dialog>
     </aside>

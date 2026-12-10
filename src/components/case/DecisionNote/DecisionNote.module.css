@@ -1,11 +1,12 @@
-/* Bilhete de decisão: borda tracejada, sem fundo, pra não competir com o callout bege */
+/* Mesmo bege claro do callout */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-stack-sm);
   margin-block: var(--space-stack-md);
   padding: var(--space-stack-md);
-  border: 1.5px dashed var(--color-border-strong);
+  border: var(--divider-strong);
+  background: var(--callout-beige-bg);
   border-radius: var(--radius-block);
 }
 
