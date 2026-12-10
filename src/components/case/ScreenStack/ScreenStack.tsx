@@ -125,7 +125,7 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
                         onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(j)}
                         onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(null)}
                         onFocus={(e) => e.currentTarget.matches(':focus-visible') && setOpen(j)}
-                        onBlur={() => setOpen(null)}
+                        onBlur={(e) => e.currentTarget.matches(':focus-visible') && setOpen(null)}
                       >
                         {j + 1}
                       </button>
