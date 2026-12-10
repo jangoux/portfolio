@@ -166,6 +166,9 @@
     "timeline": "Dans cette étude de cas",
     "now": "Aujourd'hui",
     "discovery": {
+      "swipeHint": "Glissez pour voir les étapes de la discovery",
+      "prev": "Étape précédente",
+      "next": "Étape suivante",
       "goal": "Objectif",
       "done": "Ce que nous avons fait",
       "result": "Résultat"

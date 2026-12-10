@@ -167,6 +167,9 @@
     "timeline": "Neste caso",
     "now": "Hoje",
     "discovery": {
+      "swipeHint": "Arraste para ver as etapas do discovery",
+      "prev": "Etapa anterior",
+      "next": "Próxima etapa",
       "goal": "Objetivo",
       "done": "O que foi feito",
       "result": "Resultado"

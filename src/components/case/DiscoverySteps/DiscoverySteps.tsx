@@ -1,4 +1,4 @@
-import { Children, isValidElement, useEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react'
+import { Children, isValidElement, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactElement, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import styles from './DiscoverySteps.module.css'
 
@@ -39,6 +39,61 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
   )
   const cards = useRef<(HTMLElement | null)[]>([])
   const [active, setActive] = useState(0)
+
+  // Celular: pilha de post-its que se arrasta pros lados
+  const [mobile, setMobile] = useState(false)
+  const [top, setTop] = useState(0)
+  const [drag, setDrag] = useState(0)
+  const [flying, setFlying] = useState<{ i: number; dir: number } | null>(null)
+  const start = useRef<{ x: number; y: number; id: number; locked: boolean | null } | null>(null)
+  const n = steps.length
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 900px)')
+    const on = () => setMobile(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+
+  const shift = (dir: number) => {
+    if (flying || n < 2) return
+    if (dir > 0) {
+      // próximo: o de cima sai voando pra esquerda e vai pro fundo
+      setFlying({ i: top, dir: -1 })
+      window.setTimeout(() => {
+        setTop((t) => (t + 1) % n)
+        setFlying(null)
+      }, 260)
+    } else {
+      setTop((t) => (t - 1 + n) % n)
+    }
+  }
+
+  const onDown = (e: PointerEvent) => {
+    if (!mobile || flying) return
+    start.current = { x: e.clientX, y: e.clientY, id: e.pointerId, locked: null }
+  }
+  const onMove = (e: PointerEvent) => {
+    const s = start.current
+    if (!s || s.id !== e.pointerId) return
+    const dx = e.clientX - s.x
+    const dy = e.clientY - s.y
+    if (s.locked === null && Math.hypot(dx, dy) > 8) {
+      s.locked = Math.abs(dx) > Math.abs(dy)
+      if (s.locked) (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    }
+    if (s.locked) setDrag(dx)
+  }
+  const onUp = () => {
+    const s = start.current
+    start.current = null
+    if (!s?.locked) return
+    const dx = drag
+    setDrag(0)
+    if (dx < -70) shift(1)
+    else if (dx > 70) shift(-1)
+  }
 
   useEffect(() => {
     let raf = 0
@@ -95,9 +150,19 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
         })}
       </ol>
 
-      <div className={styles.cards}>
+      <div className={styles.cards} data-deck={mobile || undefined}>
         {steps.map((s, i) => {
           const tone = s.props.tone ?? TONES[i % TONES.length]
+          const pos = (i - top + n) % n
+          const isTop = mobile && pos === 0
+          const deckStyle = mobile
+            ? {
+                '--pos': pos,
+                zIndex: flying?.i === i ? n + 1 : n - pos,
+                ...(isTop && drag ? { translate: `${drag}px 0`, rotate: `${drag / 20}deg`, transition: 'none' } : {}),
+                ...(flying?.i === i ? { translate: `${flying.dir * 130}% 0`, rotate: `${flying.dir * 18}deg` } : {}),
+              }
+            : {}
           return (
             <article
               key={s.props.title}
@@ -108,7 +173,13 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
               data-tone={tone}
               data-photo={s.props.image ? '' : undefined}
               aria-label={s.props.title}
-              style={{ '--i': i } as CSSProperties}
+              aria-hidden={mobile && !isTop ? true : undefined}
+              data-pos={mobile ? pos : undefined}
+              style={{ '--i': i, ...deckStyle } as CSSProperties}
+              onPointerDown={isTop ? onDown : undefined}
+              onPointerMove={isTop ? onMove : undefined}
+              onPointerUp={isTop ? onUp : undefined}
+              onPointerCancel={isTop ? onUp : undefined}
             >
               <span className={styles.tape} aria-hidden="true" />
               <header className={styles.cardHead}>
@@ -149,6 +220,27 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
           )
         })}
       </div>
+
+      {mobile && n > 1 && (
+        <div className={styles.deckNav}>
+          <button type="button" className={styles.deckArrow} onClick={() => shift(-1)} aria-label={t('case.discovery.prev')}>
+            ←
+          </button>
+          <div className={styles.deckInfo}>
+            <span className={styles.dots} aria-hidden="true">
+              {steps.map((s, i) => (
+                <span key={s.props.title} data-on={i === top || undefined} />
+              ))}
+            </span>
+            <span className={styles.hint} aria-live="polite">
+              {t('case.discovery.swipeHint')} · {top + 1}/{n}
+            </span>
+          </div>
+          <button type="button" className={styles.deckArrow} onClick={() => shift(1)} aria-label={t('case.discovery.next')}>
+            →
+          </button>
+        </div>
+      )}
     </section>
   )
 }

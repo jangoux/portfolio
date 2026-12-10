@@ -184,7 +184,72 @@
   .cards { gap: var(--space-stack-lg); }
   .card { min-height: 0; }
   .fact { grid-template-columns: 1fr; gap: var(--chart-gap-xs); }
-  .stat { flex-direction: column; align-items: flex-start; }
+  .stat { gap: var(--space-stack-sm); }
+  .statLabel { max-width: none; }
+  /* fita do post-it não encosta no título da seção */
+  .root { margin-top: calc(var(--space-stack-lg) + 24px); }
+}
+
+/* ── Pilha de post-its no celular ───────── */
+.cards[data-deck] {
+  display: grid;
+  gap: 0;
+  padding-bottom: 0;
+  touch-action: pan-y;
+}
+.cards[data-deck] .card {
+  grid-area: 1 / 1;
+  transition: translate 260ms ease, rotate 260ms ease;
+  translate: calc(var(--pos) * 6px) calc(var(--pos) * 8px);
+  rotate: calc(var(--pos) * 2.5deg - 0.6deg);
+  user-select: none;
+  touch-action: pan-y;
+}
+.cards[data-deck] .card[data-pos='0'] { cursor: grab; }
+.cards[data-deck] .card:not([data-pos='0']) { pointer-events: none; }
+.cards[data-deck] .card:not([data-pos='0']) > * { visibility: hidden; }
+.cards[data-deck] .card:not([data-pos='0']) > .tape { visibility: visible; }
+
+.deckNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-stack-sm);
+  margin-top: calc(var(--space-stack-md) + 24px);
+}
+.deckInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chart-gap-sm);
+  text-align: center;
+}
+.hint { font-size: var(--case-text-sm-size); opacity: 0.75; }
+.dots { display: flex; gap: 6px; }
+.dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  transition: opacity var(--motion-ui), width var(--motion-ui);
+}
+.dots span[data-on] { width: 20px; border-radius: 4px; opacity: 0.9; }
+.deckArrow {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards[data-deck] .card { transition: none; }
 }
 
 /* Foto como polaroid presa no canto do post-it, ao lado do número */

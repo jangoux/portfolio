@@ -166,6 +166,9 @@
     "timeline": "In this case study",
     "now": "Now",
     "discovery": {
+      "swipeHint": "Swipe to see the discovery steps",
+      "prev": "Previous step",
+      "next": "Next step",
       "goal": "Goal",
       "done": "What we did",
       "result": "Result"
