@@ -93,6 +93,9 @@
 }
 
 @media (max-width: 900px) {
-  .grid { gap: 8px; }
-  .grid > .card { margin: 0; }
+  /* um pouco sobrepostos e inclinados, alternando, como cartões soltos na mesa */
+  .grid { gap: 0; }
+  .grid > .card { margin: 0; rotate: -2deg; box-shadow: var(--polaroid-shadow); }
+  .grid > .card + .card { margin-top: -14px; }
+  .grid > .card:nth-child(even) { rotate: 2deg; }
 }
