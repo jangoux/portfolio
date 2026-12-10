@@ -208,15 +208,25 @@
 .cards[data-deck] .card[data-pos='0'] { cursor: grab; }
 /* a pilha tem a altura do maior card: conteúdo sobe e o rabisco preenche o fim */
 .cards[data-deck] .card { justify-content: flex-start; }
+/* rabisco vertical ocupa só a sobra; se a sobra for pequena, some */
 .scribble {
-  display: block;
-  width: 45%;
-  margin: auto auto 0;
+  flex: 1 1 0;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  justify-content: center;
+}
+.scribble svg {
+  width: 32px;
+  height: 100%;
   fill: none;
   stroke: var(--step-color);
   stroke-width: 2.5;
   stroke-linecap: round;
   opacity: 0.7;
+}
+@container (max-height: 80px) {
+  .scribble svg { display: none; }
 }
 .cards[data-deck] .card:not([data-pos='0']) { pointer-events: none; }
 
