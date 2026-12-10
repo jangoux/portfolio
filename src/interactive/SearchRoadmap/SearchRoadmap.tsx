@@ -154,10 +154,12 @@ const ROTEIROS: Record<string, DemoStep[]> = {
     { kind: 'click', target: 'button[type="submit"]' },
   ],
   '3': [
-    { kind: 'click', target: 'button[aria-expanded]' },
-    { kind: 'wait', ms: 1200 },
-    { kind: 'click', target: 'button[aria-expanded]' },
-    { kind: 'type', target: 'input[placeholder="Ementa"]', text: 'feriados' },
+    { kind: 'click', target: 'button[aria-haspopup]' },
+    { kind: 'click', target: 'button[aria-pressed]', label: 'Estadual' },
+    { kind: 'wait', ms: 500 },
+    { kind: 'click', target: 'button[aria-label="Lei"]' },
+    { kind: 'wait', ms: 600 },
+    { kind: 'click', target: 'button[data-sub]', label: 'Lei Ordinária' },
     { kind: 'click', target: 'button[type="submit"]' },
   ],
 }

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 
-/** Um passo da demonstração: o cursor vai até um elemento e faz algo com ele. */
+/** Um passo da demonstração: o cursor vai até um elemento e faz algo com ele.
+ *  `label`, quando houver, escolhe entre os elementos do seletor o que tem esse texto. */
 export type DemoStep =
-  | { kind: 'type'; target: string; text: string }
-  | { kind: 'click'; target: string }
-  | { kind: 'point'; target: string }
+  | { kind: 'type'; target: string; text: string; label?: string }
+  | { kind: 'click'; target: string; label?: string }
+  | { kind: 'point'; target: string; label?: string }
   | { kind: 'wait'; ms: number }
 
 export type DemoState = 'idle' | 'playing' | 'done' | 'user'
@@ -59,7 +60,9 @@ export function useSearchDemo(
         await sleep(step.ms)
         continue
       }
-      const el = root.querySelector(step.target)
+      const el = step.label
+        ? [...root.querySelectorAll(step.target)].find((e) => e.textContent?.trim() === step.label)
+        : root.querySelector(step.target)
       if (!el) continue
       await moveTo(el)
       if (!alive()) return
