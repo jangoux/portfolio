@@ -107,6 +107,7 @@
 }
 
 .browser {
+  position: relative;
   overflow: hidden;
   border-radius: 16px;
   background: var(--busca-bg);
@@ -525,4 +526,17 @@
 @media (max-width: 900px) {
   .demoStage { display: flex; flex-direction: column; }
   .demoBadge { position: static; order: -1; align-self: center; margin: 10px 0 0; }
+}
+
+/* fim do quadro some num desfoque, em vez de parecer cortado */
+.browser::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 4;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--busca-bg) 85%);
+  backdrop-filter: blur(2px);
+  mask: linear-gradient(to bottom, transparent, black 60%);
+  pointer-events: none;
 }

@@ -800,4 +800,5 @@
 }
 
 /* vence as regras de lista do corpo do case, que zeravam o padding do card */
-.cards > .card { margin: 0; padding: 14px 16px 16px; }
+.cards { padding: 0 !important; margin-left: 0 !important; list-style: none; }
+.cards > .card { margin: 0; padding: 10px 12px 12px; }
