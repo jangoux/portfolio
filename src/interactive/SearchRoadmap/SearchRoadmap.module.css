@@ -408,3 +408,19 @@
     font-size: 11px;
   }
 }
+
+/* Painel do MVP responsivo pela largura do quadro: tudo em coluna;
+   os campos colados ficam um embaixo do outro, unidos e sem vão */
+.mvp { container-type: inline-size; }
+
+@container (max-width: 560px) {
+  .row { flex-direction: column; gap: 8px; }
+  .field { flex: none !important; width: 100%; }
+  .field[data-kind='botao'] { width: 100%; }
+  .field[data-join] {
+    margin-left: 0;
+    margin-top: -9px;
+    border-radius: 0 0 6px 6px;
+  }
+  .field:has(+ .field[data-join]) { border-radius: 6px 6px 0 0; }
+}
