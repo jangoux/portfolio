@@ -182,7 +182,11 @@
   .root { grid-template-columns: minmax(0, 1fr); }
   .steps { display: none; }
   .cards { gap: var(--space-stack-lg); }
-  .card { min-height: 0; }
+  /* post-it mais compacto no celular */
+  .card { min-height: 0; gap: var(--space-stack-sm); padding: var(--space-stack-md); }
+  .cardHead { gap: var(--space-stack-sm); }
+  .fact { padding-block: 10px; }
+  .fact dt { padding-top: 0; }
   .fact { grid-template-columns: 1fr; gap: var(--chart-gap-xs); }
   .stat { gap: var(--space-stack-sm); }
   .statLabel { max-width: none; }
