@@ -58,6 +58,7 @@
   --primitive-mint-100: #E3F5EC;
   --primitive-mint-500: #2FA36B;
   --primitive-peach-100: #FCEBDD;
+  --primitive-beige-50: #FBF8F3;
   --primitive-peach-500: #E8803A;
   --primitive-sky-100: #E4EEFB;
   --primitive-sky-300: #A9CBF5;
@@ -311,7 +312,7 @@
   --discovery-mint: var(--primitive-mint-100);
   --discovery-mint-strong: var(--primitive-mint-500);
   --discovery-peach: var(--primitive-peach-100);
-  --callout-beige-bg: var(--primitive-peach-100);
+  --callout-beige-bg: var(--primitive-beige-50);
   --discovery-peach-strong: var(--primitive-peach-500);
   --discovery-sky: var(--primitive-sky-100);
   --discovery-sky-strong: var(--primitive-sky-500);

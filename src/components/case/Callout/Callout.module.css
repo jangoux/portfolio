@@ -17,7 +17,7 @@
 }
 
 .callout[data-tone='beige'] {
-  padding: var(--space-stack-lg);
+  padding: var(--space-stack-md);
   background: var(--callout-beige-bg);
   border: var(--divider-strong);
 }
