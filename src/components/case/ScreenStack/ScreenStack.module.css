@@ -215,18 +215,31 @@
 @media (max-width: 900px) {
   .screen { width: 88%; }
   .tip { display: none; }
+  /* telas maiores: menos respiro em volta e a de trás espiando menos */
+  .stack { padding-inline: 12px; }
+  .screen { width: 94%; }
   .caption {
     display: flex;
+    flex-direction: column;
     gap: var(--space-stack-sm);
-    align-items: baseline;
     margin: var(--space-stack-sm) 0 0;
-    padding: 12px 16px;
+    padding: 12px;
     border: 3px solid var(--screen-stack-tip-border);
     border-radius: 18px;
     background: var(--screen-stack-tip-bg);
     font-weight: var(--font-weight-semibold);
     font-size: var(--case-text-sm-size);
     line-height: 1.25;
+  }
+  .caption p { margin: 0; padding-inline: 4px; }
+  /* recorte ampliado do print em volta da bolinha */
+  .zoom {
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    border: var(--divider);
+    background-color: var(--color-surface);
+    background-repeat: no-repeat;
+    background-size: 280% auto;
   }
   .caption span {
     font-family: var(--font-display);

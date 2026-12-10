@@ -142,9 +142,18 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
 
       {/* Celular: o texto da bolinha aparece aqui embaixo, sem sair da tela */}
       {open !== null && screens[front].spots[open] && (
-        <p className={styles.caption} aria-hidden="true">
-          <span>{open + 1}</span> {screens[front].spots[open].label}
-        </p>
+        <div className={styles.caption} aria-hidden="true">
+          <div
+            className={styles.zoom}
+            style={{
+              backgroundImage: `url(${screens[front].src})`,
+              backgroundPosition: `${screens[front].spots[open].x}% ${screens[front].spots[open].y}%`,
+            }}
+          />
+          <p>
+            <span>{open + 1}</span> {screens[front].spots[open].label}
+          </p>
+        </div>
       )}
     </figure>
   )
