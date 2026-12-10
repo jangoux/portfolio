@@ -438,3 +438,91 @@
 @media (max-width: 900px) {
   .outOfFocus { max-height: 70px; }
 }
+
+/* Lista de "O que fizemos": itens juntos (vence o espaçamento das listas do corpo do case) */
+.storyText .bullets > li { margin: 0; }
+.storyText .bullets { gap: 2px; }
+
+/* ── Demonstração ───────────────────────── */
+.demoStage { position: relative; }
+
+/* cursor falso: bolinha com anel, como um dedo/mouse */
+.demoCursor {
+  position: absolute;
+  z-index: 6;
+  width: 22px;
+  height: 22px;
+  translate: -50% -50%;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--screen-stack-dot-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+  pointer-events: none;
+  transition: left 600ms cubic-bezier(0.45, 0, 0.2, 1), top 600ms cubic-bezier(0.45, 0, 0.2, 1), scale 150ms;
+}
+.demoCursor[data-press] { scale: 0.75; }
+
+/* campo em que a demo está mexendo */
+.demoStage [data-demo-focus] {
+  outline: 2px solid var(--busca-primary);
+  outline-offset: 1px;
+}
+
+/* selo no canto: avisa que é demonstração e convida a assumir */
+.demoBadge {
+  position: absolute;
+  z-index: 7;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface-inverse-strong);
+  color: var(--color-bg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--polaroid-shadow-lift);
+  cursor: pointer;
+}
+.demoBadge[data-quiet] {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: var(--divider);
+  cursor: default;
+}
+.demoDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--screen-stack-dot-bg);
+  animation: demoBlink 1s ease-in-out infinite alternate;
+}
+@keyframes demoBlink { from { opacity: 0.3; } to { opacity: 1; } }
+.demoReplay {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--decision-link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demoDot { animation: none; }
+}
+
+/* texto digitado pela demo no painel do MVP: corta no fim do campo, em cor de texto */
+.field[data-kind="input"] { overflow: hidden; }
+.demoStage .field[data-demo-focus] { color: var(--busca-text); }
+
+/* No celular o selo não cabe por cima do título: vira uma linha própria no topo */
+@media (max-width: 900px) {
+  .demoStage { display: flex; flex-direction: column; }
+  .demoBadge { position: static; order: -1; align-self: center; margin: 10px 0 0; }
+}

@@ -1,9 +1,11 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
 import { BuscaModelo2, BuscaModelo3, type BuscaClone } from '../BuscaClone'
 import type { Campo, Etapa, EvolucaoBusca } from './types'
+import { useSearchDemo, type DemoStep } from './useSearchDemo'
 import styles from './SearchRoadmap.module.css'
 
 export interface SearchRoadmapProps {
@@ -92,7 +94,7 @@ export function SearchRoadmap({ data, busca, hint, label }: SearchRoadmapProps) 
                 <span />
                 <b className={styles.chromeTitle}>{etapa.titulo}</b>
               </div>
-              <StageView etapa={etapa} busca={busca} />
+              <DemoStage etapa={etapa} busca={busca} />
             </div>
 
             <dl className={styles.story}>
@@ -136,6 +138,96 @@ export function SearchRoadmap({ data, busca, hint, label }: SearchRoadmapProps) 
         </AnimatePresence>
       </div>
     </figure>
+  )
+}
+
+/** Roteiro de cada época: o que a "pessoa" da demonstração faz. */
+const ROTEIROS: Record<string, DemoStep[]> = {
+  mvp: [
+    { kind: 'point', target: '[data-kind="select"]' },
+    { kind: 'type', target: '[data-kind="input"]', text: 'Decreto nº 4.676 – RICMS, Regulamento do ICMS' },
+    { kind: 'click', target: '[data-kind="botao"]' },
+  ],
+  '2': [
+    { kind: 'type', target: 'input[placeholder="Nº"]', text: '11.797' },
+    { kind: 'type', target: 'input[placeholder="Ano"]', text: '2026' },
+    { kind: 'click', target: 'button[type="submit"]' },
+  ],
+  '3': [
+    { kind: 'click', target: 'button[aria-expanded]' },
+    { kind: 'wait', ms: 1200 },
+    { kind: 'click', target: 'button[aria-expanded]' },
+    { kind: 'type', target: 'input[placeholder="Ementa"]', text: 'feriados' },
+    { kind: 'click', target: 'button[type="submit"]' },
+  ],
+}
+
+/**
+ * A busca da etapa com uma demonstração por cima: quando aparece na tela, um cursor
+ * falso usa a busca sozinho. O selo no canto avisa que é demonstração; no primeiro
+ * toque a demo para, a busca volta ao início e fica com o visitante.
+ */
+function DemoStage({ etapa, busca }: { etapa: Etapa; busca: BuscaClone }) {
+  const { t } = useTranslation()
+  const reduced = useReducedMotion()
+  const stage = useRef<HTMLDivElement>(null)
+  const [reset, setReset] = useState(0)
+  const steps = ROTEIROS[etapa.modelo ?? 'mvp'] ?? []
+  const { state, cursor, play, stop } = useSearchDemo(stage, steps, { enabled: !reduced, runKey: etapa.modelo })
+
+  // Pelo selo: para a demo e devolve a busca limpa
+  const takeOver = () => {
+    if (state !== 'playing') return
+    stop('user')
+    setReset((r) => r + 1)
+  }
+  // Tocando direto na busca: só para a demo; o toque segue para o campo tocado
+  const handOver = () => {
+    if (state === 'playing') stop('user')
+  }
+  const replay = () => {
+    setReset((r) => r + 1)
+    requestAnimationFrame(() => void play())
+  }
+
+  return (
+    <div
+      ref={stage}
+      className={styles.demoStage}
+      data-demo={state}
+      onPointerDownCapture={(e) => {
+        if (!(e.target as Element).closest('[data-demo-badge]')) handOver()
+      }}
+      onKeyDownCapture={handOver}
+    >
+      <StageView key={reset} etapa={etapa} busca={busca} />
+
+      {cursor && (
+        <span
+          className={styles.demoCursor}
+          data-press={cursor.press || undefined}
+          style={{ left: cursor.x, top: cursor.y }}
+          aria-hidden="true"
+        />
+      )}
+
+      {state === 'playing' ? (
+        <button type="button" className={styles.demoBadge} data-demo-badge onClick={takeOver}>
+          <span className={styles.demoDot} aria-hidden="true" />
+          {t('case.searchDemo.playing')}
+        </button>
+      ) : (
+        !reduced &&
+        state !== 'idle' && (
+          <span className={styles.demoBadge} data-demo-badge data-quiet>
+            {state === 'user' && <span>{t('case.searchDemo.yourTurn')}</span>}
+            <button type="button" className={styles.demoReplay} onClick={replay}>
+              ↺ {t('case.searchDemo.replay')}
+            </button>
+          </span>
+        )
+      )}
+    </div>
   )
 }
 

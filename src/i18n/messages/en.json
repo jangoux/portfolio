@@ -165,6 +165,11 @@
     "metrics": "Key results",
     "timeline": "In this case study",
     "now": "Now",
+    "searchDemo": {
+      "playing": "Demo · tap to try it",
+      "yourTurn": "Your turn: try it",
+      "replay": "Watch again"
+    },
     "decisionNote": {
       "close": "Close"
     },

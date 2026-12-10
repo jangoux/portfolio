@@ -165,6 +165,11 @@
     "metrics": "Resultados destacados",
     "timeline": "En este caso de estudio",
     "now": "Hoy",
+    "searchDemo": {
+      "playing": "Demostración · toca para usar",
+      "yourTurn": "Tu turno: pruébala",
+      "replay": "Ver de nuevo"
+    },
     "decisionNote": {
       "close": "Cerrar"
     },

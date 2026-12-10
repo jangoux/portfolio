@@ -166,6 +166,11 @@
     "metrics": "Resultados em destaque",
     "timeline": "Neste caso",
     "now": "Hoje",
+    "searchDemo": {
+      "playing": "Demonstração · toque para usar",
+      "yourTurn": "A sua vez: experimente",
+      "replay": "Ver de novo"
+    },
     "decisionNote": {
       "close": "Fechar"
     },
