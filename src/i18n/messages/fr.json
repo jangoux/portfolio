@@ -165,6 +165,9 @@
     "metrics": "Résultats clés",
     "timeline": "Dans cette étude de cas",
     "now": "Aujourd'hui",
+    "decisionNote": {
+      "close": "Fermer"
+    },
     "screenStack": {
       "close": "Fermer",
       "prev": "Détail précédent",

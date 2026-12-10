@@ -1,0 +1,67 @@
+/* Bilhete de decisão: borda tracejada, sem fundo, pra não competir com o callout bege */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-sm);
+  margin-block: var(--space-stack-md);
+  padding: var(--space-stack-md);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-block);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-heading-sm-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.summary {
+  font-size: var(--case-text-sm-size);
+  color: var(--color-text-muted);
+}
+.summary > * { margin: 0; }
+
+/* ── Modal ─────────────────────────────── */
+.dialog {
+  width: min(640px, calc(100vw - 24px));
+  margin: auto;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: var(--divider-strong);
+  border-radius: var(--radius-block);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  padding: var(--space-stack-lg);
+}
+
+.dialogTitle {
+  margin: 0;
+  font-size: var(--text-heading-sm-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.body {
+  font-size: var(--case-text-sm-size);
+  line-height: var(--text-body-line);
+}
+.body > * { margin: 0; }
+.body > * + * { margin-top: var(--space-stack-sm); }
+
+.foot { display: flex; justify-content: flex-end; margin: 0; }
+
+@media (max-width: 900px) {
+  .sheet { padding: var(--space-stack-md); }
+}

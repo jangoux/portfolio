@@ -165,6 +165,9 @@
     "metrics": "Resultados destacados",
     "timeline": "En este caso de estudio",
     "now": "Hoy",
+    "decisionNote": {
+      "close": "Cerrar"
+    },
     "screenStack": {
       "close": "Cerrar",
       "prev": "Detalle anterior",

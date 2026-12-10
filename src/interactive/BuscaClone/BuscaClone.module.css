@@ -793,3 +793,8 @@
   .panelFoot { flex-wrap: wrap; gap: 10px; }
   .actions { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
 }
+
+/* No celular, só uma lasca do resto da página desfocado */
+@media (max-width: 900px) {
+  .outOfFocus { max-height: 70px; }
+}

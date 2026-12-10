@@ -424,3 +424,8 @@
   }
   .field:has(+ .field[data-join]) { border-radius: 6px 6px 0 0; }
 }
+
+/* No celular, só uma lasca do resto da página desfocado */
+@media (max-width: 900px) {
+  .outOfFocus { max-height: 70px; }
+}
