@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { motion, useInView } from 'motion/react'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { ease, inViewMargin } from '../../../motion/presets'
@@ -45,6 +46,15 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
   const show = inView || reduced
   const [front, setFront] = useState(0)
   const [open, setOpen] = useState<number | null>(null)
+  const { t } = useTranslation()
+  const count = screens[front].spots.length
+
+  useEffect(() => {
+    if (open === null) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
   const maskId = `stack-${useId().replace(/[^a-z0-9]/gi, '')}`
 
   const bring = (i: number) => {
@@ -140,19 +150,48 @@ export function ScreenStack({ screens, hint, switchLabel = 'Escolher a tela' }: 
         })}
       </div>
 
-      {/* Celular: o texto da bolinha aparece aqui embaixo, sem sair da tela */}
+      {/* Celular: a bolinha abre uma modal com o detalhe ampliado */}
       {open !== null && screens[front].spots[open] && (
-        <div className={styles.caption} aria-hidden="true">
+        <div className={styles.modal} onClick={() => setOpen(null)}>
           <div
-            className={styles.zoom}
-            style={{
-              backgroundImage: `url(${screens[front].src})`,
-              backgroundPosition: `${screens[front].spots[open].x}% ${screens[front].spots[open].y}%`,
-            }}
-          />
-          <p>
-            <span>{open + 1}</span> {screens[front].spots[open].label}
-          </p>
+            className={styles.sheet}
+            role="dialog"
+            aria-modal="true"
+            aria-label={screens[front].spots[open].label}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              className={styles.zoom}
+              style={{
+                backgroundImage: `url(${screens[front].src})`,
+                backgroundPosition: `${screens[front].spots[open].x}% ${screens[front].spots[open].y}%`,
+              }}
+            />
+            <p className={styles.sheetText}>
+              <span>{open + 1}</span> {screens[front].spots[open].label}
+            </p>
+            <div className={styles.sheetNav}>
+              <button
+                type="button"
+                className={styles.sheetArrow}
+                aria-label={t('case.screenStack.prev')}
+                onClick={() => setOpen((open - 1 + count) % count)}
+              >
+                ←
+              </button>
+              <button type="button" className={styles.sheetClose} onClick={() => setOpen(null)}>
+                {t('case.screenStack.close')}
+              </button>
+              <button
+                type="button"
+                className={styles.sheetArrow}
+                aria-label={t('case.screenStack.next')}
+                onClick={() => setOpen((open + 1) % count)}
+              >
+                →
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </figure>

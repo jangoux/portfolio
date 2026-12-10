@@ -165,6 +165,11 @@
     "metrics": "Résultats clés",
     "timeline": "Dans cette étude de cas",
     "now": "Aujourd'hui",
+    "screenStack": {
+      "close": "Fermer",
+      "prev": "Détail précédent",
+      "next": "Détail suivant"
+    },
     "discovery": {
       "swipeHint": "Glissez pour voir les étapes de la discovery",
       "prev": "Étape précédente",
