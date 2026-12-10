@@ -99,3 +99,6 @@
   .grid > .card + .card { margin-top: -14px; }
   .grid > .card:nth-child(even) { rotate: 2deg; }
 }
+
+/* card com a dica aberta fica por cima dos vizinhos (no celular eles se sobrepõem) */
+.card:has(.tip) { z-index: 3; }
