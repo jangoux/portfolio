@@ -198,7 +198,7 @@ export function DiscoverySteps({ children }: { children: ReactNode }) {
                   className={styles.photo}
                   src={s.props.image}
                   alt={s.props.imageAlt ?? ''}
-                  loading="lazy"
+                  loading={mobile ? "eager" : "lazy"}
                   decoding="async"
                 />
               )}
