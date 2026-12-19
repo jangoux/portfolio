@@ -265,8 +265,10 @@
   --chart-gap-sm: var(--primitive-space-2);
   --chart-gap-md: var(--primitive-space-3);
   --toc-top: calc(var(--header-height) + var(--primitive-space-6));
-  --timeline-year-size: 44px;  /* ano da seção (League Gothic) */
-  --timeline-date-size: 26px;  /* data do marco */
+  --timeline-year-size: 28px;  /* ano da seção (League Gothic) */
+  --timeline-date-size: 17px;  /* data do marco */
+  --timeline-label-size: 15px; /* nome da seção */
+  --timeline-title-size: 13px; /* texto do marco */
   --case-timeline-max-width: 280px;  /* coluna da timeline no case */
   --screen-stack-dot-size: 60px;  /* bolinha de feature nos prints empilhados */
   --screen-stack-dot-number: 38px;  /* número dentro da bolinha (League Gothic) */
@@ -464,8 +466,8 @@
     --discovery-step-size: 19px;
     --bignum-size: 64px;
     --sticky-text-size: 15px;
-    --timeline-year-size: 32px;
-    --timeline-date-size: 20px;
+    --timeline-year-size: 24px;
+    --timeline-date-size: 15px;
     --about-side-title-size: 19px;
     --polaroid-caption-size: 14px;
     --client-strip-name-size: 15px;

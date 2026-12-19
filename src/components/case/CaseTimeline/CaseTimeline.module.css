@@ -29,7 +29,7 @@
 .section {
   position: relative;
   --pad: var(--chart-gap-sm);
-  --dot: calc(var(--pad) + 20px); /* centro da bolinha, na altura do ano */
+  --dot: calc(var(--pad) + var(--timeline-year-size) * 0.5); /* centro da bolinha, na altura do ano */
 }
 .section[data-state='past'] { --pad: 2px; }
 .section[data-state='future'] { --pad: var(--space-stack-md); }
@@ -39,7 +39,7 @@
   position: absolute;
   left: 5px;
   top: var(--dot);
-  bottom: calc(-1 * var(--dot-next, var(--chart-gap-sm) + 20px));
+  bottom: calc(-1 * var(--dot-next, var(--chart-gap-sm) + var(--timeline-year-size) * 0.5));
   width: 2px;
   background: var(--color-border-strong);
 }
@@ -54,8 +54,8 @@
     repeating-linear-gradient(to bottom, var(--color-text-muted) 0 2px, transparent 2px 7px);
 }
 /* o próximo trecho termina no centro da bolinha de baixo, cujo respiro depende do estado dela */
-.section:has(+ .section[data-state='past']) { --dot-next: calc(2px + 20px); }
-.section:has(+ .section[data-state='future']) { --dot-next: calc(var(--space-stack-md) + 20px); }
+.section:has(+ .section[data-state='past']) { --dot-next: calc(2px + var(--timeline-year-size) * 0.5); }
+.section:has(+ .section[data-state='future']) { --dot-next: calc(var(--space-stack-md) + var(--timeline-year-size) * 0.5); }
 
 .sectionLink {
   position: relative;
@@ -95,8 +95,8 @@
 }
 
 .label {
-  font-size: var(--text-heading-sm-size);
-  font-weight: var(--font-weight-semibold);
+  font-size: var(--timeline-label-size);
+  font-weight: var(--font-weight-medium);
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -173,7 +173,7 @@
 }
 
 .title {
-  font-size: var(--case-card-text-size);
+  font-size: var(--timeline-title-size);
   line-height: 1.3;
 }
 
