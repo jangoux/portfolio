@@ -137,6 +137,8 @@ export function CaseTimeline({ milestones, label, containerId, nowLabel }: CaseT
 
   const pct = `${Math.round(progress * 100)}%`
   const openSection = sections.find((s) => s.id === currentSection)
+  // Antes de chegar na primeira seção, tudo é futuro
+  const currentIdx = sections.findIndex((s) => s.id === currentSection)
   const activeMilestone =
     openSection?.milestones.find((m) => sectionId(m.secao) === currentTarget) ?? openSection?.milestones[0]
 
@@ -147,11 +149,18 @@ export function CaseTimeline({ milestones, label, containerId, nowLabel }: CaseT
         <ol role="list" className={styles.list} style={{ '--fill': pct } as React.CSSProperties}>
           {sections.map((s, i) => {
             const open = s.id === currentSection
+            const state = i < currentIdx ? 'past' : i === currentIdx ? 'current' : 'future'
             const year = yearLabels[i]
             const prev = yearLabels.slice(0, i).filter(Boolean).pop()
             const showYear = !!year && (year !== prev || open)
             return (
-              <li key={s.id} className={styles.section} data-current={open || undefined} data-section={s.id}>
+              <li
+                key={s.id}
+                className={styles.section}
+                data-current={open || undefined}
+                data-state={state}
+                data-section={s.id}
+              >
                 <a
                   href={`#${s.id}`}
                   onClick={go(s.id)}

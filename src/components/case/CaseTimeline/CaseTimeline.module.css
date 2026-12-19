@@ -18,36 +18,51 @@
   color: var(--color-text-muted);
 }
 
-/* Trilho + preenchimento da leitura */
+/* Trilho: cada seção desenha o trecho até a próxima.
+   Passado = linha cheia e compacta; futuro = pontilhado e espaçado. */
 .list {
   position: relative;
   margin: 0;
   padding: 0;
 }
-.list::before,
-.list::after {
+
+.section {
+  position: relative;
+  --pad: var(--chart-gap-sm);
+  --dot: calc(var(--pad) + 20px); /* centro da bolinha, na altura do ano */
+}
+.section[data-state='past'] { --pad: 2px; }
+.section[data-state='future'] { --pad: var(--space-stack-md); }
+
+.section::after {
   content: '';
   position: absolute;
   left: 5px;
-  top: 24px;
+  top: var(--dot);
+  bottom: calc(-1 * var(--dot-next, var(--chart-gap-sm) + 20px));
   width: 2px;
-  border-radius: 2px;
-}
-.list::before { bottom: 10px; background: var(--color-border); }
-.list::after {
-  height: calc((100% - 20px) * var(--fill, 0));
   background: var(--color-border-strong);
-  transition: height var(--motion-hover);
 }
-
-.section { position: relative; }
+.section:last-child::after { display: none; }
+.section[data-state='future']::after {
+  background: repeating-linear-gradient(to bottom, var(--color-text-muted) 0 2px, transparent 2px 7px);
+}
+/* o trecho da seção atual é cheio enquanto os marcos estão abertos, e pontilha só no fim */
+.section[data-state='current']::after {
+  background:
+    linear-gradient(var(--color-border-strong), var(--color-border-strong)) top / 2px calc(100% - var(--space-stack-md)) no-repeat,
+    repeating-linear-gradient(to bottom, var(--color-text-muted) 0 2px, transparent 2px 7px);
+}
+/* o próximo trecho termina no centro da bolinha de baixo, cujo respiro depende do estado dela */
+.section:has(+ .section[data-state='past']) { --dot-next: calc(2px + 20px); }
+.section:has(+ .section[data-state='future']) { --dot-next: calc(var(--space-stack-md) + 20px); }
 
 .sectionLink {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: var(--chart-gap-sm) 0 var(--chart-gap-sm) var(--space-stack-md);
+  padding: var(--pad) 0 var(--pad) var(--space-stack-md);
   color: var(--color-text-muted);
   text-decoration: none;
   transition: color var(--motion-hover);
@@ -60,7 +75,7 @@
   position: absolute;
   z-index: 1;
   left: 0;
-  top: calc(var(--chart-gap-sm) + 14px);
+  top: calc(var(--dot) - 6px);
   width: 12px;
   height: 12px;
   border: 2px solid var(--color-border-strong);
@@ -107,8 +122,12 @@
 }
 .section[data-current] .sectionLink::before {
   background: var(--color-border-strong);
+  box-shadow: 0 0 0 4px var(--color-accent);
   transform: scale(1.2);
 }
+/* lidas: bolinha cheia; futuras: vazada e apagada */
+.section[data-state='past'] .sectionLink::before { background: var(--color-border-strong); }
+.section[data-state='future'] .sectionLink::before { border-color: var(--color-text-muted); }
 
 /* Marcos da seção aberta */
 .reveal {
