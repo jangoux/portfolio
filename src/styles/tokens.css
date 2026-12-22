@@ -302,6 +302,11 @@
   --sticky-inset: 40px;  /* respiro entre os bilhetes e a borda direita */
   --sticky-lift: 16px;  /* sobe a pilha de bilhetes na margem */
 
+  /* Barras de tempo (case/TimeCompare): uma cor por linha */
+  --time-compare-1: var(--color-text-muted);
+  --time-compare-2: var(--primitive-sky-500);
+  --time-compare-3: var(--chart-highlight);
+
   /* Números grandes (case/BigNumbers) */
   --bignum-size: clamp(88px, 8vw, 128px);
 
