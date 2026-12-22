@@ -64,9 +64,11 @@ export function KnowledgeExplorer({ title, stops, examplesLabel, links = [] }: K
               return (
                 <g key={`${from}-${to}`} className={styles.arc} data-on={on || undefined}>
                   <path d={`M${x1} 104 C${x1} ${104 - h} ${x2} ${104 - h} ${x2} 104`} />
-                  <text x={(x1 + x2) / 2} y={104 - h * 0.75 - 6} textAnchor="middle">
-                    {label}
-                  </text>
+                  {on && (
+                    <text x={(x1 + x2) / 2} y={104 - h * 0.75 - 6} textAnchor="middle">
+                      {label}
+                    </text>
+                  )}
                 </g>
               )
             })}

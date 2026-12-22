@@ -24,7 +24,6 @@
   min-width: 720px;
   height: 200px;
 }
-.layout { overflow-x: auto; }
 
 .net {
   position: absolute;
@@ -44,6 +43,10 @@
   transition: stroke var(--motion-hover);
 }
 .arc text {
+  paint-order: stroke;
+  stroke: var(--screen-stack-backdrop);
+  stroke-width: 6px;
+  stroke-linejoin: round;
   font-size: 13px;
   fill: var(--color-text-muted);
   font-style: italic;
@@ -140,3 +143,8 @@
 }
 .next:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-text); }
 
+
+/* No celular, só o trilho rola de lado */
+@media (max-width: 820px) {
+  .layout { overflow-x: auto; overflow-y: hidden; }
+}
