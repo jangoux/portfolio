@@ -25,6 +25,7 @@ import img03StorybookCatalogo from './imagens/03-storybook-catalogo.jpg'
 import img04StorybookTokens from './imagens/04-storybook-tokens.jpg'
 import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
 import img06ModalDaePix from './imagens/06-modal-dae-pix.png'
+import { knowledgeFiles } from './dados/knowledge-explorer'
 import { ScreenshotHero } from '../../../interactive/BuscaHero'
 
 export const hero = <ScreenshotHero title="Antichaos · Storybook" src={img01StorybookCapa} alt="Capa do Storybook do Antichaos" />
@@ -144,23 +145,15 @@ Com o uso de IA crescendo, o design system precisava ser lido por agentes, não 
 - **Mapa de paridade:** para cada componente do Angular Material, o equivalente no Antichaos, com a API lado a lado.
 - **Templates de padrões:** formulário básico, formulário de CNPJ e outros. A partir deles, a IA gera telas novas já dentro do padrão, e os times ficam mais consistentes entre si.
 
-Por trás disso, a knowledge é feita para a IA navegar. Tudo começa no CLAUDE.md (ou no AGENTS.md, para as outras ferramentas), que a instalação do pacote já grava no projeto. De lá, a IA desce só até onde precisa, abrindo o trecho certo em vez de ler tudo. Cada fato tem um único lugar onde é escrito, e a documentação vem dentro do pacote, na mesma versão do código.
+Por trás disso, a knowledge é feita para a IA navegar. Tudo começa no CLAUDE.md (ou no AGENTS.md, para as outras ferramentas), que a instalação do pacote já grava no projeto. De lá, a IA desce só até onde precisa, abrindo o trecho certo em vez de ler tudo.
 
-<LayerStack
-  title="Como a IA navega a knowledge, a partir do CLAUDE.md"
-  start={1}
-  highlight={0}
-  layers={[
-    { title: "CLAUDE.md e AGENTS.md", note: "ponto de entrada", items: ["Bloco do Antichaos gravado na instalação", "Ordem de consulta antes de criar algo", "Índice com intervalos de linhas", "Regras de tokens, ícones e IDs de teste"] },
-    { title: "llms.txt", note: "índice para IA", items: ["Lista curta de tudo o que existe", "llms-full.txt, tudo num arquivo só"] },
-    { title: "Contrato do componente", note: "docs/api/<seletor>.md", items: ["Inputs e valores permitidos", "Outputs", "Teclado", "Quando usar e o que usar no lugar", "Combinações inválidas"] },
-    { title: "Knowledge", note: "knowledge/*.md", items: ["Decisões: regra a seguir", "Mecanismos: como funciona por dentro", "Lacunas: o que a IA não deve resolver sozinha", "Auditorias datadas", "Planos futuros"] },
-    { title: "Regras e desempate", note: "RULES.md e DESIGN.md", items: ["12 regras, de obrigatórias a recomendadas", "Qual documento vence em cada tipo de decisão"] },
-    { title: "Atalho pelo MCP", note: "mesmos arquivos", items: ["Achar o componente", "Ver o contrato", "Sugerir token", "Validar o uso", "Auditar e migrar"] },
-  ]}
+Um princípio atravessa tudo: cada fato tem um único lugar onde é escrito. O resto é gerado a partir dele, e a documentação vem dentro do pacote, na mesma versão do código.
+
+<KnowledgeExplorer
+  title="O caminho da IA pela knowledge"
+  files={knowledgeFiles}
+  note="Exemplos simplificados dos arquivos reais."
 />
-
-Cada arquivo da knowledge diz o tipo e o quanto confiar nele: uma decisão é regra, uma lacuna é aviso para a IA não inventar, e uma auditoria é uma fotografia que pode estar velha.
 
 ### Um design system legível para agentes
 
@@ -190,6 +183,43 @@ Além de consultar componentes e tokens, adicionei comandos que facilitam a vida
 - **Escolha de componente:** diz qual usar quando vários parecem servir.
 
 <Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
+
+## Skills: o time de design system dentro da IA
+
+Não existe um time dedicado ao Antichaos. Quem contribui faz isso na esteira do próprio produto. Para a qualidade não depender de quem está disponível, cada papel de um time de design system virou uma skill: um conjunto de instruções que a IA carrega quando a tarefa pede.
+
+<SkillsPipeline
+  title="Os papéis de um time de DS, como skills"
+  steps={[
+    { who: "Dev ou agente constrói", skill: "angular-design-system", checks: ["Componente do DS no padrão da API do Material", "Só tokens semânticos", "Guia com quando usar e o que não fazer"] },
+    { who: "Telas nos produtos", skill: "angular-frontend", checks: ["Usa o Antichaos antes de criar algo", "Parte dos padrões prontos", "IDs de teste em todo controle"] },
+    { who: "Revisão de tech lead", skill: "angular-tech-lead", checks: ["Contrato e API coerentes", "Documentação completa no Storybook", "Nada quebra quem já usa"] },
+    { who: "Revisão de QA", skill: "angular-qa", checks: ["Testes e cobertura", "Acessibilidade WCAG 2.1 AA", "Lint e performance"] },
+    { who: "Build e Storybook", auto: true, checks: ["Contratos e docs regerados", "Verificação de docs desatualizadas", "Evals da IA"] },
+    { who: "Sonar e merge", auto: true, checks: ["Sonar nas linhas alteradas", "Pipeline com testes barra o que falhar"] },
+  ]}
+  extrasTitle="Skills de apoio"
+  extras={[
+    { skill: "material-to-antichaos", text: "Migra telas do Angular Material para o Antichaos, consultando o mapa de paridade." },
+    { skill: "design-system-audit", text: "Dá a nota de aderência de uma aplicação ao design system, com score mínimo de 70%." },
+    { skill: "design-token-sync", text: "Compara os tokens do código com o Figma, nos dois sentidos: às vezes o Figma é que está errado." },
+  ]}
+/>
+
+Dois agentes juntam essas skills: um que constrói, seguindo a skill de front, e outro que valida, seguindo a de QA. As mesmas skills vão para os produtos na instalação do pacote, então quem usa o Antichaos recebe junto o jeito certo de usar.
+
+### Qualidade sem um time dedicado
+
+Sem ninguém revisando tudo à mão, a qualidade vem de guardas automáticas, que rodam a cada build:
+
+<CardGrid
+  items={[
+    { icon: "code", title: "Docs que não mentem", text: "Um verificador lê cada exemplo de componente na documentação e confere com a API real. Exemplo com API antiga faz o build reclamar." },
+    { icon: "keyboard", title: "Lint com as regras do DS", text: "ESLint e Stylelint proíbem cores e medidas escritas à mão e tokens primitivos, nos produtos também." },
+    { icon: "chart", title: "Evals da IA", text: "Perguntas reais, como qual componente usar para uma contagem, testadas com e sem a documentação, para medir se a IA acerta." },
+    { icon: "handshake", title: "Contribuição na esteira", text: "Quem melhora o DS faz isso na tarefa do próprio produto, ligada a um board do design system, para todo mundo acompanhar." },
+  ]}
+/>
 
 ## A virada: IA sem padrão
 

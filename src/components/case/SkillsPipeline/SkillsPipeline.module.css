@@ -1,0 +1,133 @@
+.root {
+  display: grid;
+  gap: var(--space-stack-md);
+  margin: var(--space-stack-lg) 0;
+  padding: var(--space-stack-md);
+  background: var(--chart-bg);
+  border-radius: var(--radius-block);
+}
+
+.title,
+.extrasTitle {
+  margin: 0;
+  font-size: var(--case-card-text-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.root .steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps .step + .step { margin-top: 0; }
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--color-surface-inverse);
+  color: var(--color-text-on-inverse);
+}
+.step[data-auto] {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Seta para a próxima etapa */
+.step + .step::before {
+  content: '→';
+  position: absolute;
+  left: -20px;
+  top: 16px;
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+
+.index {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-accent);
+}
+.step[data-auto] .index { color: var(--color-text-muted); }
+
+.who { font-weight: var(--font-weight-semibold); line-height: 1.25; }
+
+.skill {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+.step .checks {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0.9;
+}
+.checks li + li { margin-top: 0; }
+.checks li::before { content: '✓ '; color: var(--color-accent); }
+.step[data-auto] .checks li::before { color: var(--color-text-muted); }
+
+.extras { display: grid; gap: var(--chart-gap-sm); }
+.root .extrasList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.extrasList li {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--color-surface-muted);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .root .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .step + .step::before { content: '↓'; left: 16px; top: -21px; }
+}
+
+/* O texto do case estiliza todo <code>; as etiquetas de skill têm o próprio tamanho */
+.root .skill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* Duas linhas de três; a seta não aparece no começo da linha */
+.root .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.step:nth-child(3n + 1)::before { content: none; }
+
+@media (max-width: 720px) {
+  .root .steps { grid-template-columns: minmax(0, 1fr); }
+  .step:nth-child(3n + 1)::before { content: '↓'; }
+  .step:first-child::before { content: none; }
+}
+
+.root .extrasList li + li { margin-top: 0; }
+.extrasList .skill { justify-self: start; }
