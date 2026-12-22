@@ -18,13 +18,15 @@ export interface LayerStackProps {
   layers: readonly Layer[]
   /** Índice da camada em destaque (opcional). */
   highlight?: number
+  /** Número da primeira camada (padrão 0). */
+  start?: number
 }
 
 /**
  * Arquitetura em camadas, de cima para baixo: número e nome à esquerda,
  * peças em etiquetas à direita, uma seta entre as camadas. Entram uma a uma, uma vez.
  */
-export function LayerStack({ title, layers, highlight }: LayerStackProps) {
+export function LayerStack({ title, layers, highlight, start = 0 }: LayerStackProps) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: inViewMargin })
   const reduced = useReducedMotion()
@@ -44,7 +46,7 @@ export function LayerStack({ title, layers, highlight }: LayerStackProps) {
             transition={{ ...transition.enter, delay: reduced ? 0 : i * 0.08 }}
           >
             <div className={styles.head}>
-              <span className={styles.number}>{i}</span>
+              <span className={styles.number}>{i + start}</span>
               <span className={styles.name}>
                 {layer.title}
                 {layer.note && <small className={styles.note}>{layer.note}</small>}

@@ -107,30 +107,31 @@ O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura em 65 
 
 Cada padrão encontrado vira um modelo pronto na knowledge do design system, para ser usado tanto por pessoas quanto por agentes de IA. Em vez de cada time redesenhar a mesma tela, todos partem do mesmo ponto.
 
-A varredura cobriu 65 aplicações, 40 de intranet e 25 de extranet, e encontrou 15 padrões que se repetem. A ordem de grandeza é confiável; os números exatos são aproximados.
+A varredura cobriu 65 aplicações, 40 de intranet e 25 de extranet, e encontrou 15 padrões que se repetem.
 
-<table>
-  <thead>
-    <tr><th>#</th><th>Padrão</th><th>Tamanho</th><th>Intranet (de 40)</th><th>Extranet (de 25)</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1</td><td>Consulta: filtro e tabela paginada</td><td>Página</td><td>17</td><td>8</td></tr>
-    <tr><td>2</td><td>Análise: detalhe e decisão</td><td>Página</td><td>13</td><td>1</td></tr>
-    <tr><td>3</td><td>Detalhe em seções</td><td>Página</td><td>14</td><td>6</td></tr>
-    <tr><td>4</td><td>Fluxo em etapas com revisão</td><td>Página</td><td>11</td><td>7</td></tr>
-    <tr><td>5</td><td>Resultado e confirmação de envio</td><td>Página</td><td>7</td><td>8</td></tr>
-    <tr><td>6</td><td>Páginas de erro (404, acesso negado)</td><td>Página</td><td>19</td><td>10</td></tr>
-    <tr><td>7</td><td>Painel de filtros com filtros ativos</td><td>Seção</td><td>13–24</td><td>9–14</td></tr>
-    <tr><td>8</td><td>Bloco de dados rótulo: valor</td><td>Seção</td><td>21</td><td>16</td></tr>
-    <tr><td>9</td><td>Anexos: enviar, listar, remover</td><td>Seção</td><td>29</td><td>13</td></tr>
-    <tr><td>10</td><td>Estado vazio ou de erro, com tentar novamente</td><td>Seção</td><td>26</td><td>13</td></tr>
-    <tr><td>11</td><td>Barra de ações do formulário</td><td>Seção</td><td>14</td><td>8</td></tr>
-    <tr><td>12</td><td>Diálogos: confirmar, excluir, informar, formulário</td><td>Interação</td><td>40</td><td>25</td></tr>
-    <tr><td>13</td><td>Menu de ações da linha</td><td>Interação</td><td>23</td><td>12</td></tr>
-    <tr><td>14</td><td>Grupos de campos: período, contribuinte, endereço, contato, protocolo, decisão</td><td>Interação</td><td colSpan={2}>5–13 cada</td></tr>
-    <tr><td>15</td><td>Exportar e imprimir</td><td>Interação</td><td>23</td><td>14</td></tr>
-  </tbody>
-</table>
+<PatternBars
+  title="15 padrões em 65 aplicações"
+  seriesA={{ label: "Intranet", total: 40 }}
+  seriesB={{ label: "Extranet", total: 25 }}
+  footnote="A ordem de grandeza é confiável; os números exatos são aproximados. Trecho mais claro: faixa estimada."
+  patterns={[
+    { group: "Página", name: "Páginas de erro (404, acesso negado)", a: 19, b: 10 },
+    { group: "Página", name: "Consulta: filtro e tabela paginada", a: 17, b: 8 },
+    { group: "Página", name: "Detalhe em seções", a: 14, b: 6 },
+    { group: "Página", name: "Fluxo em etapas com revisão", a: 11, b: 7 },
+    { group: "Página", name: "Resultado e confirmação de envio", a: 7, b: 8 },
+    { group: "Página", name: "Análise: detalhe e decisão", a: 13, b: 1 },
+    { group: "Seção", name: "Anexos: enviar, listar, remover", a: 29, b: 13 },
+    { group: "Seção", name: "Estado vazio ou de erro, com tentar novamente", a: 26, b: 13 },
+    { group: "Seção", name: "Bloco de dados rótulo: valor", a: 21, b: 16 },
+    { group: "Seção", name: "Painel de filtros com filtros ativos", a: [13, 24], b: [9, 14] },
+    { group: "Seção", name: "Barra de ações do formulário", a: 14, b: 8 },
+    { group: "Interação", name: "Diálogos: confirmar, excluir, informar, formulário", a: 40, b: 25 },
+    { group: "Interação", name: "Exportar e imprimir", a: 23, b: 14 },
+    { group: "Interação", name: "Menu de ações da linha", a: 23, b: 12 },
+    { group: "Interação", name: "Grupos de campos: período, contribuinte, endereço, contato, protocolo, decisão", a: 0, note: "De 5 a 13 aplicações, cada grupo" },
+  ]}
+/>
 
 Os diálogos, por exemplo, aparecem em todas as 65 aplicações. É esse tipo de repetição que vira padrão pronto primeiro.
 
@@ -143,22 +144,23 @@ Com o uso de IA crescendo, o design system precisava ser lido por agentes, não 
 - **Mapa de paridade:** para cada componente do Angular Material, o equivalente no Antichaos, com a API lado a lado.
 - **Templates de padrões:** formulário básico, formulário de CNPJ e outros. A partir deles, a IA gera telas novas já dentro do padrão, e os times ficam mais consistentes entre si.
 
-Por trás disso, a knowledge é organizada em camadas, com um princípio que atravessa tudo: cada fato tem um único lugar onde é escrito. O resto é gerado a partir dele, e quando aparecem duas cópias, um verificador acusa. A documentação viaja dentro do pacote, junto com o código, então o projeto que instala uma versão lê a documentação daquela versão.
+Por trás disso, a knowledge é feita para a IA navegar. Tudo começa no CLAUDE.md (ou no AGENTS.md, para as outras ferramentas), que a instalação do pacote já grava no projeto. De lá, a IA desce só até onde precisa, abrindo o trecho certo em vez de ler tudo. Cada fato tem um único lugar onde é escrito, e a documentação vem dentro do pacote, na mesma versão do código.
 
 <LayerStack
-  title="Arquitetura da knowledge"
-  highlight={1}
+  title="Como a IA navega a knowledge, a partir do CLAUDE.md"
+  start={1}
+  highlight={0}
   layers={[
-    { title: "Fontes", items: ["Figma DS SEFA 2026", "zeroheight", "Decisões do time", "Mineração de 65 repositórios do GitLab"] },
-    { title: "Fonte única", note: "escrita à mão", items: ["Código (.ts, .html, .scss)", "_tokens.scss", "Guia <componente>.md", "knowledge/*.md"] },
-    { title: "Gerado", note: "scripts de build", items: ["docs/api/<seletor>.md e .json", "custom-elements.json", "llms.txt", "llms-full.txt", "tokens-reference.md", "Páginas do Storybook", "Changelog", "Índices"] },
-    { title: "Guardas", note: "antes do build", items: ["Verificação de docs desatualizadas", "ESLint, Stylelint, Sonar", "Evals com e sem os docs", "Testes do MCP"] },
-    { title: "Instruções para agentes", items: ["AGENTS.md", "CLAUDE.md", "Skills", "Agentes ds-frontend-dev e ds-qa"] },
-    { title: "Pacote npm", items: ["Código", "Estilos", "Docs", "Knowledge", "Skills", "MCP", "Regras de ESLint e Stylelint"] },
-    { title: "Consumidor", note: "ao instalar", items: ["Skills", "CLAUDE.md e AGENTS.md", "Copilot, Cursor, Junie", ".mcp.json"] },
-    { title: "Uso", items: ["Pessoas, no Storybook", "IA, lendo os arquivos e chamando o MCP"] },
+    { title: "CLAUDE.md e AGENTS.md", note: "ponto de entrada", items: ["Bloco do Antichaos gravado na instalação", "Ordem de consulta antes de criar algo", "Índice com intervalos de linhas", "Regras de tokens, ícones e IDs de teste"] },
+    { title: "llms.txt", note: "índice para IA", items: ["Lista curta de tudo o que existe", "llms-full.txt, tudo num arquivo só"] },
+    { title: "Contrato do componente", note: "docs/api/<seletor>.md", items: ["Inputs e valores permitidos", "Outputs", "Teclado", "Quando usar e o que usar no lugar", "Combinações inválidas"] },
+    { title: "Knowledge", note: "knowledge/*.md", items: ["Decisões: regra a seguir", "Mecanismos: como funciona por dentro", "Lacunas: o que a IA não deve resolver sozinha", "Auditorias datadas", "Planos futuros"] },
+    { title: "Regras e desempate", note: "RULES.md e DESIGN.md", items: ["12 regras, de obrigatórias a recomendadas", "Qual documento vence em cada tipo de decisão"] },
+    { title: "Atalho pelo MCP", note: "mesmos arquivos", items: ["Achar o componente", "Ver o contrato", "Sugerir token", "Validar o uso", "Auditar e migrar"] },
   ]}
 />
+
+Cada arquivo da knowledge diz o tipo e o quanto confiar nele: uma decisão é regra, uma lacuna é aviso para a IA não inventar, e uma auditoria é uma fotografia que pode estar velha.
 
 ### Um design system legível para agentes
 

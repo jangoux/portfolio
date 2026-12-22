@@ -1,3 +1,4 @@
+import { PatternBars } from './PatternBars'
 import { LayerStack } from './LayerStack'
 import type { MDXComponents } from 'mdx/types'
 import { FeaturePair } from './FeaturePair'
@@ -35,6 +36,7 @@ function textOf(node: ReactNode): string {
 
 /** Componentes disponíveis dentro dos MDX dos cases, sem precisar importar. */
 export const mdxComponents: MDXComponents = {
+  PatternBars,
   LayerStack,
   Figure,
   AgentReadinessMeter,
