@@ -153,6 +153,12 @@ Um princípio atravessa tudo: cada fato tem um único lugar onde é escrito. O r
   title="As paradas da knowledge"
   stops={knowledgeStops}
   examplesLabel="Exemplos"
+  links={[
+    [0, 3, "aponta, sem repetir"],
+    [4, 2, "manda no desempate"],
+    [5, 2, "lê"],
+    [5, 3, "lê"],
+  ]}
 />
 
 ### Um design system legível para agentes
@@ -190,6 +196,7 @@ Não existe um time dedicado ao Antichaos. Quem contribui faz isso na esteira do
 
 <SkillsFlow
   title="Do pedido ao merge"
+  legendTitle="Papéis: quem faz o quê"
   description="Fluxo: uma tarefa vai para o dev de design system ou para o dev de front. Os dois passam pela revisão de tech lead e depois pela de QA. Se não passar, volta para quem construiu. Se passar, segue para o build e o Storybook, depois o Sonar, e então o merge. A knowledge do design system alimenta as quatro skills."
   legend={[
     { role: "Dev de DS", skill: "angular-design-system", text: "Todo o conhecimento do design system, as regras, qualidade de código e boas práticas." },

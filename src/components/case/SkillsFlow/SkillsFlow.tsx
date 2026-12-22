@@ -8,6 +8,8 @@ export interface SkillsFlowProps {
   title: string
   /** O que cada skill sabe, mostrado embaixo do fluxo. */
   legend: readonly { skill: string; role: string; text: string }[]
+  /** Título acima da legenda dos papéis. */
+  legendTitle?: string
   /** Descrição do fluxo para leitor de tela. */
   description: string
 }
@@ -49,7 +51,7 @@ const FEEDS = ['M270 76 V136', 'M166 76 V300 H180', 'M505 76 V199', 'M715 76 V19
  * Fluxo das skills, no estilo de user flow: da tarefa ao merge, com a knowledge
  * alimentando cada papel e a volta quando a revisão não passa. As linhas se desenham uma vez.
  */
-export function SkillsFlow({ title, legend, description }: SkillsFlowProps) {
+export function SkillsFlow({ title, legend, legendTitle, description }: SkillsFlowProps) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: inViewMargin })
   const reduced = useReducedMotion()
@@ -123,6 +125,7 @@ export function SkillsFlow({ title, legend, description }: SkillsFlowProps) {
         </svg>
       </div>
 
+      {legendTitle && <p className={styles.legendTitle}>{legendTitle}</p>}
       <dl className={styles.legend}>
         {legend.map((l) => (
           <div key={l.skill} className={styles.legendItem}>
