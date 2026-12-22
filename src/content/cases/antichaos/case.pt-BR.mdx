@@ -22,7 +22,6 @@ metricas_destaque:
 import img01StorybookCapa from './imagens/01-storybook-capa.jpg'
 import img02StorybookContribuir from './imagens/02-storybook-contribuir-e-novidades.jpg'
 import img04StorybookTokens from './imagens/04-storybook-tokens-recorte.jpg'
-import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
 import img06ModalDaePix from './imagens/06-modal-dae-pix.png'
 import img07Confirmacao from './imagens/07-padrao-confirmacao.webp'
 import img08Etapas from './imagens/08-padrao-etapas.webp'
@@ -172,18 +171,13 @@ Para isso, usei o Design System AI Agent Readiness Checker, da zeroheight. A pri
 
 ### Um servidor MCP
 
-Uma das coisas que o readiness checker propôs foi um servidor MCP. Ele vem dentro do pacote e é instalado junto com o `npm install`. Com ele, a IA do projeto (Claude Code, Copilot, Cursor ou Junie) consulta o design system em vez de chutar. Roda localmente, sem acessar a internet.
+Uma das coisas que o readiness checker propôs foi um servidor MCP. A finalidade dele é ser a fonte da verdade dentro da IDE dos devs: alimentado pela knowledge, dá a eles toda a informação para montar interfaces alinhadas com os padrões da nossa TI.
 
-Além de consultar componentes e tokens, adicionei comandos que facilitam a vida dos devs, inclusive para refatorar aplicações que já existem:
+Ele também tem alguns comandos, como:
 
-- **Tokenização:** encontra cores, espaçamentos e tamanhos escritos à mão e troca pelo token certo.
-- **IDs de teste:** aplica os `data-testid` que faltam, seguindo o mesmo padrão do QA.
-- **Migração:** troca componentes do Angular Material pelos equivalentes do Antichaos, usando o mapa de paridade.
-- **Conformidade:** dá a nota de aderência da aplicação ao design system.
-- **Acessibilidade:** dá a nota no WCAG 2.1 AA e aponta as correções.
-- **Escolha de componente:** diz qual usar quando vários parecem servir.
-
-<Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
+- **Tokenização:** troca valores escritos à mão pelo token certo.
+- **IDs de teste:** aplica os IDs que faltam.
+- **Migração:** troca componentes do Angular Material pelos do Antichaos.
 
 ## Componentes em escala
 
