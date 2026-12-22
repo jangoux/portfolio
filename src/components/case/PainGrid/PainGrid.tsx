@@ -7,6 +7,8 @@ export interface Pain {
   /** Linha curta abaixo do destaque. */
   statLabel?: string
   text: string
+  /** Vários números lado a lado, cada um com a sua legenda (no lugar de stat). */
+  stats?: readonly { value: string; label: string }[]
   /** O destaque é uma fala, não um número. */
   quote?: boolean
 }
@@ -23,6 +25,16 @@ export function PainGrid({ items }: { items: readonly Pain[] }) {
             <p className={styles.stat} data-quote={p.quote || undefined} data-long={(!p.quote && p.stat.length > 6) || undefined}>
               {p.stat}
             </p>
+          )}
+          {p.stats && (
+            <dl className={styles.pair}>
+              {p.stats.map((st) => (
+                <div key={st.label}>
+                  <dt className={styles.stat}>{st.value}</dt>
+                  <dd className={styles.statLabel}>{st.label}</dd>
+                </div>
+              ))}
+            </dl>
           )}
           <p className={styles.statLabel}>{p.statLabel}</p>
           </div>
