@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react'
 import styles from './TimeCompare.module.css'
 
 export interface TimeRow {
-  label: string
+  /** Pode ter trechos em <strong>. */
+  label: ReactNode
   /** Tempo relativo, de 0 a 100 (100 = referência). */
   value: number
   /** Texto à direita da barra, ex.: "−85%". */
@@ -21,8 +23,8 @@ export function TimeCompare({ title, rows, footnote }: TimeCompareProps) {
     <figure className={styles.root} data-wide>
       <figcaption className={styles.title}>{title}</figcaption>
       <dl className={styles.rows}>
-        {rows.map((r) => (
-          <div key={r.label} className={styles.row}>
+        {rows.map((r, i) => (
+          <div key={i} className={styles.row}>
             <dt className={styles.label}>{r.label}</dt>
             <dd className={styles.bar}>
               <span className={styles.fill} data-highlight={r.highlight || undefined} style={{ width: `${r.value}%` }} />
