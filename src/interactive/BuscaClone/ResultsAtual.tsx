@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './Icon'
 import { FindBar, type FindFields } from './FindBar'
+import { scrollIntoViewport } from './scrollViewport'
 import { brDate, filterChips, type BuscaClone, type CloneAto, type Filters } from './types'
 import styles from './ResultsAtual.module.css'
 
@@ -156,12 +157,7 @@ export function ResultsAtual({ data, list, filters, findOpen = false, perPage: i
   useEffect(() => {
     if (!currentKey) return
     const id = requestAnimationFrame(() => {
-      const mark = root.current?.querySelector('mark[data-current]')
-      const viewport = root.current?.closest('[data-scroll-viewport]')
-      if (!mark || !viewport) return
-      const m = mark.getBoundingClientRect()
-      const v = viewport.getBoundingClientRect()
-      viewport.scrollTo({ top: viewport.scrollTop + m.top - v.top - v.height / 2, behavior: 'smooth' })
+      scrollIntoViewport(root.current?.querySelector('mark[data-current]'))
     })
     return () => cancelAnimationFrame(id)
   }, [currentKey])

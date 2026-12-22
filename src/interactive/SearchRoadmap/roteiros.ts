@@ -103,3 +103,14 @@ ROTEIROS.heroIcms = [
 
 /** O topo do case reveza estas buscas, sem parar. */
 export const HERO_LOOP = [ROTEIROS.hero, ROTEIROS.heroIcms]
+
+/** Categorias como diretório: a categoria abre um balão com as subcategorias, como no site antigo. */
+ROTEIROS.diretorio = [
+  { kind: 'click', target: 'button[role="tab"]', label: 'Categorias' },
+  { kind: 'wait', ms: 600 },
+  { kind: 'click', target: '[data-esfera="ESTADUAL"] button[data-cat]', label: 'Portaria' },
+  { kind: 'wait', ms: 1200 },
+  { kind: 'point', target: 'button[data-cat-sub]', label: 'Conjunta' },
+  { kind: 'wait', ms: 600 },
+  { kind: 'click', target: 'button[data-cat-sub]', label: 'SEFA' },
+]

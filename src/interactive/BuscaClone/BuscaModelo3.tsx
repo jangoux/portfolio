@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
@@ -38,6 +38,7 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
   const set = (k: keyof Filters) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }))
   // Busca "de mentira" com um respiro: spinner no botão e esqueleto nos resultados
   const [loading, setLoading] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
   // Ato aberto pela epígrafe: a tela troca para a visualização do ato
   const [ato, setAto] = useState<CloneAto | null>(null)
   // Favoritos da sessão: o marcador no resultado ou no ato; aparecem em "Meus Favoritos", no topo dos Destaques
@@ -46,11 +47,13 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
   const openAto = (a: CloneAto) => {
     setAto(a)
     // a tela do ato começa do topo, mesmo dentro de uma janela recortada
-    document.querySelectorAll('[data-scroll-viewport]').forEach((v) => v.scrollTo({ top: 0 }))
+    root.current?.closest('[data-scroll-viewport]')?.scrollTo({ top: 0 })
   }
   const search = (f: Filters) => {
     setDraft(f)
     setApplied(f)
+    // os resultados começam do topo, mesmo dentro de uma janela recortada
+    root.current?.closest('[data-scroll-viewport]')?.scrollTo({ top: 0 })
     if (reduced) return
     setLoading(true)
     window.setTimeout(() => setLoading(false), 650)
@@ -64,7 +67,7 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
 
   if (ato) {
     return (
-      <div className={styles.page} lang="pt-BR">
+      <div ref={root} className={styles.page} lang="pt-BR">
         <AtoView
           data={data}
           ato={ato}
@@ -82,7 +85,7 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
   }
 
   return (
-    <div className={styles.page} data-search-only={searchOnly || undefined} lang="pt-BR">
+    <div ref={root} className={styles.page} data-search-only={searchOnly || undefined} lang="pt-BR">
       {applied && (
         <p className={styles.crumbs}>
           <b>{ui.resultadosMigalha}</b>

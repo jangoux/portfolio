@@ -896,3 +896,46 @@
 .favZoom .hlTitle { margin-bottom: 10px; font-size: 15px; }
 .favZoom .favList { font-size: 11px; line-height: 1.35; }
 .scaled { width: 100%; min-width: 0; }
+
+/* Categorias como diretório: o balão com as subcategorias, com setinha */
+.catItem { position: relative; }
+.catPop {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--busca-border);
+  border-radius: 8px;
+  background: var(--busca-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+}
+.catPop::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 22px;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid var(--busca-border);
+  border-left: 1px solid var(--busca-border);
+  background: var(--busca-bg);
+  rotate: 45deg;
+}
+.catSub {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--busca-text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.catSub:hover,
+.catSub[data-demo-focus] { background: var(--busca-panel); color: var(--busca-link); }
+.catSub:first-child { font-weight: 600; }

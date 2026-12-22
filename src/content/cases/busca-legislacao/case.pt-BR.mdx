@@ -31,6 +31,7 @@ import { BuscaDestaques, BuscaFavoritos } from '../../../interactive/BuscaClone'
 import { ROTEIROS } from '../../../interactive/SearchRoadmap'
 
 export const roteiroCtrlF = ROTEIROS.ctrlf
+export const roteiroDiretorio = ROTEIROS.diretorio
 export const filtrosCtrlF = { tipo: '', subcategoria: '', numero: '', ano: '', ementa: '', texto: '', situacao: 'Todas', inicio: '2020-01-01', fim: '' }
 
 export const hero = <BuscaHero data={buscaClone} title="Busca Legislação · SEFA/PA" />
@@ -249,6 +250,12 @@ Até ali, as melhorias pediam que o usuário se adaptasse à ferramenta. Faltava
   findOpen
   framed
 />
+
+### Navegar como num diretório
+
+Também descobrimos que parte dos usuários achava complexo usar filtros de pesquisa. Por isso, as categorias ganharam balões com as subcategorias disponíveis, para uma navegação parecida com a do site antigo, no estilo de diretório.
+
+<BuscaHero data={buscaClone} title="Categorias como diretório" steps={roteiroDiretorio} framed />
 
 ## Resultados
 
