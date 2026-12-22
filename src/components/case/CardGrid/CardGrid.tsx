@@ -22,15 +22,18 @@ export interface CardGridItem {
 export function CardGrid({ items }: { items: readonly CardGridItem[] }) {
   return (
     <ul role="list" className={styles.grid} data-wide>
-      {items.map((it) => (
+      {items.map((it, i) => (
         <li key={it.title} className={styles.card}>
+          <span className={styles.top}>
           {it.icon && (
             <span className={styles.icon}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={ICONS[it.icon]} />
               </svg>
             </span>
           )}
+            <span className={styles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </span>
           <p className={styles.title}>{it.title}</p>
           <p className={styles.text}>{it.text}</p>
         </li>

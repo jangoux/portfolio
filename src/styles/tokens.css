@@ -235,6 +235,7 @@
   --case-card-padding: var(--primitive-space-6);
   --case-card-radius: var(--radius-block);
   --case-card-bg: var(--color-surface);
+  --card-grid-title-size: clamp(20px, 1.6vw, 24px);
   --case-card-fg: var(--color-text);
   --case-card-bg-hover: var(--color-surface-hover);
 
