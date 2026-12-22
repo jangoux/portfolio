@@ -10,7 +10,11 @@ export interface KnowledgeStop {
   /** O que é, em uma frase. */
   summary: string
   /** Exemplos concretos do que tem ali. */
-  examples: readonly string[]
+  examples?: readonly string[]
+  /** Sequências passo a passo, ex.: pedido → ferramenta → fonte → resposta. */
+  flows?: readonly (readonly string[])[]
+  /** Rótulos das colunas das sequências. */
+  flowLabels?: readonly string[]
 }
 
 export interface KnowledgeExplorerProps {
@@ -46,11 +50,34 @@ export function KnowledgeExplorer({ title, stops, links = [] }: KnowledgeExplore
             >
               <span className={styles.name}>{s.label}</span>
               <p className={styles.summary}>{s.summary}</p>
-              <ul role="list" className={styles.examples}>
-                {s.examples.map((ex) => (
-                  <li key={ex}>{ex}</li>
-                ))}
-              </ul>
+              {s.examples && (
+                <ul role="list" className={styles.examples}>
+                  {s.examples.map((ex) => (
+                    <li key={ex}>{ex}</li>
+                  ))}
+                </ul>
+              )}
+              {s.flows && (
+                <div className={styles.flows}>
+                  {s.flowLabels && (
+                    <div className={styles.flowHead} aria-hidden="true">
+                      {s.flowLabels.map((l) => (
+                        <span key={l}>{l}</span>
+                      ))}
+                    </div>
+                  )}
+                  {s.flows.map((f) => (
+                    <ol key={f.join()} className={styles.flow}>
+                      {f.map((step, j) => (
+                        <li key={step} data-last={j === f.length - 1 || undefined}>
+                          {s.flowLabels && <span className={styles.srOnly}>{s.flowLabels[j]}: </span>}
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                  ))}
+                </div>
+              )}
               {leans.length > 0 && (
                 <p className={styles.leans}>
                   {leans.map(([, to, verb]) => `${verb} ${stops[to].label}`).join(' · ')}

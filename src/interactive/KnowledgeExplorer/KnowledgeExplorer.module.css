@@ -78,3 +78,57 @@
   color: var(--color-text-muted);
 }
 .leans::before { content: '↳ '; font-style: normal; }
+
+/* Sequências do MCP: pedido → ferramenta → fonte → resposta */
+.flows { display: grid; gap: 8px; margin-top: 2px; }
+
+.flowHead,
+.root .flow {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr 1fr;
+  gap: 22px;
+}
+
+.flowHead span {
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.root .flow { margin: 0; padding: 0; list-style: none; }
+.root .flow li + li { margin-top: 0; }
+.flow li {
+  position: relative;
+  padding: 6px 10px;
+  border: 1px solid var(--color-surface-muted);
+  border-radius: 8px;
+  background: var(--chart-bg);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.flow li:not([data-last])::after {
+  content: '→';
+  position: absolute;
+  right: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+}
+.flow li[data-last] { border-color: var(--color-text); font-weight: var(--font-weight-semibold); }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .flowHead { display: none; }
+  .root .flow { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .flow li:not([data-last])::after { content: '↓'; right: auto; left: 12px; top: auto; bottom: -19px; transform: none; }
+}

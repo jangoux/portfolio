@@ -51,11 +51,13 @@ export const knowledgeStops: KnowledgeStop[] = [
   },
   {
     label: 'MCP',
-    summary: 'Em vez de abrir arquivos, a IA pergunta direto ao design system. As respostas vêm dos mesmos arquivos da versão instalada.',
-    examples: [
-      '"Preciso mostrar uma contagem" → antichaos-badge',
-      'variant="alert" não existe. Use: neutral, info, success, danger.',
-      '16px → --space-md',
+    summary: 'A IA traduz o pedido numa ferramenta do MCP. O MCP não guarda cópia própria: busca a resposta nos arquivos da versão instalada e devolve só o que interessa.',
+    flowLabels: ['Pedido', 'Ferramenta', 'Onde o MCP lê', 'Resposta'],
+    flows: [
+      ['"Preciso mostrar uma contagem"', 'antichaos_find_component', 'Contratos dos componentes', 'antichaos-badge'],
+      ['<antichaos-badge variant="alert">', 'antichaos_validate_usage', 'Contrato do badge', '"alert" não existe: use danger'],
+      ['padding: 16px', 'antichaos_suggest_tokens', 'Referência de tokens', '--space-md'],
+      ['"Este projeto segue o DS?"', 'antichaos_audit', 'Regras e knowledge', 'Nota de aderência e correções'],
     ],
   },
 ]
