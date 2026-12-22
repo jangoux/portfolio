@@ -8,10 +8,22 @@
 }
 
 .text {
+  position: relative;
   font-size: var(--case-subhead-size);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
   letter-spacing: -0.01em;
+}
+
+/* Aspa grande abrindo a citação */
+.text::before {
+  content: '“';
+  display: block;
+  height: 0.6em;
+  font-family: var(--font-display);
+  font-size: 3em;
+  line-height: 1;
+  color: var(--color-accent);
 }
 
 .text > * + * {
