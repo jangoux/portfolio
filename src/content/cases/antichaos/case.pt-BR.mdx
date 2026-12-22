@@ -100,50 +100,6 @@ Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Fiz dua
 
 Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
-## Um componente, vários produtos
-
-Um componente do design system não melhora só uma tela. Quando ele entra no Antichaos, chega a todos os produtos de uma vez.
-
-O melhor exemplo é o modal de pagamento do DAE, o documento de arrecadação da SEFA. Cada sistema tinha o seu, e alguns não ofereciam o pagamento por PIX. Com o modal no design system, o DAE com PIX passa a existir em todos os produtos que usam o componente.
-
-O ganho é dos dois lados. O contribuinte paga do jeito mais fácil, pelo celular, na hora. E nenhum time precisa construir o PIX por conta própria.
-
-<Figure src={img06ModalDaePix} alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE" backdrop />
-
-### Padrões prontos, a partir do que já existe
-
-O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura em 65 repositórios do nosso GitLab, com as aplicações dos últimos quatro anos, para encontrar os padrões que mais se repetem, não só no visual, mas também no código.
-
-Cada padrão encontrado vira um modelo pronto na knowledge do design system, para ser usado tanto por pessoas quanto por agentes de IA. Em vez de cada time redesenhar a mesma tela, todos partem do mesmo ponto.
-
-A varredura cobriu 65 aplicações, 40 de intranet e 25 de extranet, e encontrou 15 padrões que se repetem.
-
-<PatternBars
-  title="15 padrões em 65 aplicações"
-  seriesA={{ label: "Intranet", total: 40 }}
-  seriesB={{ label: "Extranet", total: 25 }}
-  footnote="A ordem de grandeza é confiável; os números exatos são aproximados. Trecho mais claro: faixa estimada."
-  patterns={[
-    { group: "Página", name: "Páginas de erro (404, acesso negado)", a: 19, b: 10 },
-    { group: "Página", name: "Consulta: filtro e tabela paginada", a: 17, b: 8 },
-    { group: "Página", name: "Detalhe em seções", a: 14, b: 6 },
-    { group: "Página", name: "Fluxo em etapas com revisão", a: 11, b: 7 },
-    { group: "Página", name: "Resultado e confirmação de envio", a: 7, b: 8 },
-    { group: "Página", name: "Análise: detalhe e decisão", a: 13, b: 1 },
-    { group: "Seção", name: "Anexos: enviar, listar, remover", a: 29, b: 13 },
-    { group: "Seção", name: "Estado vazio ou de erro, com tentar novamente", a: 26, b: 13 },
-    { group: "Seção", name: "Bloco de dados rótulo: valor", a: 21, b: 16 },
-    { group: "Seção", name: "Painel de filtros com filtros ativos", a: [13, 24], b: [9, 14] },
-    { group: "Seção", name: "Barra de ações do formulário", a: 14, b: 8 },
-    { group: "Interação", name: "Diálogos: confirmar, excluir, informar, formulário", a: 40, b: 25 },
-    { group: "Interação", name: "Exportar e imprimir", a: 23, b: 14 },
-    { group: "Interação", name: "Menu de ações da linha", a: 23, b: 12 },
-    { group: "Interação", name: "Grupos de campos: período, contribuinte, endereço, contato, protocolo, decisão", a: 0, note: "De 5 a 13 aplicações, cada grupo" },
-  ]}
-/>
-
-Os diálogos, por exemplo, aparecem em todas as 65 aplicações. É esse tipo de repetição que vira padrão pronto primeiro.
-
 ## Da biblioteca visual para base de conhecimento
 
 Com o uso de IA crescendo, o design system precisava ser lido por agentes, não só por pessoas.
@@ -219,6 +175,50 @@ Além de consultar componentes e tokens, adicionei comandos que facilitam a vida
 - **Escolha de componente:** diz qual usar quando vários parecem servir.
 
 <Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
+
+## Um componente, vários produtos
+
+Um componente do design system não melhora só uma tela. Quando ele entra no Antichaos, chega a todos os produtos de uma vez.
+
+O melhor exemplo é o modal de pagamento do DAE, o documento de arrecadação da SEFA. Cada sistema tinha o seu, e alguns não ofereciam o pagamento por PIX. Com o modal no design system, o DAE com PIX passa a existir em todos os produtos que usam o componente.
+
+O ganho é dos dois lados. O contribuinte paga do jeito mais fácil, pelo celular, na hora. E nenhum time precisa construir o PIX por conta própria.
+
+<Figure src={img06ModalDaePix} alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE" backdrop />
+
+### Padrões prontos, a partir do que já existe
+
+O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura em 65 repositórios do nosso GitLab, com as aplicações dos últimos quatro anos, para encontrar os padrões que mais se repetem, não só no visual, mas também no código.
+
+Cada padrão encontrado vira um modelo pronto na knowledge do design system, para ser usado tanto por pessoas quanto por agentes de IA. Em vez de cada time redesenhar a mesma tela, todos partem do mesmo ponto.
+
+A varredura cobriu 65 aplicações, 40 de intranet e 25 de extranet, e encontrou 15 padrões que se repetem.
+
+<PatternBars
+  title="15 padrões em 65 aplicações"
+  seriesA={{ label: "Intranet", total: 40 }}
+  seriesB={{ label: "Extranet", total: 25 }}
+  footnote="A ordem de grandeza é confiável; os números exatos são aproximados. Trecho mais claro: faixa estimada."
+  patterns={[
+    { group: "Página", name: "Páginas de erro (404, acesso negado)", a: 19, b: 10 },
+    { group: "Página", name: "Consulta: filtro e tabela paginada", a: 17, b: 8 },
+    { group: "Página", name: "Detalhe em seções", a: 14, b: 6 },
+    { group: "Página", name: "Fluxo em etapas com revisão", a: 11, b: 7 },
+    { group: "Página", name: "Resultado e confirmação de envio", a: 7, b: 8 },
+    { group: "Página", name: "Análise: detalhe e decisão", a: 13, b: 1 },
+    { group: "Seção", name: "Anexos: enviar, listar, remover", a: 29, b: 13 },
+    { group: "Seção", name: "Estado vazio ou de erro, com tentar novamente", a: 26, b: 13 },
+    { group: "Seção", name: "Bloco de dados rótulo: valor", a: 21, b: 16 },
+    { group: "Seção", name: "Painel de filtros com filtros ativos", a: [13, 24], b: [9, 14] },
+    { group: "Seção", name: "Barra de ações do formulário", a: 14, b: 8 },
+    { group: "Interação", name: "Diálogos: confirmar, excluir, informar, formulário", a: 40, b: 25 },
+    { group: "Interação", name: "Exportar e imprimir", a: 23, b: 14 },
+    { group: "Interação", name: "Menu de ações da linha", a: 23, b: 12 },
+    { group: "Interação", name: "Grupos de campos: período, contribuinte, endereço, contato, protocolo, decisão", a: 0, note: "De 5 a 13 aplicações, cada grupo" },
+  ]}
+/>
+
+Os diálogos, por exemplo, aparecem em todas as 65 aplicações. É esse tipo de repetição que vira padrão pronto primeiro.
 
 ## Qualidade sem um time dedicado
 
