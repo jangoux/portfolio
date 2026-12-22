@@ -24,6 +24,8 @@ import img02StorybookContribuir from './imagens/02-storybook-contribuir-e-novida
 import img03StorybookCatalogo from './imagens/03-storybook-catalogo.jpg'
 import img04StorybookTokens from './imagens/04-storybook-tokens.jpg'
 import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
+import img06ModalDaePix from './imagens/06-modal-dae-pix.png'
+import { knowledgeStops } from './dados/knowledge-explorer'
 import { ScreenshotHero } from '../../../interactive/BuscaHero'
 
 export const hero = <ScreenshotHero title="Antichaos · Storybook" src={img01StorybookCapa} alt="Capa do Storybook do Antichaos" />
@@ -90,6 +92,50 @@ Fiz duas coisas. Primeiro, um construtor no Storybook para montar essas etiqueta
 
 O impacto vai além do QA. Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
+## Um componente, vários produtos
+
+Um componente do design system não melhora só uma tela. Quando ele entra no Antichaos, chega a todos os produtos de uma vez.
+
+O melhor exemplo é o modal de pagamento do DAE, o documento de arrecadação da SEFA. Cada sistema tinha o seu, e alguns não ofereciam o pagamento por PIX. Com o modal no design system, o DAE com PIX passa a existir em todos os produtos que usam o componente.
+
+O ganho é dos dois lados. O contribuinte paga do jeito mais fácil, pelo celular, na hora. E nenhum time precisa construir o PIX por conta própria.
+
+<Figure src={img06ModalDaePix} alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE" backdrop />
+
+### Padrões prontos, a partir do que já existe
+
+O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura em 65 repositórios do nosso GitLab, com as aplicações dos últimos quatro anos, para encontrar os padrões que mais se repetem, não só no visual, mas também no código.
+
+Cada padrão encontrado vira um modelo pronto na knowledge do design system, para ser usado tanto por pessoas quanto por agentes de IA. Em vez de cada time redesenhar a mesma tela, todos partem do mesmo ponto.
+
+A varredura cobriu 65 aplicações, 40 de intranet e 25 de extranet, e encontrou 15 padrões que se repetem.
+
+<PatternBars
+  title="15 padrões em 65 aplicações"
+  seriesA={{ label: "Intranet", total: 40 }}
+  seriesB={{ label: "Extranet", total: 25 }}
+  footnote="A ordem de grandeza é confiável; os números exatos são aproximados. Trecho mais claro: faixa estimada."
+  patterns={[
+    { group: "Página", name: "Páginas de erro (404, acesso negado)", a: 19, b: 10 },
+    { group: "Página", name: "Consulta: filtro e tabela paginada", a: 17, b: 8 },
+    { group: "Página", name: "Detalhe em seções", a: 14, b: 6 },
+    { group: "Página", name: "Fluxo em etapas com revisão", a: 11, b: 7 },
+    { group: "Página", name: "Resultado e confirmação de envio", a: 7, b: 8 },
+    { group: "Página", name: "Análise: detalhe e decisão", a: 13, b: 1 },
+    { group: "Seção", name: "Anexos: enviar, listar, remover", a: 29, b: 13 },
+    { group: "Seção", name: "Estado vazio ou de erro, com tentar novamente", a: 26, b: 13 },
+    { group: "Seção", name: "Bloco de dados rótulo: valor", a: 21, b: 16 },
+    { group: "Seção", name: "Painel de filtros com filtros ativos", a: [13, 24], b: [9, 14] },
+    { group: "Seção", name: "Barra de ações do formulário", a: 14, b: 8 },
+    { group: "Interação", name: "Diálogos: confirmar, excluir, informar, formulário", a: 40, b: 25 },
+    { group: "Interação", name: "Exportar e imprimir", a: 23, b: 14 },
+    { group: "Interação", name: "Menu de ações da linha", a: 23, b: 12 },
+    { group: "Interação", name: "Grupos de campos: período, contribuinte, endereço, contato, protocolo, decisão", a: 0, note: "De 5 a 13 aplicações, cada grupo" },
+  ]}
+/>
+
+Os diálogos, por exemplo, aparecem em todas as 65 aplicações. É esse tipo de repetição que vira padrão pronto primeiro.
+
 ## Da biblioteca visual para base de conhecimento
 
 Com o uso de IA crescendo, o design system precisava ser lido por agentes, não só por pessoas.
@@ -98,6 +144,22 @@ Com o uso de IA crescendo, o design system precisava ser lido por agentes, não 
 - **design.md e skills:** as boas práticas alinhadas com os devs, nos papéis de desenvolvimento, tech lead e QA.
 - **Mapa de paridade:** para cada componente do Angular Material, o equivalente no Antichaos, com a API lado a lado.
 - **Templates de padrões:** formulário básico, formulário de CNPJ e outros. A partir deles, a IA gera telas novas já dentro do padrão, e os times ficam mais consistentes entre si.
+
+Por trás disso, a knowledge é feita para a IA navegar. Tudo começa no CLAUDE.md (ou no AGENTS.md, para as outras ferramentas), que a instalação do pacote já grava no projeto. De lá, a IA desce só até onde precisa, abrindo o trecho certo em vez de ler tudo.
+
+Um princípio atravessa tudo: cada fato tem um único lugar onde é escrito. O resto é gerado a partir dele, e a documentação vem dentro do pacote, na mesma versão do código.
+
+<KnowledgeExplorer
+  title="As paradas da knowledge"
+  stops={knowledgeStops}
+  links={[
+    [0, 3, "aponta para a"],
+    [1, 2, "leva ao"],
+    [4, 2, "decide entre fontes, como o"],
+    [5, 2, "lê o"],
+    [5, 3, "lê a"],
+  ]}
+/>
 
 ### Um design system legível para agentes
 
@@ -127,6 +189,39 @@ Além de consultar componentes e tokens, adicionei comandos que facilitam a vida
 - **Escolha de componente:** diz qual usar quando vários parecem servir.
 
 <Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
+
+## Skills: o time de design system dentro da IA
+
+Não existe um time dedicado ao Antichaos. Quem contribui faz isso na esteira do próprio produto. Para a qualidade não depender de quem está disponível, cada papel de um time de design system virou uma skill: um conjunto de instruções que a IA carrega quando a tarefa pede.
+
+<SkillsFlow
+  title="Do pedido ao merge"
+  legendTitle="Papéis: quem faz o quê"
+  description="Fluxo: uma tarefa vai para o dev de design system ou para o dev de front. Os dois passam pela revisão de tech lead e depois pela de QA. Se não passar, volta para quem construiu. Se passar, segue para o build e o Storybook, depois o Sonar, e então o merge. A knowledge do design system alimenta as quatro skills."
+  legend={[
+    { role: "Dev de DS", skill: "angular-design-system", text: "Todo o conhecimento do design system, as regras, qualidade de código e boas práticas." },
+    { role: "Dev de front", skill: "angular-frontend", text: "Herda a knowledge e as regras de design; parte dos padrões prontos." },
+    { role: "Tech lead", skill: "angular-tech-lead", text: "Contrato, API e documentação coerentes; nada quebra quem já usa." },
+    { role: "QA", skill: "angular-qa", text: "Testes, cobertura, acessibilidade WCAG 2.1 AA, lint e performance." },
+  ]}
+/>
+
+Além delas, três skills de reforço: uma migra telas do Angular Material para o Antichaos, outra dá a nota de aderência ao design system, com mínimo de 70%, e a última compara os tokens com o Figma. Às vezes é o Figma que está errado.
+
+Dois agentes juntam essas skills: um que constrói, seguindo a skill de front, e outro que valida, seguindo a de QA. As mesmas skills vão para os produtos na instalação do pacote, então quem usa o Antichaos recebe junto o jeito certo de usar.
+
+### Qualidade sem um time dedicado
+
+Sem ninguém revisando tudo à mão, a qualidade vem de guardas automáticas, que rodam a cada build:
+
+<CardGrid
+  items={[
+    { icon: "code", title: "Docs que não mentem", text: "Um verificador lê cada exemplo de componente na documentação e confere com a API real. Exemplo com API antiga faz o build reclamar." },
+    { icon: "keyboard", title: "Lint com as regras do DS", text: "ESLint e Stylelint proíbem cores e medidas escritas à mão e tokens primitivos, nos produtos também." },
+    { icon: "chart", title: "Evals da IA", text: "Perguntas reais, como qual componente usar para uma contagem, testadas com e sem a documentação, para medir se a IA acerta." },
+    { icon: "handshake", title: "Contribuição na esteira", text: "Quem melhora o DS faz isso na tarefa do próprio produto, ligada a um board do design system, para todo mundo acompanhar." },
+  ]}
+/>
 
 ## A virada: IA sem padrão
 
