@@ -23,7 +23,7 @@ export function PainGrid({ items }: { items: readonly Pain[] }) {
               {p.stat}
             </p>
           )}
-          {p.statLabel && <p className={styles.statLabel}>{p.statLabel}</p>}
+          <p className={styles.statLabel}>{p.statLabel}</p>
           <p className={styles.text}>{p.text}</p>
         </li>
       ))}
