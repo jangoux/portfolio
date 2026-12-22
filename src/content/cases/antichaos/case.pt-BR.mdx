@@ -52,17 +52,13 @@ Levei o problema à tech lead e, com o apoio de IA, comecei a tocar o design sys
 
 Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de várias áreas.
 
-### Devs
-
-Cada dev construía o mesmo componente do seu jeito, e o time perdia tempo refazendo o que já existia em outra aplicação. A biblioteca de interface era o Angular Material, que é muito difícil de customizar: cada ajuste visual virava uma gambiarra diferente.
-
-### QA
-
-Conversando com os QAs, descobri que eles tinham uma dor imensa com os IDs para testes automatizados. "Ajuda a gente", disse uma das QAs. A partir daí, comecei a matutar como poderia escalar o sistema para além do aspecto visual.
-
-### Uso da IA
-
-Nos últimos seis meses, começamos a observar um aumento de 38% nas tarefas reprovadas na revisão. Isso coincidiu com um aumento de cerca de 30% no uso de IA, segundo uma raspagem de dados do GitLab: assinaturas de ferramentas como Claude e Cursor nos commits, além de um ritmo de commits diferente do humano.
+<PainGrid
+  items={[
+    { title: "Devs", stat: "23", statLabel: "aplicações com a mesma tabela feita em casa", text: "Cada dev construía o mesmo componente do seu jeito, sobre um Angular Material difícil de customizar. Cada ajuste visual virava uma gambiarra diferente." },
+    { title: "QA", stat: "Ajuda a gente", quote: true, statLabel: "disse uma das QAs", text: "Os IDs para testes automatizados eram uma dor imensa. Foi aí que comecei a pensar em escalar o sistema para além do visual." },
+    { title: "Uso da IA", stat: "+38%", statLabel: "tarefas reprovadas na revisão, em seis meses", text: "No mesmo período, o uso de IA cresceu cerca de 30%, segundo uma raspagem do GitLab: assinaturas de ferramentas como Claude e Cursor e um ritmo de commits diferente do humano." },
+  ]}
+/>
 
 Não dá para provar causa, mas a coincidência pesou. Se for para usar IA, que seja a partir de uma única fonte da verdade.
 
@@ -78,7 +74,7 @@ Estudei como construir os componentes e cheguei ao Angular CDK, o kit de compone
 
 <p data-weight="semibold">Design system também é experiência do usuário, e aqui os usuários são os devs. Se usar o Antichaos desse mais trabalho do que fazer o componente na mão, ninguém ia adotar.</p>
 
-Os sites e serviços tinham muitos problemas de acessibilidade, e não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois. Uma vantagem de usar o CDK é que ele tem, embutidas, funcionalidades de acessibilidade, permitindo que todo componente criado já saia do design system com esse suporte.
+Uma vantagem de usar o CDK é que ele tem, embutidas, funcionalidades de acessibilidade, permitindo que todo componente criado já saia do design system com esse suporte.
 
 <Callout title="Por que isso importa no Pará" tone="beige">
   - **Deficiência:** cerca de 520 mil contribuintes adultos no Pará têm alguma deficiência, 9,6% da população de 20 anos ou mais.
@@ -94,8 +90,6 @@ Os sites e serviços tinham muitos problemas de acessibilidade, e não haveria t
 
 Primeiro, pensei em construir um builder, seguindo a taxonomia e a nomenclatura dos principais padrões de campos e componentes. Depois, pensei numa alternativa automática, já que uma das dores era justamente depender de alguém lembrar de colocar os IDs à mão.
 
-No fim, são três caminhos, mas só um é a regra: o ID escrito no template. Ele é um contrato estável com o QA, porque não muda quando alguém refatora o formulário. O builder do Storybook e o comando do MCP só ajudam a montar esse nome. O automático é uma rede de segurança para quando o dev esquece.
-
 <TestIdPaths
   title="Como o ID de teste chega à tela"
   helpers={[
@@ -107,8 +101,6 @@ No fim, são três caminhos, mas só um é a regra: o ID escrito no template. El
   outcome={{ title: "Resultado", items: ["Testes automatizados mais eficientes", "Mais bugs encontrados antes de ir para a produção"] }}
   fallback={{ title: "Automático: a rede de segurança", text: "Se o dev esquece, o componente gera um ID a partir do campo ou do rótulo." }}
 />
-
-Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
 ## Da biblioteca visual para base de conhecimento
 
@@ -198,7 +190,7 @@ Fui além: com base em dados do nosso Git, defini os 15 padrões de tela mais us
     { src: img10Consulta, type: "Consulta: filtro e tabela paginada", note: "Encontrado em 25 de 65 aplicações", alt: "Template de consulta de contribuintes: filtros por documento, período, situação e município, filtros ativos, tabela com situação e menu de ações, e paginação" },
     { src: img08Etapas, type: "Fluxo em etapas com revisão", note: "Encontrado em 18 de 65 aplicações", alt: "Template de atualização cadastral na etapa de revisão: identificação, endereço e contato com botão Editar, aviso, declaração e botão Enviar atualização" },
     { src: img09Analise, type: "Análise: detalhe e decisão", note: "Encontrado em 13 de 65 aplicações", alt: "Template de análise de pedido de restituição: dados do contribuinte, anexos, tramitação e decisão com justificativa" },
-    { src: img07Confirmacao, type: "Resultado e confirmação de envio", note: "Encontrado em 15 de 65 aplicações", alt: "Template de confirmação: atualização enviada, com protocolo, data, prazo de resposta, próximos passos e botões para baixar comprovante e acompanhar o pedido" },
+    { src: img07Confirmacao, position: "top center", type: "Resultado e confirmação de envio", note: "Encontrado em 15 de 65 aplicações", alt: "Template de confirmação: atualização enviada, com protocolo, data, prazo de resposta, próximos passos e botões para baixar comprovante e acompanhar o pedido" },
   ]}
 />
 
@@ -273,8 +265,9 @@ Os dados iniciais do Jira já mostram resultados promissores sobre o desempenho 
     { icon: "handshake", title: "Outras áreas são aliadas", text: "Resolver a dor do QA com os IDs de teste trouxe apoio que o visual sozinho não traria." },
     { icon: "spark", title: "Escreva para agentes", text: "Documentação legível para IA virou parte do design system, e não um extra." },
     { icon: "target", title: "Resolva o negócio, não só a UI", text: "Design system não serve só para deixar a interface bonita. Ele precisa resolver problemas do negócio: retrabalho, testes travados, revisões reprovadas." },
+    { icon: "eye", title: "Utilidade se prova", text: "A gestão não via utilidade no design system até ele resolver problemas reais: retrabalho dos devs, testes do QA e revisões reprovadas." },
     { icon: "chart", title: "Dado convence", text: "Anos de conversa não fizeram o que duas curvas do Jira e do GitLab fizeram em meses." },
-    { icon: "eye", title: "Comece pelo que já existe", text: "O código das aplicações antigas mostrou quais padrões valiam a pena, antes de desenhar qualquer coisa nova." },
+    { icon: "layout", title: "Comece pelo que já existe", text: "O código das aplicações antigas mostrou quais padrões valiam a pena, antes de desenhar qualquer coisa nova." },
     { icon: "keyboard", title: "Sem time dedicado, automatize", text: "Lint, verificadores e skills seguram a qualidade quando não há ninguém revisando tudo à mão." },
   ]}
 />
