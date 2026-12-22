@@ -213,7 +213,21 @@ Por volta de maio de 2026, adicionamos também funcionalidades para encurtar o c
       title: "Destaques",
       subtitle: "Os atos de interesse geral, logo na home, escolhidos pela SEFA/PA.",
       visual: <BuscaDestaques data={buscaClone} />,
-      action: <ModalLink action="Veja como ajudei a gestão a administrar os destaques, com base nos dados de acesso" title="Como a gestão administra os destaques" />,
+      action: <ModalLink action="Veja como ajudei a gestão a administrar os destaques, com base nos dados de acesso" title="Gestão de destaques">
+          <p>Os dados mostraram que os destaques não refletiam o que as pessoas realmente procuravam. Por isso estou construindo uma forma de a área de negócio ajustá-los sozinha.</p>
+          <p>O que o PostHog revelou:</p>
+          <ul>
+            <li>20 dos 37 destaques não aparecem entre os 30 atos mais acessados de nenhum perfil.</li>
+            <li>8 atos estão entre os mais acessados desde agosto e nunca entraram nos destaques.</li>
+            <li>Normas novas sobem e saem rápido do ranking: uma portaria de 2026 teve 176 acessos em outubro e 3 nos primeiros dias de dezembro. Uma lista fixa não acompanha esse ritmo.</li>
+            <li>Alguns dos atos mais procurados ficavam escondidos sob o "ver mais" da seção de destaques. A Lei nº 6.182/1998, por exemplo, somou 368 cliques na lista expandida, mais do que qualquer uma das três leis exibidas por padrão.</li>
+          </ul>
+          <p>A resposta tem duas etapas:</p>
+          <ol>
+            <li><strong>Gestão de destaques na intranet:</strong> a área de negócio escolhe e troca os destaques sem depender do time de desenvolvimento.</li>
+            <li><strong>Painel de mais acessados:</strong> integrado à API do PostHog, mostra os atos mais vistos por período, para que os destaques acompanhem a demanda real ou as prioridades da Secretaria. Assim, os destaques ficam dinâmicos, e os atos mais acessados sempre aparecem na frente, fora do "ver mais".</li>
+          </ol>
+        </ModalLink>,
     },
     {
       title: "Favoritos",
@@ -257,23 +271,7 @@ Ainda não há data para desligar o site antigo. A ideia é desligá-lo quando o
 
 ## Próximos passos
 
-Duas frentes estão em desenvolvimento ou em definição: a gestão de destaques e a IA.
-
-### Gestão de destaques
-
-Os dados mostraram que os destaques não refletiam o que as pessoas realmente procuravam. Por isso estou construindo uma forma de a área de negócio ajustá-los sozinha.
-
-O que o PostHog revelou:
-
-- 20 dos 37 destaques não aparecem entre os 30 atos mais acessados de nenhum perfil.
-- 8 atos estão entre os mais acessados desde agosto e nunca entraram nos destaques.
-- Normas novas sobem e saem rápido do ranking: uma portaria de 2026 teve 176 acessos em outubro e 3 nos primeiros dias de dezembro. Uma lista fixa não acompanha esse ritmo.
-- Alguns dos atos mais procurados ficavam escondidos sob o "ver mais" da seção de destaques. A Lei nº 6.182/1998, por exemplo, somou 368 cliques na lista expandida, mais do que qualquer uma das três leis exibidas por padrão.
-
-A resposta tem duas etapas:
-
-1. **Gestão de destaques na intranet:** a área de negócio escolhe e troca os destaques sem depender do time de desenvolvimento.
-2. **Painel de mais acessados:** integrado à API do PostHog, mostra os atos mais vistos por período, para que os destaques acompanhem a demanda real ou as prioridades da Secretaria. Assim, os destaques ficam dinâmicos, e os atos mais acessados sempre aparecem na frente, fora do "ver mais".
+Duas frentes estão em desenvolvimento ou em definição: a gestão de destaques, contada acima em Destaques, e a IA.
 
 ### IA com escopo controlado
 
@@ -286,9 +284,13 @@ Os dados reforçam essa direção. Os destaques, que entregam o ato sem exigir b
 
 ## Aprendizados
 
-- **Medir antes de discutir.** O PostHog transformou opiniões em números e mostrou que a resistência vinha de um grupo interno pequeno.
-- **Desenhar para o hábito, não contra ele.** O Ctrl+F parecia um problema; virou funcionalidade.
-- **Discovery tem prazo de validade.** Em 2024, buscar como no Google era o padrão. Dois anos depois, os usuários pediam uma busca "igual ao ChatGPT". Ninguém mais quer procurar como no Google, e os dados mostram isso: os destaques, que entregam o ato sem exigir busca, já levam quase tantos acessos quanto a própria busca. Os modelos mentais mudam rápido com as LLMs, e por isso o discovery precisa ser contínuo.
-- **Ceder também constrói.** Aceitar decisões das quais eu discordava, como a busca no modelo da PGE-PA e os cards no formato antigo, me ajudou a ganhar a confiança da área de negócio e do time, mesmo quando essas funcionalidades não moveram as métricas principais. Medir cada uma delas transformou a discordância em aprendizado.
-- **Prototipar em código com IA.** Algumas ideias, como o Ctrl+F nativo, só puderam ser validadas porque eu consegui construí-las, e não apenas desenhá-las.
-- **Construir no front tem custo.** Ajudar na esteira de desenvolvimento acelera entregas, mas também traz as dores de quem mexe em produção. Já enfrentei um deploy quebrado numa sexta-feira, no fim do expediente, que quase virou um problemão.
+<CardGrid
+  items={[
+    { icon: "chart", title: "Medir antes de discutir", text: "O PostHog transformou opiniões em números e mostrou que a resistência vinha de um grupo interno pequeno." },
+    { icon: "keyboard", title: "Desenhar para o hábito, não contra ele", text: "O Ctrl+F parecia um problema; virou funcionalidade." },
+    { icon: "clock", title: "Discovery tem prazo de validade", text: "Em 2024, buscar como no Google era o padrão. Dois anos depois, os usuários pediam uma busca \"igual ao ChatGPT\". Ninguém mais quer procurar como no Google, e os dados mostram isso: os destaques, que entregam o ato sem exigir busca, já levam quase tantos acessos quanto a própria busca. Os modelos mentais mudam rápido com as LLMs, e por isso o discovery precisa ser contínuo." },
+    { icon: "handshake", title: "Ceder também constrói", text: "Aceitar decisões das quais eu discordava, como a busca no modelo da PGE-PA e os cards no formato antigo, me ajudou a ganhar a confiança da área de negócio e do time, mesmo quando essas funcionalidades não moveram as métricas principais. Medir cada uma delas transformou a discordância em aprendizado." },
+    { icon: "code", title: "Prototipar em código com IA", text: "Algumas ideias, como o Ctrl+F nativo, só puderam ser validadas porque eu consegui construí-las, e não apenas desenhá-las." },
+    { icon: "flame", title: "Construir no front tem custo", text: "Ajudar na esteira de desenvolvimento acelera entregas, mas também traz as dores de quem mexe em produção. Já enfrentei um deploy quebrado numa sexta-feira, no fim do expediente, que quase virou um problemão." },
+  ]}
+/>

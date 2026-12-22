@@ -21,7 +21,7 @@ export function BuscaFavoritos({ data, ids }: { data: BuscaClone; ids: string[] 
           <span />
           <span />
         </div>
-        <Scaled width={760}>
+        <Scaled width={600}>
           <div className={styles.page} data-search-only style={{ paddingBottom: 24 }} lang="pt-BR">
             <ResultsAtual
               data={data}

@@ -1,6 +1,6 @@
 import { BuscaModelo3, type BuscaClone } from '../BuscaClone'
 import type { Filters } from '../BuscaClone/types'
-import { DemoStage, ROTEIROS } from '../SearchRoadmap'
+import { DemoStage, HERO_LOOP, ROTEIROS } from '../SearchRoadmap'
 import type { DemoStep } from '../SearchRoadmap/useSearchDemo'
 import styles from './BuscaHero.module.css'
 
@@ -11,7 +11,7 @@ import styles from './BuscaHero.module.css'
 export function BuscaHero({
   data,
   title,
-  steps = ROTEIROS['3'],
+  steps = ROTEIROS.hero,
   initialFilters,
   findOpen,
   framed = false,
@@ -33,8 +33,8 @@ export function BuscaHero({
         <span />
         <b>{title}</b>
       </div>
-      <div className={styles.viewport}>
-        <DemoStage steps={steps} runKey={title}>
+      <div className={styles.viewport} data-scroll-viewport>
+        <DemoStage steps={steps} loop={framed ? undefined : HERO_LOOP} runKey={title} showEnd={framed}>
           {() => <BuscaModelo3 data={data} initialFilters={initialFilters} findOpen={findOpen} />}
         </DemoStage>
       </div>

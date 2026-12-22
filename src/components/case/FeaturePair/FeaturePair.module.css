@@ -1,8 +1,9 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-stack-lg);
-  margin: var(--space-stack-md) 0 var(--space-stack-lg) !important;
+  gap: var(--space-stack-md);
+  margin-block: var(--space-stack-md) var(--space-stack-lg) !important;
+  margin-left: 0 !important;
   padding: 0 !important;
   list-style: none;
 }
@@ -19,7 +20,7 @@
   min-width: 0;
   align-content: center;
   margin-bottom: var(--space-stack-md);
-  padding: clamp(16px, 2.5vw, 32px);
+  padding: clamp(10px, 1.2vw, 18px);
   border-radius: var(--screen-stack-radius);
   background: var(--paper-texture), var(--screen-stack-backdrop);
 }

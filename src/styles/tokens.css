@@ -30,6 +30,12 @@
   --primitive-busca-blue-700: #1F4FA0;
   --primitive-busca-find-yellow: #FFE873;
   --primitive-busca-pdf-text: #3B3F40;
+  --primitive-busca-original-bg: #FDF0C4;
+  --primitive-busca-original-fg: #7A5B00;
+  --primitive-busca-viewer-bg: #333639;
+  --primitive-busca-viewer-field: #4A4D50;
+  --primitive-busca-viewer-fg: #F1F3F4;
+  --primitive-busca-viewer-accent: #8AB4F8;
   --primitive-busca-pdf-icon: #5D6061;
   --primitive-busca-pdf-border: #E3E4E3;
   --primitive-busca-pdf-bg: #FEFEFD;
@@ -288,6 +294,7 @@
   --screen-stack-hint: var(--primitive-busca-blue-700);
   --decision-link: var(--primitive-busca-blue-700);
   /* Fundo quadriculado das vitrines de produto (topo do case e funcionalidades) */
+  --case-card-bg: var(--primitive-white);
   --case-hero-stage-height: 680px;
   --case-hero-metric-size: 20px;
   --case-hero-small-size: 15px;
@@ -439,6 +446,13 @@
   --busca-tab-active-bg: var(--primitive-busca-tab-active);
   --busca-tab-active-fg: var(--primitive-busca-link-strong);
   --busca-chip-soft: var(--primitive-busca-gray-75);
+  --busca-original-bg: var(--primitive-busca-original-bg);
+  --busca-original-fg: var(--primitive-busca-original-fg);
+  --busca-viewer-bg: var(--primitive-busca-viewer-bg);
+  --busca-viewer-field: var(--primitive-busca-viewer-field);
+  --busca-viewer-fg: var(--primitive-busca-viewer-fg);
+  --busca-viewer-accent: var(--primitive-busca-viewer-accent);
+  --busca-doc-font: Arial, Helvetica, sans-serif;
   --busca-pdf-fg: var(--primitive-busca-pdf-text);
   --busca-pdf-icon: var(--primitive-busca-pdf-icon);
   --busca-pdf-border: var(--primitive-busca-pdf-border);

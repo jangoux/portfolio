@@ -15,7 +15,7 @@ export interface DecisionNoteProps {
 /** Card de uma decisão com um link que abre a explicação completa numa modal. */
 export function DecisionNote({ title, summary, action, children }: DecisionNoteProps) {
   return (
-    <aside className={styles.card}>
+    <aside className={styles.card} data-wide>
       <p className={styles.title}>{title}</p>
       <div className={styles.summary}>{summary}</div>
       <div className={styles.action}>

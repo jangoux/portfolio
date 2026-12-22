@@ -5,11 +5,12 @@ import { ease } from '../../motion/presets'
 import { Icon } from './Icon'
 import { ResultsAtual } from './ResultsAtual'
 import { DateField } from './DateField'
+import { AtoView } from './AtoView'
 import { ResultsSkeleton, SearchButton } from './Loading'
 import { TipoAtoMenu } from './TipoAtoMenu'
 import { OldSiteLink } from './OldSiteLink'
 import { HomeTabs } from './HomeTabs'
-import { applyFilters, emptyFilters, type BuscaClone, type Filters } from './types'
+import { applyFilters, emptyFilters, type BuscaClone, type CloneAto, type Filters } from './types'
 import styles from './BuscaClone.module.css'
 
 export interface BuscaModeloProps {
@@ -37,6 +38,13 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
   const set = (k: keyof Filters) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }))
   // Busca "de mentira" com um respiro: spinner no botão e esqueleto nos resultados
   const [loading, setLoading] = useState(false)
+  // Ato aberto pela epígrafe: a tela troca para a visualização do ato
+  const [ato, setAto] = useState<CloneAto | null>(null)
+  const openAto = (a: CloneAto) => {
+    setAto(a)
+    // a tela do ato começa do topo, mesmo dentro de uma janela recortada
+    document.querySelectorAll('[data-scroll-viewport]').forEach((v) => v.scrollTo({ top: 0 }))
+  }
   const search = (f: Filters) => {
     setDraft(f)
     setApplied(f)
@@ -50,6 +58,14 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
     exit: reduced ? undefined : { opacity: 0 },
     transition: { duration: 0.2, ease: ease.enter },
   } as const
+
+  if (ato) {
+    return (
+      <div className={styles.page} lang="pt-BR">
+        <AtoView data={data} ato={ato} saved={false} onBack={() => setAto(null)} />
+      </div>
+    )
+  }
 
   return (
     <div className={styles.page} data-search-only={searchOnly || undefined} lang="pt-BR">
@@ -141,7 +157,7 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
         {applied ? (
           <motion.div key="results" {...fade}>
             <div className={styles.divider} />
-            {loading ? <ResultsSkeleton /> : <ResultsAtual data={data} list={applyFilters(atos, applied)} filters={applied} findOpen={findOpen} />}
+            {loading ? <ResultsSkeleton /> : <ResultsAtual data={data} list={applyFilters(atos, applied)} filters={applied} findOpen={findOpen} onOpen={openAto} />}
           </motion.div>
         ) : (
           <motion.div key="home" className={searchOnly ? styles.outOfFocus : undefined} inert={searchOnly} aria-hidden={searchOnly || undefined} {...fade}>

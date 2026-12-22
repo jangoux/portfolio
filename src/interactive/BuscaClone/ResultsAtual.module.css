@@ -32,6 +32,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+button.chip { font: inherit; font-size: 12px; font-weight: 600; color: var(--busca-text); cursor: pointer; }
 .chip b { color: var(--busca-text); font-weight: 600; }
 
 .sort {
@@ -97,6 +98,12 @@
 .save[aria-pressed='true'] { color: var(--busca-dot-gold); }
 .head { display: grid; gap: 6px; min-width: 0; }
 .title {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
   color: var(--busca-link);
   font-size: 14px;
   font-weight: 600;
@@ -116,47 +123,23 @@
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  height: 30px;
-  padding: 0 10px;
+  height: 32px;
+  padding: 0 12px 0 10px;
   border: 1px solid var(--busca-pdf-border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--busca-pdf-bg);
   color: var(--busca-pdf-fg);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
 }
 .pdf svg { color: var(--busca-pdf-icon); }
-.ementaBox {
-  position: relative;
-  padding-left: 14px;
-  border-left: 1px solid var(--busca-border);
-}
 .ementa {
   margin: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--busca-border);
   font-size: 13px;
   line-height: 1.45;
-}
-.ementa[data-clamped] {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-/* "… ver mais" no fim da 3ª linha, cobrindo o finalzinho do texto */
-.moreFloat {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  padding: 0 0 0 28px;
-  border: 0;
-  background: linear-gradient(to right, transparent, var(--busca-bg) 24px);
-  color: var(--busca-link);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.45;
-  cursor: pointer;
 }
 .moreInline {
   padding: 0;
@@ -278,6 +261,6 @@
 /* Quadro estreito: o card empilha */
 @container (max-width: 640px) {
   .cards > .card { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .ementaBox { grid-column: 2 / -1; padding: 6px 0 0; border-left: 0; border-top: 1px solid var(--busca-border); }
+  .ementa { grid-column: 2 / -1; padding: 6px 0 0; border-left: 0; border-top: 1px solid var(--busca-border); }
   .sort { width: 100%; justify-content: space-between; }
 }

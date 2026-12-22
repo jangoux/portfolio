@@ -41,4 +41,51 @@ export const ROTEIROS: Record<string, DemoStep[]> = {
     { kind: 'click', target: 'button[data-find-next]' },
     { kind: 'wait', ms: 450 },
   ],
+  /** Topo do case: o roteiro do modelo 3 e, depois, o Ctrl+F do site e a abertura do ato. */
+  hero: [] as DemoStep[],
 }
+
+ROTEIROS.hero = [
+  ...ROTEIROS['3'].slice(0, -1),
+  // mais filtros: viram 5 etiquetas (3 + "+2") nos resultados
+  { kind: 'fill', target: 'form select', value: 'Em vigor' },
+  { kind: 'fill', target: 'input[aria-label="Período - Início"]', value: '2020-01-01' },
+  { kind: 'fill', target: 'input[aria-label="Período - Fim"]', value: '2026-12-31' },
+  { kind: 'click', target: 'button[type="submit"]' },
+  { kind: 'wait', ms: 1400 },
+  { kind: 'click', target: 'button[data-more-chips]' },
+  { kind: 'wait', ms: 900 },
+  // Ctrl+F do site: procura nos 50 resultados, pula de página e abre a ementa recolhida
+  { kind: 'key', target: '[data-results]', key: 'f', ctrl: true },
+  { kind: 'type', target: 'input[data-find]', text: 'diretrizes' },
+  { kind: 'wait', ms: 700 },
+  { kind: 'click', target: 'button[data-find-next]' },
+  { kind: 'wait', ms: 500 },
+  { kind: 'click', target: 'button[data-find-next]' },
+  { kind: 'wait', ms: 500 },
+  { kind: 'click', target: 'button[data-find-next]' },
+  { kind: 'wait', ms: 500 },
+  { kind: 'click', target: 'button[data-find-next]' },
+  { kind: 'wait', ms: 1200 },
+  // e abre o ato da ocorrência
+  { kind: 'click', target: 'li:has(mark[data-current]) button[data-ato-title]' },
+]
+
+/** Segunda busca do topo: por ementa, com o Ctrl+F achando o termo numa ementa recolhida. */
+ROTEIROS.heroIcms = [
+  { kind: 'type', target: 'input[placeholder="Ementa"]', text: 'ICMS' },
+  { kind: 'fill', target: 'form select', value: 'Todas' },
+  { kind: 'fill', target: 'input[aria-label="Período - Início"]', value: '2020-01-01' },
+  { kind: 'fill', target: 'input[aria-label="Período - Fim"]', value: '2026-12-31' },
+  { kind: 'click', target: 'button[type="submit"]' },
+  { kind: 'wait', ms: 1400 },
+  { kind: 'click', target: 'button[data-more-chips]' },
+  { kind: 'wait', ms: 900 },
+  { kind: 'key', target: '[data-results]', key: 'f', ctrl: true },
+  { kind: 'type', target: 'input[data-find]', text: 'diretrizes' },
+  { kind: 'wait', ms: 1600 },
+  { kind: 'click', target: 'li:has(mark[data-current]) button[data-ato-title]' },
+]
+
+/** O topo do case reveza estas buscas, sem parar. */
+export const HERO_LOOP = [ROTEIROS.hero, ROTEIROS.heroIcms]

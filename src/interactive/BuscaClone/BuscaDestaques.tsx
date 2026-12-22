@@ -12,7 +12,7 @@ export function BuscaDestaques({ data }: { data: BuscaClone }) {
         <span />
         <span />
       </div>
-      <Scaled width={600}>
+      <Scaled width={540}>
         <div className={styles.page} data-search-only style={{ paddingBottom: 28 }} lang="pt-BR">
           <HomeTabs data={data} />
         </div>

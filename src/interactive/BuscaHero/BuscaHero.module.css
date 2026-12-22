@@ -30,11 +30,14 @@
   overflow: hidden;
 }
 .viewport::after {
+  /* preso no fim da janela, mesmo quando ela rola até a ocorrência do Ctrl+F */
   content: '';
-  position: absolute;
-  inset: auto 0 0;
+  position: sticky;
+  bottom: 0;
   z-index: 4;
+  display: block;
   height: 64px;
+  margin-top: -64px;
   background: linear-gradient(to bottom, transparent, var(--busca-bg) 85%);
   pointer-events: none;
 }

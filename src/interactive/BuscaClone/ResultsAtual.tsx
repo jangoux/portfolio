@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './Icon'
 import { FindBar, type FindFields } from './FindBar'
 import { brDate, filterChips, type BuscaClone, type CloneAto, type Filters } from './types'
@@ -14,6 +14,8 @@ interface ResultsAtualProps {
   /** Favoritos controlados de fora (para ligar o card à lista "Meus Favoritos"). */
   saved?: string[]
   onToggleSave?: (id: string) => void
+  /** Clique na epígrafe: abre o ato. */
+  onOpen?: (ato: CloneAto) => void
 }
 
 const CHIPS_VISIBLE = 3
@@ -21,13 +23,8 @@ const CHIPS_VISIBLE = 3
 /** Ícone de PDF como o do site: folha com "PDF" escrito, outra atrás. */
 function PdfIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 3h14v14H7z" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M3 7v14h14" fill="none" stroke="currentColor" strokeWidth="2" />
-      <rect x="9" y="5" width="10" height="10" fill="currentColor" />
-      <text x="14" y="12.2" textAnchor="middle" fontSize="5.4" fontWeight="700" fill="var(--busca-bg)" fontFamily="inherit">
-        PDF
-      </text>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z" />
     </svg>
   )
 }
@@ -67,43 +64,30 @@ function marked(text: string, len: number, hits: Hit[], current: Hit | undefined
   return out
 }
 
+const EMENTA_LIMIT = 150
+const EMENTA_CUT = 120
+
 /**
- * Ementa com no máximo 3 linhas e um "ver mais" no fim da última linha. Se o Ctrl+F achar
- * o termo nela (`force`), ela se abre sozinha.
+ * Ementa longa recolhida com "ver mais" no fim do próprio texto (e "ver menos" ao abrir).
+ * Se o Ctrl+F achar o termo nela (`force`), ela se abre sozinha.
  */
-function Ementa({ children, force, more, less }: { children: ReactNode; force: boolean; more: string; less: string }) {
-  const ref = useRef<HTMLParagraphElement>(null)
-  const [long, setLong] = useState(false)
+function Ementa({ text, children, force, more, less }: { text: string; children: ReactNode; force: boolean; more: string; less: string }) {
   const [open, setOpen] = useState(false)
-  const expanded = open || force
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el || expanded) return
-    const check = () => setLong(el.scrollHeight > el.clientHeight + 1)
-    check()
-    const ro = new ResizeObserver(check)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [expanded, children])
+  const long = text.length > EMENTA_LIMIT
+  const expanded = !long || open || force
+  const cut = text.lastIndexOf(' ', EMENTA_CUT)
   return (
-    <div className={styles.ementaBox}>
-      <p ref={ref} className={styles.ementa} data-clamped={expanded ? undefined : ''}>
-        {children}
-        {expanded && long && !force && (
-          <>
-            {' '}
-            <button type="button" className={styles.moreInline} onClick={() => setOpen(false)}>
-              {less}
-            </button>
-          </>
-        )}
-      </p>
-      {!expanded && long && (
-        <button type="button" className={styles.moreFloat} aria-expanded={false} onClick={() => setOpen(true)}>
-          … {more}
-        </button>
+    <p className={styles.ementa}>
+      {expanded ? children : `${text.slice(0, cut)}… `}
+      {long && !force && (
+        <>
+          {expanded && ' '}
+          <button type="button" className={styles.moreInline} aria-expanded={expanded} onClick={() => setOpen(!open)}>
+            {expanded ? less : more}
+          </button>
+        </>
       )}
-    </div>
+    </p>
   )
 }
 
@@ -112,7 +96,7 @@ function Ementa({ children, force, more, less }: { children: ReactNode; force: b
  * cards com epígrafe, PDF e ementa ao lado, paginação numerada e o Ctrl+F do próprio site,
  * que procura em todas as páginas e pula para a página da ocorrência.
  */
-export function ResultsAtual({ data, list, filters, findOpen = false, perPage: initialPerPage = 5, saved: savedProp, onToggleSave }: ResultsAtualProps) {
+export function ResultsAtual({ data, list, filters, findOpen = false, perPage: initialPerPage = 5, saved: savedProp, onToggleSave, onOpen }: ResultsAtualProps) {
   const { ui } = data
   const [perPage, setPerPage] = useState(initialPerPage)
   const [page, setPage] = useState(0)
@@ -137,18 +121,36 @@ export function ResultsAtual({ data, list, filters, findOpen = false, perPage: i
   const shownPage = current ? Math.floor(current.ato / perPage) : Math.min(page, pages - 1)
   const shown = sorted.slice(shownPage * perPage, shownPage * perPage + perPage)
   const chips = filterChips(filters, ui)
+  const [allChips, setAllChips] = useState(false)
+  const visibleChips = allChips ? chips : chips.slice(0, CHIPS_VISIBLE)
 
   // Ctrl+F (ou ⌘F) com o mouse ou o foco nos resultados abre o localizador do site
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'f') return
-      if (!hover.current && !root.current?.contains(document.activeElement)) return
+      const inside = root.current?.contains(e.target as Node) || root.current?.contains(document.activeElement)
+      if (!hover.current && !inside) return
       e.preventDefault()
       setFind(true)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+
+  // Dentro de uma janela recortada ([data-scroll-viewport]), rola só a janela até a ocorrência atual
+  const currentKey = current ? `${current.ato}-${current.field}-${current.at}-${shownPage}` : ''
+  useEffect(() => {
+    if (!currentKey) return
+    const id = requestAnimationFrame(() => {
+      const mark = root.current?.querySelector('mark[data-current]')
+      const viewport = root.current?.closest('[data-scroll-viewport]')
+      if (!mark || !viewport) return
+      const m = mark.getBoundingClientRect()
+      const v = viewport.getBoundingClientRect()
+      viewport.scrollTo({ top: viewport.scrollTop + m.top - v.top - v.height / 2, behavior: 'smooth' })
+    })
+    return () => cancelAnimationFrame(id)
+  }, [currentKey])
 
   const goTo = (i: number) => {
     if (!hits.length) return
@@ -160,6 +162,7 @@ export function ResultsAtual({ data, list, filters, findOpen = false, perPage: i
   return (
     <div
       ref={root}
+      data-results
       className={styles.results}
       onPointerEnter={() => (hover.current = true)}
       onPointerLeave={() => (hover.current = false)}
@@ -195,12 +198,16 @@ export function ResultsAtual({ data, list, filters, findOpen = false, perPage: i
           <b className={styles.count}>
             {list.length} {ui.resultadosDois}
           </b>
-          {chips.slice(0, CHIPS_VISIBLE).map(([k, v]) => (
+          {visibleChips.map(([k, v]) => (
             <span key={k} className={styles.chip}>
               {k}: <b>{v}</b>
             </span>
           ))}
-          {chips.length > CHIPS_VISIBLE && <span className={styles.chip}>+{chips.length - CHIPS_VISIBLE}</span>}
+          {chips.length > CHIPS_VISIBLE && !allChips && (
+            <button type="button" data-more-chips className={styles.chip} aria-expanded={false} onClick={() => setAllChips(true)}>
+              +{chips.length - CHIPS_VISIBLE}
+            </button>
+          )}
         </div>
         <div className={styles.sort}>
           <label>
@@ -251,7 +258,9 @@ export function ResultsAtual({ data, list, filters, findOpen = false, perPage: i
                 <Icon name="bookmark" size={20} filled={isSaved} />
               </button>
               <div className={styles.head}>
-                <span className={styles.title}>{marked(a.titulo, len, mine('titulo'), current)}</span>
+                <button type="button" data-ato-title className={styles.title} onClick={() => onOpen?.(a)}>
+                  {marked(a.titulo, len, mine('titulo'), current)}
+                </button>
                 <span className={styles.meta}>
                   <span>
                     <Icon name="calendar" size={12} /> {brDate(a.data)}
@@ -265,7 +274,7 @@ export function ResultsAtual({ data, list, filters, findOpen = false, perPage: i
               <span className={styles.pdf}>
                 <PdfIcon /> {ui.pdf}
               </span>
-              <Ementa force={mine('ementa').length > 0} more={ui.verMaisEmenta} less={ui.verMenosEmenta}>
+              <Ementa text={a.ementa} force={mine('ementa').length > 0} more={ui.verMaisEmenta} less={ui.verMenosEmenta}>
                 {marked(a.ementa, len, mine('ementa'), current)}
               </Ementa>
             </li>

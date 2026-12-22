@@ -6,6 +6,10 @@ export type DemoStep =
   | { kind: 'type'; target: string; text: string; label?: string }
   | { kind: 'click'; target: string; label?: string }
   | { kind: 'point'; target: string; label?: string }
+  /** Preenche de uma vez (select, data). */
+  | { kind: 'fill'; target: string; value: string; label?: string }
+  /** Atalho de teclado (ex.: Ctrl+F) disparado no elemento alvo. */
+  | { kind: 'key'; target: string; key: string; ctrl?: boolean; label?: string }
   | { kind: 'wait'; ms: number }
 
 export type DemoState = 'idle' | 'playing' | 'done' | 'user'
@@ -17,6 +21,13 @@ function setValue(el: HTMLInputElement, value: string) {
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
   setter?.call(el, value)
   el.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
+/** Escolhe a opção de um select controlado pelo React. */
+function setSelect(el: HTMLSelectElement, value: string) {
+  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set
+  setter?.call(el, value)
+  el.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
 /**
@@ -60,9 +71,10 @@ export function useSearchDemo(
         await sleep(step.ms)
         continue
       }
+      const all = [...root.querySelectorAll(step.target)]
       const el = step.label
-        ? [...root.querySelectorAll(step.target)].find((e) => e.textContent?.trim() === step.label)
-        : root.querySelector(step.target)
+        ? (all.find((e) => e.textContent?.trim() === step.label) ?? all.find((e) => e.textContent?.trim().startsWith(step.label!)))
+        : all[0]
       if (!el) continue
       await moveTo(el)
       if (!alive()) return
@@ -83,6 +95,13 @@ export function useSearchDemo(
         if (!alive()) return
         ;(el as HTMLElement).click()
         setCursor((c) => c && { ...c, press: false })
+        await sleep(500)
+      } else if (step.kind === 'fill') {
+        if (el instanceof HTMLSelectElement) setSelect(el, step.value)
+        else if (el instanceof HTMLInputElement) setValue(el, step.value)
+        await sleep(450)
+      } else if (step.kind === 'key') {
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: step.key, ctrlKey: step.ctrl, bubbles: true }))
         await sleep(500)
       } else {
         await sleep(400)
