@@ -98,12 +98,13 @@ No fim, são três caminhos, mas só um é a regra: o ID escrito no template. El
 <TestIdPaths
   title="Como o ID de teste chega à tela"
   helpers={[
-    { title: "Builder no Storybook", text: "Monta o nome no padrão grupo-campo, pronto para copiar." },
-    { title: "Comando do MCP", text: "A IA varre os templates e propõe os IDs que faltam." },
+    { icon: "builder", title: "Builder no Storybook", text: "Monta o nome no padrão grupo-campo, pronto para copiar." },
+    { icon: "mcp", title: "Comando do MCP", text: "A IA varre os templates e propõe os IDs que faltam." },
   ]}
-  main={{ title: "ID escrito no template (a regra)", text: "form-identificacao-cpf: um nome estável, que alguém revisou." }}
-  fallback={{ title: "Automático (rede de segurança)", text: "Se o dev esquece, o componente gera um ID a partir do campo ou do rótulo." }}
+  main={{ title: "ID escrito no template", code: 'datatestId="form-identificacao-cpf"', text: "Um nome estável, que não muda quando o formulário é refatorado." }}
   result="data-testid"
+  outcome={{ title: "Resultado", items: ["Testes automatizados mais eficientes", "Mais bugs encontrados antes de ir para a produção"] }}
+  fallback={{ title: "Automático: a rede de segurança", text: "Se o dev esquece, o componente gera um ID a partir do campo ou do rótulo." }}
 />
 
 Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
