@@ -45,26 +45,26 @@ export function AgentReadinessMeter({ title, from, to, fromLabel, toLabel, toTex
     <figure ref={ref} className={styles.meter}>
       <figcaption className={styles.title}>{title}</figcaption>
 
-      <div className={styles.readout} aria-hidden="true">
-        <span className={styles.number}>{finished ? toText : `${Math.round(shown)}%`}</span>
-      </div>
-
-      <div
-        className={styles.track}
-        role="meter"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={to}
-        aria-valuetext={`${fromLabel}: ${from}%. ${toLabel}: ${toText}.`}
-        aria-label={title}
-      >
-        <div className={styles.fill} style={{ width: `${shown}%` }} />
-        <span className={styles.mark} style={{ left: `${from}%` }} />
-      </div>
-      <div className={styles.scale} aria-hidden="true">
-        <span style={{ left: `${from}%` }}>{`${fromLabel} · ${from}%`}</span>
-        <span className={styles.scaleEnd} style={{ left: `${to}%` }} data-visible={finished || undefined}>{`${toLabel} · ${toText}`}</span>
-      </div>
+      <dl className={styles.rows} aria-label={`${fromLabel}: ${from}%. ${toLabel}: ${toText}.`}>
+        <div className={styles.row}>
+          <dt className={styles.label}>{fromLabel}</dt>
+          <dd className={styles.bar}>
+            <span className={styles.track}>
+              <span className={styles.fillBefore} style={{ width: `${from}%` }} />
+            </span>
+            <span className={styles.value}>{from}%</span>
+          </dd>
+        </div>
+        <div className={styles.row}>
+          <dt className={styles.label}>{toLabel}</dt>
+          <dd className={styles.bar}>
+            <span className={styles.track}>
+              <span className={styles.fill} style={{ width: `${shown}%` }} />
+            </span>
+            <span className={`${styles.value} ${styles.valueAfter}`}>{finished ? toText : `${Math.round(shown)}%`}</span>
+          </dd>
+        </div>
+      </dl>
 
       <ol className={styles.steps}>
         {steps.map((step, i) => (

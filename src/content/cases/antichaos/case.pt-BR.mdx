@@ -6,7 +6,7 @@ subtitulo: Case de design system
 resumo: "O Antichaos é o design system da SEFA/PA. Ele nasceu para tirar do caos os sites e serviços da Secretaria, do visual até o uso de IA."
 cliente: SEFA/PA
 papel: Design e front-end com IA
-time_atual: Ivan Jangoux, Rafa Soares, Renara (mantenedores)
+time_atual: Dani Ferreira (Tech Lead); Ivan Jangoux, Rafa Soares, Renara (mantenedores)
 periodo: início em 2023; retomada em meados de 2024; aprovação da gestão por volta de outubro de 2026
 ferramentas: [Figma, Angular CDK, Storybook, MCP, Jira, GitLab]
 metricas_destaque:
@@ -51,30 +51,44 @@ Levei o problema à tech lead e, com o apoio de IA, comecei a tocar o design sys
 
 ## A retomada: Angular CDK
 
-Estudei como construir os componentes pensando numa transição suave para os devs. A solução foi o Angular CDK, o kit de componentes do Angular Material. Com ele, mantemos a API que os devs já conhecem e herdamos o comportamento de acessibilidade que a ferramenta já traz.
+Estudei como construir os componentes e cheguei ao Angular CDK, o kit de componentes do Angular Material. Ele resolveu duas coisas de uma vez: a transição para os devs e a acessibilidade.
 
-Isso pesou muito: não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois.
+### Facilidade para os devs
+
+<Quote aside cite="Dev de um dos produtos piloto">
+  Não tive nenhuma dificuldade em usar. Super tranquilo, e o Claude implementou tudo certinho. Com MCP foi super tranquilo.
+</Quote>
+
+O Antichaos mantém a mesma API do Angular Material, com os mesmos inputs e outputs. Quem já usava o Material troca o componente sem reaprender nada, e a transição acontece aos poucos, sem parar o produto.
+
+### Acessibilidade de fábrica
+
+Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois. Com o CDK, cada componente já nasce com o comportamento acessível, testado pelo time do Angular:
 
 - **Foco:** fica preso dentro de modais e volta ao lugar certo quando eles fecham.
 - **Teclado:** listas, menus e opções funcionam com as setas, o Enter e o Esc.
 - **Leitores de tela:** mensagens de erro e sucesso são anunciadas.
 - **Alto contraste:** os componentes respeitam o modo do sistema operacional.
 
-<Callout title="Por que isso importa no Pará" tone="highlight">
-  Pelo Censo 2022 do IBGE, 7,3% da população paraense com 2 anos ou mais tem alguma deficiência, mais de meio milhão de pessoas. São contribuintes que também precisam usar os serviços da SEFA.
-</Callout>
+<Callout title="Por que isso importa no Pará" tone="beige">
+  - **Deficiência:** cerca de 520 mil contribuintes adultos no Pará têm alguma deficiência, 9,6% da população de 20 anos ou mais.
+  - **Analfabetismo:** 9% dos paraenses de 18 anos ou mais não sabem ler e escrever. Entre os adultos com deficiência, são 23,6%.
+  - **Limitações de todo mundo:** além da deficiência oficial, há limitações temporárias e do momento, como um braço quebrado, a vista cansada, o sol na tela ou o celular numa mão só. Elas atingem qualquer pessoa.
 
-Fontes: [Censo 2022, percentual por estado (Folha de Pernambuco, dados do IBGE)](https://www.folhape.com.br/noticias/pernambuco-tem-893-da-populacao-com-deficiencia-quarta-maior/513474/) · [Agência Brasil, Censo 2022](https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2025-05/brasil-tem-144-milhoes-de-pessoas-com-deficiencia)
+  No serviço público, isso pesa ainda mais: o cidadão não escolhe outro fornecedor. Se o serviço da SEFA não funciona para ele, ele fica sem atendimento.
+
+  <small>Fonte: IBGE, Censo Demográfico 2022, tabelas [10125](https://sidra.ibge.gov.br/tabela/10125) (deficiência por idade; o recorte mais próximo dos 18 anos começa aos 20) e [10135](https://sidra.ibge.gov.br/tabela/10135) (analfabetismo por existência de deficiência).</small>
+</Callout>
 
 ## Dores de outras áreas
 
 Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de outras áreas também.
 
-Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda: os devs não aderiam aos IDs de teste (`data-testid`), e isso travava os testes automatizados. Criei no Storybook um construtor de IDs e, depois, um modo automático que o QA testou e aprovou:
+Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela.
 
-- **ID explícito primeiro:** quando o dev passa o ID, ele vale. É o único contrato estável com o QA.
-- **ID gerado quando falta:** campos usam o caminho do controle (`endereco.cep` vira `endereco-cep`); botões usam componente e rótulo (`button-salvar`). Mudar o layout não quebra o teste.
-- **Listas seguras:** em tabelas, a linha recebe a chave do registro, e não a posição, para o teste não clicar no registro errado depois de ordenar.
+Fiz duas coisas. Primeiro, um construtor no Storybook para montar essas etiquetas num padrão só. Depois, um modo automático: quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
+
+O impacto vai além do QA. Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
 ## Da biblioteca visual para base de conhecimento
 
@@ -93,15 +107,24 @@ Medi o Antichaos com o Design System AI Agent Readiness Checker, da zeroheight, 
   title="Legibilidade para agentes de IA"
   from={25}
   to={80}
-  fromLabel="Primeira medição"
-  toLabel="Depois das iterações"
+  fromLabel="Antes"
+  toLabel="Depois"
   toText="80%"
   steps={["Arquivo LLMs.md", "Índices no claude.md e design.md", "Knowledge mais detalhada"]}
 />
 
 ### Um servidor MCP
 
-O servidor MCP vem dentro do pacote. Com ele, a IA do projeto (Claude Code, Copilot, Cursor ou Junie) consulta o design system em vez de chutar: contratos dos componentes, tokens, qual componente escolher entre parecidos, IDs de teste, nota de conformidade e de acessibilidade. Roda localmente e é instalado junto com o `npm install`.
+O servidor MCP vem dentro do pacote e é instalado junto com o `npm install`. Com ele, a IA do projeto (Claude Code, Copilot, Cursor ou Junie) consulta o design system em vez de chutar. Roda localmente, sem acessar a internet.
+
+Além de consultar componentes e tokens, adicionei comandos que facilitam a vida dos devs, inclusive para refatorar aplicações que já existem:
+
+- **Tokenização:** encontra cores, espaçamentos e tamanhos escritos à mão e troca pelo token certo.
+- **IDs de teste:** aplica os `data-testid` que faltam, seguindo o mesmo padrão do QA.
+- **Migração:** troca componentes do Angular Material pelos equivalentes do Antichaos, usando o mapa de paridade.
+- **Conformidade:** dá a nota de aderência da aplicação ao design system.
+- **Acessibilidade:** dá a nota no WCAG 2.1 AA e aponta as correções.
+- **Escolha de componente:** diz qual usar quando vários parecem servir.
 
 <Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
 
@@ -140,8 +163,9 @@ Hoje são 48 componentes, em seis categorias, usados por duas aplicações. O im
 
 <CardGrid
   items={[
-    { icon: "chart", title: "Menos reprovação na revisão", text: "Reverter a alta de 38% nas tarefas reprovadas nos produtos que usam o Antichaos." },
-    { icon: "clock", title: "Desenvolvimento mais curto", text: "Reduzir em 20% o tempo médio das tarefas de front no Jira." },
+    { icon: "chart", title: "−25% de reprovações na validação", text: "Diminuir em 25% as tarefas reprovadas na validação em 2027, revertendo a alta de 38% que veio com o uso de IA sem padrão." },
+    { icon: "code", title: "10 produtos em 2027", text: "Ter ao menos 10 produtos usando o Antichaos até o fim de 2027. Hoje são dois." },
+    { icon: "clock", title: "−20% no tempo de front", text: "Reduzir em 20% o tempo médio das tarefas de front no Jira, nos produtos que adotarem o design system." },
     { icon: "handshake", title: "Ouvir os devs", text: "Coletar a opinião sobre o Storybook e a API dos componentes." },
     { icon: "flame", title: "Erros visíveis", text: "Registrar no PostHog alertas, toasts e mensagens de erro dos componentes, para saber quais aplicações têm mais erros, e por quê." },
   ]}
@@ -152,9 +176,10 @@ Hoje são 48 componentes, em seis categorias, usados por duas aplicações. O im
 <CardGrid
   items={[
     { icon: "flame", title: "Simples ou nada", text: "Em 2023, qualquer coisa fora do habitual não seria adotada. Essa regra segurou a base até hoje." },
-    { icon: "code", title: "Não brigue com a API", text: "Manter a API do Angular Material fez a transição caber na rotina dos devs." },
+    { icon: "code", title: "Experiência do usuário também para devs", text: "Usar a mesma API do Angular Material facilitou a transição para os devs." },
     { icon: "handshake", title: "Outras áreas são aliadas", text: "Resolver a dor do QA com os IDs de teste trouxe apoio que o visual sozinho não traria." },
     { icon: "keyboard", title: "Escreva para agentes", text: "Documentação legível para IA virou parte do design system, e não um extra." },
+    { icon: "chart", title: "Resolva o negócio, não só a UI", text: "Design system não serve só para deixar a interface bonita. Ele precisa resolver problemas do negócio: retrabalho, testes travados, revisões reprovadas." },
     { icon: "chart", title: "Dado destrava aprovação", text: "Anos de conversa não fizeram o que duas curvas do Jira e do GitLab fizeram em meses." },
   ]}
 />
