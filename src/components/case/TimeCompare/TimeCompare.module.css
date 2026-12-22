@@ -25,16 +25,17 @@
 .fill {
   height: var(--chart-bar-height);
   border-radius: var(--chart-bar-radius);
-  background: var(--color-text-muted);
+  background: var(--time-compare-1);
 }
-.fill[data-highlight] { background: var(--chart-highlight); }
+.row:nth-child(2) .fill { background: var(--time-compare-2); }
+.row:nth-child(3) .fill { background: var(--time-compare-3); }
 .value {
   font-weight: var(--font-weight-semibold);
   font-size: var(--case-text-sm-size);
   color: var(--color-text-muted);
   white-space: nowrap;
 }
-.value[data-highlight] { color: var(--chart-highlight-text); }
+.value[data-highlight] { color: var(--color-text); }
 .root .footnote { margin: 0; font-size: 13px; color: var(--color-text-muted); }
 @media (max-width: 720px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: var(--chart-gap-sm); }

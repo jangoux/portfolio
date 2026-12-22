@@ -9,10 +9,11 @@ export interface GridScreen {
   note: string
 }
 
-/** Telas em grade 2×2 sobre o bloco azul, cada uma com o tipo e a frequência embaixo. */
+/** Telas em grade 2×2, divididas por linhas, cada uma com o tipo e a frequência embaixo. */
 export function ScreenGrid({ screens }: { screens: readonly GridScreen[] }) {
   return (
-    <ul role="list" className={styles.grid} data-wide>
+    <figure className={styles.root} data-wide>
+      <ul role="list" className={styles.grid}>
       {screens.map((s) => (
         <li key={s.src} className={styles.item}>
           <div className={styles.frame}>
@@ -24,5 +25,6 @@ export function ScreenGrid({ screens }: { screens: readonly GridScreen[] }) {
         </li>
       ))}
     </ul>
+    </figure>
   )
 }
