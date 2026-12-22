@@ -1,0 +1,61 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-stack-lg);
+  margin: var(--space-stack-md) 0 var(--space-stack-lg) !important;
+  padding: 0 !important;
+  list-style: none;
+}
+.item {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin: 0 !important;
+}
+
+/* Quadro quadriculado com a ilustração no meio */
+.stage {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 280px;
+  margin-bottom: var(--space-stack-md);
+  padding: clamp(20px, 3vw, 40px);
+  border: var(--divider);
+  border-radius: var(--radius-block);
+  background:
+    linear-gradient(var(--grid-backdrop-line) 1px, transparent 1px) 0 0 / var(--grid-backdrop-cell) var(--grid-backdrop-cell),
+    linear-gradient(90deg, var(--grid-backdrop-line) 1px, transparent 1px) 0 0 / var(--grid-backdrop-cell) var(--grid-backdrop-cell),
+    var(--grid-backdrop-bg);
+}
+
+/* Dois "pixels" coloridos no canto, como detalhe */
+.pixels {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  background:
+    linear-gradient(var(--discovery-sky-strong), var(--discovery-sky-strong)) 0 0 / 14px 14px no-repeat,
+    linear-gradient(var(--discovery-mint-strong), var(--discovery-mint-strong)) 14px 14px / 14px 14px no-repeat;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-heading-sm-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  margin: 2px 0 0;
+  font-size: var(--case-text-sm-size);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; gap: var(--space-stack-md); }
+  .item { grid-row: auto; display: flex; flex-direction: column; }
+  .stage { min-height: 0; }
+}

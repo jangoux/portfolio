@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { MDXContent } from 'mdx/types'
 import { DEFAULT_LOCALE, type Locale } from '../i18n/locales'
 
@@ -24,6 +25,8 @@ export interface CaseFrontmatter {
 export interface CaseModule {
   default: MDXContent
   frontmatter: CaseFrontmatter
+  /** Vitrine do topo do case, quando o MDX exportar uma: `export const hero = <... />`. */
+  hero?: ReactNode
 }
 
 const modules = import.meta.glob<CaseModule>('./cases/*/case.*.mdx')

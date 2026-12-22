@@ -9,7 +9,7 @@ papel: Product Designer que também constrói no front, usando IA para prototipa
 time_atual: Carlos Cardoso (PM), Dilton (PO), Rafa Soares (Tech Lead)
 time_lancamento: Fábio Mendes (PM), Josy Monalisa (PO), Carlos Cardoso (Tech Lead)
 periodo: discovery de meados de 2024 a outubro de 2025; no ar desde dezembro de 2025; evolução contínua até hoje
-ferramentas: [Figma, Maze, PostHog, VS Code]
+ferramentas: [Figma, Maze, PostHog, VS Code, Claude Code]
 metricas_destaque:
   - valor: "-30%"
     rotulo: volta ao site antigo entre servidores (ago–nov/2026)
@@ -24,10 +24,12 @@ import img02Modelo1MvpResultadosFiltrosLaterais from './imagens/02b-mvp-resultad
 import img01bMvpCapa from './imagens/01b-mvp-capa-recorte.jpg'
 import imgCardSorting from './imagens/discovery-card-sorting.png'
 import imgTestePapel from './imagens/discovery-teste-papel.jpg'
-import origemAcessos from './dados/origem-acessos-atos.json'
 import buscaClone from './dados/busca-clone.json'
 import evolucaoBusca from './dados/evolucao-busca.json'
-import img04PropostaPopoverSubcategorias from './imagens/04-proposta-popover-subcategorias.png'
+import { BuscaHero } from '../../../interactive/BuscaHero'
+
+export const hero = <BuscaHero data={buscaClone} title="Busca Legislação · SEFA/PA" />
+
 import voltaSiteAntigo from './dados/volta-ao-site-antigo.json'
 import img06CtrlfCaixaDeBusca from './imagens/06-ctrlf-caixa-de-busca.png'
 import img07CtrlfOcorrenciasDestacadas from './imagens/07-ctrlf-ocorrencias-destacadas.png'
@@ -200,29 +202,22 @@ Os dados deram razão aos dois lados. Só 9% dos cliques iam para a busca avanç
 
 ### Encurtar o caminho até o ato
 
-Se a busca ainda não levava as pessoas até os atos, a saída foi encurtar o caminho. Por volta de maio de 2026, lançamos duas funcionalidades com esse objetivo.
+Por volta de maio de 2026, adicionamos também funcionalidades para encurtar o caminho até os atos que cada usuário mais acessa.
 
-#### Destaques
-
-<Stat value="29%" label="dos acessos aos atos chegam pelos destaques" />
-
-Reúnem na home os atos que a SEFA/PA precisa divulgar e os de amplo interesse público. Quem procura um desses atos não precisa buscar.
-
-O impacto na encontrabilidade foi direto: os destaques já levam quase tantos acessos aos atos quanto a própria busca. Entre os usuários externos, são a principal porta de entrada (34%).
-
-<BarChart data={origemAcessos} />
-
-#### Favoritos
-
-<Stat value="34%" label="dos usuários externos entram pelos destaques" />
-
-Os destaques atendem ao interesse geral, mas cada usuário tem os atos que consulta no dia a dia. Com os favoritos, cada pessoa monta os próprios destaques, com autonomia para decidir o que fica a um clique.
-
-<Callout title="Decisão: manter as categorias" tone="highlight">
-  A área de negócio queria remover a seção. Segurei a mudança porque o site estava no ar havia seis meses, e tirar algo que as pessoas talvez já usassem criaria um novo atrito. Mudamos o formato dos cards de categoria, porque a seção ficou mais densa e com outra proposta. A próxima melhoria é um popover de subcategorias no estilo de diretório, mais próximo do modelo mental dos usuários.
-</Callout>
-
-<Figure src={img04PropostaPopoverSubcategorias} alt="Proposta: popover de subcategorias no estilo de diretório" />
+<FeatureGrid
+  items={[
+    {
+      title: "Destaques",
+      subtitle: "Os atos de interesse geral, logo na home. Já levam 29% dos acessos aos atos.",
+      visual: <MiniList data={buscaClone} mark="destaque" heading="Destaques" note="Escolhidos pela SEFA/PA" foot="29% dos acessos aos atos começam aqui" />,
+    },
+    {
+      title: "Favoritos",
+      subtitle: "Cada pessoa monta os próprios destaques, a um clique.",
+      visual: <MiniList data={buscaClone} mark="favorito" heading="Meus favoritos" note="Os atos que você consulta no dia a dia" ids={["r1", "p1", "d2"]} />,
+    },
+  ]}
+/>
 
 ## Resultados
 

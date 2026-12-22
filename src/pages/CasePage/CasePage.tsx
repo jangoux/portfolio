@@ -27,7 +27,7 @@ const timelineFor = (slug: string) => timelines[`../../content/cases/${slug}/dad
 function CaseArticle({ source, slug }: { source: CaseSource; slug: string }) {
   const { t } = useTranslation()
   const { locale, locales } = useLocale()
-  const { default: Content, frontmatter: fm } = use(source.module)
+  const { default: Content, frontmatter: fm, hero } = use(source.module)
   useDocumentTitle(`${fm.titulo} · ${t('meta.title')}`)
 
   const meta: CaseMetaItem[] = (
@@ -56,6 +56,7 @@ function CaseArticle({ source, slug }: { source: CaseSource; slug: string }) {
         metrics={fm.metricas_destaque?.map((m) => ({ value: m.valor.replace('-', '\u2212'), label: m.rotulo }))}
         metricsLabel={t('case.metrics')}
         meta={meta}
+        stage={hero}
       />
       <div className={styles.layout} data-timeline={milestones ? true : undefined}>
         {milestones && (
