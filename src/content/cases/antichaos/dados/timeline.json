@@ -1,13 +1,61 @@
 {
   "nota": "Marcos para a timeline flutuante. 'secao' aponta para o título da seção em case.md que cada marco destaca durante o scroll. Datas aproximadas estão marcadas com aproximada: true.",
   "marcos": [
-    { "id": "primeira-tentativa", "data": "Início de 2023", "titulo": "Inventário, paleta, Figma e tokens", "secao": "A primeira tentativa", "aproximada": true },
-    { "id": "gatilho", "data": "Meados de 2024", "titulo": "Vários devs, o mesmo componente", "secao": "O gatilho", "aproximada": true },
-    { "id": "cdk", "data": "2025", "titulo": "Retomada com o Angular CDK", "secao": "A retomada: Angular CDK", "aproximada": true },
-    { "id": "qa", "data": "2026", "titulo": "IDs de teste para o QA", "secao": "Dores de outras áreas", "aproximada": true },
-    { "id": "conhecimento", "data": "2026", "titulo": "Knowledge, skills e servidor MCP", "secao": "Da biblioteca visual para base de conhecimento", "aproximada": true },
-    { "id": "virada", "data": "Abr–out/2026", "titulo": "IA +30%, reprovações +38%", "secao": "A virada: IA sem padrão", "aproximada": false },
-    { "id": "aprovacao", "data": "Out/2026", "titulo": "Aprovação da gestão", "secao": "Aprovação", "aproximada": true },
-    { "id": "pilotos", "data": "Em andamento", "titulo": "Duas aplicações usando o Antichaos", "secao": "Onde estamos", "aproximada": false }
+    {
+      "id": "primeira-tentativa",
+      "data": "Início de 2023",
+      "titulo": "Inventário, paleta, Figma e tokens",
+      "secao": "A primeira tentativa",
+      "aproximada": true
+    },
+    {
+      "id": "gatilho",
+      "data": "Meados de 2024",
+      "titulo": "Vários devs, o mesmo componente",
+      "secao": "O gatilho",
+      "aproximada": true
+    },
+    {
+      "id": "dores",
+      "data": "2024–2025",
+      "titulo": "Dores de devs, QA e cidadão",
+      "secao": "Dores",
+      "aproximada": true
+    },
+    {
+      "id": "cdk",
+      "data": "2025",
+      "titulo": "Retomada com o Angular CDK",
+      "secao": "A retomada: as soluções",
+      "aproximada": true
+    },
+    {
+      "id": "conhecimento",
+      "data": "2026",
+      "titulo": "Knowledge, skills e servidor MCP",
+      "secao": "Da biblioteca visual para base de conhecimento",
+      "aproximada": true
+    },
+    {
+      "id": "virada",
+      "data": "Abr–out/2026",
+      "titulo": "IA +30%, reprovações +38%",
+      "secao": "A virada: IA sem padrão",
+      "aproximada": false
+    },
+    {
+      "id": "aprovacao",
+      "data": "Out/2026",
+      "titulo": "Aprovação da gestão",
+      "secao": "Aprovação",
+      "aproximada": true
+    },
+    {
+      "id": "pilotos",
+      "data": "Em andamento",
+      "titulo": "Duas aplicações usando o Antichaos",
+      "secao": "Onde estamos",
+      "aproximada": false
+    }
   ]
 }

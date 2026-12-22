@@ -51,36 +51,21 @@ Cerca de um ano e meio depois, comecei a ouvir conversas de vários devs: cada u
 
 Levei o problema à tech lead e, com o apoio de IA, comecei a tocar o design system.
 
-## A retomada: Angular CDK
+## Dores
 
-Estudei como construir os componentes e cheguei ao Angular CDK, o kit de componentes do Angular Material. Ele resolveu duas coisas de uma vez: a transição para os devs e a acessibilidade.
+Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de várias áreas.
 
-### Facilidade para os devs
+### Devs
 
-<Quote aside cite="Dev de um dos produtos piloto">
-  Não tive nenhuma dificuldade em usar. Super tranquilo, e o Claude implementou tudo certinho. Com MCP foi super tranquilo.
-</Quote>
+Cada dev construía o mesmo componente do seu jeito, e o time perdia tempo refazendo o que já existia em outra aplicação. A biblioteca de interface era o Angular Material, que é muito difícil de customizar: cada ajuste visual virava uma gambiarra diferente.
 
-O Antichaos mantém a mesma API do Angular Material, com os mesmos inputs e outputs. Quem já usava o Material troca o componente sem reaprender nada, e a transição acontece aos poucos, sem parar o produto.
+### QA
 
-### Dores de outras áreas
+Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela, e muita coisa era testada na mão.
 
-Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de outras áreas também.
+### Cidadão
 
-Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela.
-
-Fiz duas coisas. Primeiro, um construtor no Storybook para montar essas etiquetas num padrão só. Depois, um modo automático: quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
-
-O impacto vai além do QA. Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
-
-### Acessibilidade de fábrica
-
-Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois. Com o CDK, cada componente já nasce com o comportamento acessível, testado pelo time do Angular:
-
-- **Foco:** fica preso dentro de modais e volta ao lugar certo quando eles fecham.
-- **Teclado:** listas, menus e opções funcionam com as setas, o Enter e o Esc.
-- **Leitores de tela:** mensagens de erro e sucesso são anunciadas.
-- **Alto contraste:** os componentes respeitam o modo do sistema operacional.
+Os sites e serviços tinham muitos problemas de acessibilidade. E não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois.
 
 <Callout title="Por que isso importa no Pará" tone="beige">
   - **Deficiência:** cerca de 520 mil contribuintes adultos no Pará têm alguma deficiência, 9,6% da população de 20 anos ou mais.
@@ -92,49 +77,28 @@ Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade
   <small>Fonte: IBGE, Censo Demográfico 2022, tabelas [10125](https://sidra.ibge.gov.br/tabela/10125) (deficiência por idade; o recorte mais próximo dos 18 anos começa aos 20) e [10135](https://sidra.ibge.gov.br/tabela/10135) (analfabetismo por existência de deficiência).</small>
 </Callout>
 
-## Um componente, vários produtos
+## A retomada: as soluções
 
-Um componente do design system não melhora só uma tela. Quando ele entra no Antichaos, chega a todos os produtos de uma vez.
+### Angular CDK, para os devs e para o cidadão
 
-O melhor exemplo é o modal de pagamento do DAE, o documento de arrecadação da SEFA. Cada sistema tinha o seu, e alguns não ofereciam o pagamento por PIX. Com o modal no design system, o DAE com PIX passa a existir em todos os produtos que usam o componente.
+<Quote aside cite="Dev de um dos produtos piloto">
+  Não tive nenhuma dificuldade em usar. Super tranquilo, e o Claude implementou tudo certinho. Com MCP foi super tranquilo.
+</Quote>
 
-O ganho é dos dois lados. O contribuinte paga do jeito mais fácil, pelo celular, na hora. E nenhum time precisa construir o PIX por conta própria.
+Estudei como construir os componentes e cheguei ao Angular CDK, o kit de componentes do Angular Material. O Antichaos mantém a mesma API do Material, com os mesmos inputs e outputs. Quem já usava troca o componente sem reaprender nada, e a transição acontece aos poucos, sem parar o produto.
 
-<Figure src={img06ModalDaePix} alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE" backdrop />
+O CDK também traz a acessibilidade de fábrica, testada pelo time do Angular:
 
-### Padrões prontos, a partir do que já existe
+- **Foco:** fica preso dentro de modais e volta ao lugar certo quando eles fecham.
+- **Teclado:** listas, menus e opções funcionam com as setas, o Enter e o Esc.
+- **Leitores de tela:** mensagens de erro e sucesso são anunciadas.
+- **Alto contraste:** os componentes respeitam o modo do sistema operacional.
 
-O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura em 65 repositórios do nosso GitLab, com as aplicações dos últimos quatro anos, para encontrar os padrões que mais se repetem, não só no visual, mas também no código.
+### IDs de teste automáticos, para o QA
 
-Cada padrão encontrado vira um modelo pronto na knowledge do design system, para ser usado tanto por pessoas quanto por agentes de IA. Em vez de cada time redesenhar a mesma tela, todos partem do mesmo ponto.
+Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Fiz duas coisas: um construtor no Storybook para montar as etiquetas num padrão só e, depois, um modo automático. Quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
 
-A varredura cobriu 65 aplicações, 40 de intranet e 25 de extranet, e encontrou 15 padrões que se repetem.
-
-<PatternBars
-  title="15 padrões em 65 aplicações"
-  seriesA={{ label: "Intranet", total: 40 }}
-  seriesB={{ label: "Extranet", total: 25 }}
-  footnote="A ordem de grandeza é confiável; os números exatos são aproximados. Trecho mais claro: faixa estimada."
-  patterns={[
-    { group: "Página", name: "Páginas de erro (404, acesso negado)", a: 19, b: 10 },
-    { group: "Página", name: "Consulta: filtro e tabela paginada", a: 17, b: 8 },
-    { group: "Página", name: "Detalhe em seções", a: 14, b: 6 },
-    { group: "Página", name: "Fluxo em etapas com revisão", a: 11, b: 7 },
-    { group: "Página", name: "Resultado e confirmação de envio", a: 7, b: 8 },
-    { group: "Página", name: "Análise: detalhe e decisão", a: 13, b: 1 },
-    { group: "Seção", name: "Anexos: enviar, listar, remover", a: 29, b: 13 },
-    { group: "Seção", name: "Estado vazio ou de erro, com tentar novamente", a: 26, b: 13 },
-    { group: "Seção", name: "Bloco de dados rótulo: valor", a: 21, b: 16 },
-    { group: "Seção", name: "Painel de filtros com filtros ativos", a: [13, 24], b: [9, 14] },
-    { group: "Seção", name: "Barra de ações do formulário", a: 14, b: 8 },
-    { group: "Interação", name: "Diálogos: confirmar, excluir, informar, formulário", a: 40, b: 25 },
-    { group: "Interação", name: "Exportar e imprimir", a: 23, b: 14 },
-    { group: "Interação", name: "Menu de ações da linha", a: 23, b: 12 },
-    { group: "Interação", name: "Grupos de campos: período, contribuinte, endereço, contato, protocolo, decisão", a: 0, note: "De 5 a 13 aplicações, cada grupo" },
-  ]}
-/>
-
-Os diálogos, por exemplo, aparecem em todas as 65 aplicações. É esse tipo de repetição que vira padrão pronto primeiro.
+Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
 ## Da biblioteca visual para base de conhecimento
 
@@ -211,6 +175,52 @@ Além de consultar componentes e tokens, adicionei comandos que facilitam a vida
 - **Escolha de componente:** diz qual usar quando vários parecem servir.
 
 <Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
+
+## Um componente, vários produtos
+
+Um componente do design system não melhora só uma tela. Quando ele entra no Antichaos, chega a todos os produtos de uma vez.
+
+<MediaSplit src={img06ModalDaePix} alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE">
+
+O melhor exemplo é o modal de pagamento do DAE, o documento de arrecadação da SEFA. Cada sistema tinha o seu, e alguns não ofereciam o pagamento por PIX. Com o modal no design system, o DAE com PIX passa a existir em todos os produtos que usam o componente.
+
+O ganho é dos dois lados. O contribuinte paga do jeito mais fácil, pelo celular, na hora. E nenhum time precisa construir o PIX por conta própria.
+
+</MediaSplit>
+
+### Padrões prontos, a partir do que já existe
+
+O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura em 65 repositórios do nosso GitLab, com as aplicações dos últimos quatro anos, para encontrar os padrões que mais se repetem, não só no visual, mas também no código.
+
+Cada padrão encontrado vira um modelo pronto na knowledge do design system, para ser usado tanto por pessoas quanto por agentes de IA. Em vez de cada time redesenhar a mesma tela, todos partem do mesmo ponto.
+
+A varredura cobriu 65 aplicações, 40 de intranet e 25 de extranet, e encontrou 15 padrões que se repetem.
+
+<PatternBars
+  title="15 padrões em 65 aplicações"
+  seriesA={{ label: "Intranet", total: 40 }}
+  seriesB={{ label: "Extranet", total: 25 }}
+  footnote="A ordem de grandeza é confiável; os números exatos são aproximados. Trecho mais claro: faixa estimada."
+  patterns={[
+    { group: "Página", name: "Páginas de erro (404, acesso negado)", a: 19, b: 10 },
+    { group: "Página", name: "Consulta: filtro e tabela paginada", a: 17, b: 8 },
+    { group: "Página", name: "Detalhe em seções", a: 14, b: 6 },
+    { group: "Página", name: "Fluxo em etapas com revisão", a: 11, b: 7 },
+    { group: "Página", name: "Resultado e confirmação de envio", a: 7, b: 8 },
+    { group: "Página", name: "Análise: detalhe e decisão", a: 13, b: 1 },
+    { group: "Seção", name: "Anexos: enviar, listar, remover", a: 29, b: 13 },
+    { group: "Seção", name: "Estado vazio ou de erro, com tentar novamente", a: 26, b: 13 },
+    { group: "Seção", name: "Bloco de dados rótulo: valor", a: 21, b: 16 },
+    { group: "Seção", name: "Painel de filtros com filtros ativos", a: [13, 24], b: [9, 14] },
+    { group: "Seção", name: "Barra de ações do formulário", a: 14, b: 8 },
+    { group: "Interação", name: "Diálogos: confirmar, excluir, informar, formulário", a: 40, b: 25 },
+    { group: "Interação", name: "Exportar e imprimir", a: 23, b: 14 },
+    { group: "Interação", name: "Menu de ações da linha", a: 23, b: 12 },
+    { group: "Interação", name: "Grupos de campos: período, contribuinte, endereço, contato, protocolo, decisão", a: 0, note: "De 5 a 13 aplicações, cada grupo" },
+  ]}
+/>
+
+Os diálogos, por exemplo, aparecem em todas as 65 aplicações. É esse tipo de repetição que vira padrão pronto primeiro.
 
 ## Qualidade sem um time dedicado
 
