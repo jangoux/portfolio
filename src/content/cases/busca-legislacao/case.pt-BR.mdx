@@ -9,7 +9,7 @@ papel: Product Designer que também constrói no front, usando IA para prototipa
 time_atual: Carlos Cardoso (PM), Dilton (PO), Rafa Soares (Tech Lead)
 time_lancamento: Fábio Mendes (PM), Josy Monalisa (PO), Carlos Cardoso (Tech Lead)
 periodo: discovery de meados de 2024 a outubro de 2025; no ar desde dezembro de 2025; evolução contínua até hoje
-ferramentas: [Figma, Maze, PostHog, VS Code]
+ferramentas: [Figma, Maze, PostHog, VS Code, Claude Code]
 metricas_destaque:
   - valor: "-30%"
     rotulo: volta ao site antigo entre servidores (ago–nov/2026)
@@ -24,15 +24,19 @@ import img02Modelo1MvpResultadosFiltrosLaterais from './imagens/02b-mvp-resultad
 import img01bMvpCapa from './imagens/01b-mvp-capa-recorte.jpg'
 import imgCardSorting from './imagens/discovery-card-sorting.png'
 import imgTestePapel from './imagens/discovery-teste-papel.jpg'
-import origemAcessos from './dados/origem-acessos-atos.json'
 import buscaClone from './dados/busca-clone.json'
 import evolucaoBusca from './dados/evolucao-busca.json'
-import img04PropostaPopoverSubcategorias from './imagens/04-proposta-popover-subcategorias.png'
+import { BuscaHero } from '../../../interactive/BuscaHero'
+import { BuscaDestaques, BuscaFavoritos } from '../../../interactive/BuscaClone'
+import { ROTEIROS } from '../../../interactive/SearchRoadmap'
+
+export const roteiroCtrlF = ROTEIROS.ctrlf
+export const roteiroDiretorio = ROTEIROS.diretorio
+export const filtrosCtrlF = { tipo: '', subcategoria: '', numero: '', ano: '', ementa: '', texto: '', situacao: 'Todas', inicio: '2020-01-01', fim: '' }
+
+export const hero = <BuscaHero data={buscaClone} title="Busca Legislação · SEFA/PA" />
+
 import voltaSiteAntigo from './dados/volta-ao-site-antigo.json'
-import img06CtrlfCaixaDeBusca from './imagens/06-ctrlf-caixa-de-busca.png'
-import img07CtrlfOcorrenciasDestacadas from './imagens/07-ctrlf-ocorrencias-destacadas.png'
-import img09CtrlfMultipaginaPagina4De43 from './imagens/09-ctrlf-multipagina-pagina-4-de-43.jpg'
-import img08FiltrosAplicadosEtiquetas from './imagens/08-filtros-aplicados-etiquetas.png'
 
 {/* Convertido de case-01-busca-legislacao/case.md. Gráficos desenhados de dados/*.json; os PNGs em imagens/ ficam só como referência. <Stat> vai para a margem direita, ao lado do parágrafo seguinte. */}
 
@@ -183,9 +187,9 @@ Depois do MVP, a busca mudou mais duas vezes. Cada modelo respondeu a uma hipót
 />
 
 <DecisionNote
-  title="Quando discordar e seguir juntos"
-  summary="Eu via o problema em outro lugar. Registrei minha posição, e o time decidiu testar o formulário."
-  action="Entenda a decisão"
+  title="Dias de luta, dias de glória"
+  summary="Nem todas as minhas propostas venceram. Registrei minha posição, e o time seguiu unido."
+  action="Saiba o que aconteceu"
 >
 
 Para a área de negócio, o problema era de interface: faltavam campos separados, como na busca da PGE-PA. Para mim, era a qualidade dos resultados: a pessoa digitava o que procurava e o ato certo não aparecia no topo.
@@ -196,37 +200,71 @@ Mesmo assim, a decisão era conjunta, e o argumento da área de negócio tinha b
 
 Os dados deram razão aos dois lados. Só 9% dos cliques iam para a busca avançada, mas "Nº do Ato" e "Ano" eram muito usados. Foi isso que levou ao modelo 3, que manteve esses dois campos e tirou o resto do caminho.
 
+Também fui voto vencido no botão de PDF. Cada resultado já abria o ato numa página normal, e o time quis um segundo botão que abrisse o PDF. Achei confuso ter duas ações que levam a duas visualizações diferentes da mesma coisa. O botão entrou, e hoje está em todo card de resultado.
+
 </DecisionNote>
 
 ### Encurtar o caminho até o ato
 
-Se a busca ainda não levava as pessoas até os atos, a saída foi encurtar o caminho. Por volta de maio de 2026, lançamos duas funcionalidades com esse objetivo.
+Por volta de maio de 2026, adicionamos também funcionalidades para encurtar o caminho até os atos que cada usuário mais acessa.
 
-#### Destaques
+<FeaturePair
+  items={[
+    {
+      title: "Destaques",
+      subtitle: "Os atos de interesse geral, logo na home, escolhidos pela SEFA/PA.",
+      visual: <BuscaDestaques data={buscaClone} />,
+      action: <ModalLink action="Veja como ajudei a gestão a administrar os destaques, com base nos dados de acesso" title="Gestão de destaques">
+          <p>Os dados mostraram que os destaques não refletiam o que as pessoas realmente procuravam. Por isso estou construindo uma forma de a área de negócio ajustá-los sozinha.</p>
+          <p>O que o PostHog revelou:</p>
+          <ul>
+            <li>20 dos 37 destaques não aparecem entre os 30 atos mais acessados de nenhum perfil.</li>
+            <li>8 atos estão entre os mais acessados desde agosto e nunca entraram nos destaques.</li>
+            <li>Normas novas sobem e saem rápido do ranking: uma portaria de 2026 teve 176 acessos em outubro e 3 nos primeiros dias de dezembro. Uma lista fixa não acompanha esse ritmo.</li>
+            <li>Alguns dos atos mais procurados ficavam escondidos sob o "ver mais" da seção de destaques. A Lei nº 6.182/1998, por exemplo, somou 368 cliques na lista expandida, mais do que qualquer uma das três leis exibidas por padrão.</li>
+          </ul>
+          <p>A resposta tem duas etapas:</p>
+          <ol>
+            <li><strong>Gestão de destaques na intranet:</strong> a área de negócio escolhe e troca os destaques sem depender do time de desenvolvimento.</li>
+            <li><strong>Painel de mais acessados:</strong> integrado à API do PostHog, mostra os atos mais vistos por período, para que os destaques acompanhem a demanda real ou as prioridades da Secretaria. Assim, os destaques ficam dinâmicos, e os atos mais acessados sempre aparecem na frente, fora do "ver mais".</li>
+          </ol>
+        </ModalLink>,
+    },
+    {
+      title: "Favoritos",
+      subtitle: "Um clique no marcador e o ato vai para \"Meus Favoritos\", no topo dos Destaques.",
+      visual: <BuscaFavoritos data={buscaClone} ids={["r1", "l4"]} />,
+    },
+  ]}
+/>
 
-<Stat value="29%" label="dos acessos aos atos chegam pelos destaques" />
+### Atingindo o problema na fonte
 
-Reúnem na home os atos que a SEFA/PA precisa divulgar e os de amplo interesse público. Quem procura um desses atos não precisa buscar.
+Até ali, as melhorias pediam que o usuário se adaptasse à ferramenta. Faltava atacar a maior resistência: o Ctrl+F. Criamos um Ctrl+F do próprio site, que assume o atalho do navegador, destaca o termo em amarelo e pula entre as páginas de resultados.
 
-O impacto na encontrabilidade foi direto: os destaques já levam quase tantos acessos aos atos quanto a própria busca. Entre os usuários externos, são a principal porta de entrada (34%).
+<BuscaHero
+  data={buscaClone}
+  title="Ctrl+F do Busca Legislação"
+  steps={roteiroCtrlF}
+  initialFilters={{ ...filtrosCtrlF }}
+  findOpen
+  framed
+/>
 
-<BarChart data={origemAcessos} />
+### Navegar como num diretório
 
-#### Favoritos
+Também descobrimos que parte dos usuários achava complexo usar filtros de pesquisa. Por isso, as categorias ganharam balões com as subcategorias disponíveis, para uma navegação parecida com a do site antigo, no estilo de diretório.
 
-<Stat value="34%" label="dos usuários externos entram pelos destaques" />
-
-Os destaques atendem ao interesse geral, mas cada usuário tem os atos que consulta no dia a dia. Com os favoritos, cada pessoa monta os próprios destaques, com autonomia para decidir o que fica a um clique.
-
-<Callout title="Decisão: manter as categorias" tone="highlight">
-  A área de negócio queria remover a seção. Segurei a mudança porque o site estava no ar havia seis meses, e tirar algo que as pessoas talvez já usassem criaria um novo atrito. Mudamos o formato dos cards de categoria, porque a seção ficou mais densa e com outra proposta. A próxima melhoria é um popover de subcategorias no estilo de diretório, mais próximo do modelo mental dos usuários.
-</Callout>
-
-<Figure src={img04PropostaPopoverSubcategorias} alt="Proposta: popover de subcategorias no estilo de diretório" />
+<BuscaHero data={buscaClone} title="Categorias como diretório" steps={roteiroDiretorio} framed />
 
 ## Resultados
 
-<Stat value="−42%" label="volta ao site antigo entre usuários externos, de agosto a novembro" />
+<BigNumbers
+  items={[
+    { value: 29, suffix: "%", label: "dos acessos aos atos começam pelos Destaques", detail: "Os Destaques viraram a principal porta de entrada para os atos." },
+    { value: -42, suffix: "%", label: "de volta ao site antigo entre usuários externos", detail: "E −30% entre os servidores, de agosto a novembro de 2026." },
+  ]}
+/>
 
 Com destaques, favoritos e as mudanças nos filtros no ar, a volta ao site antigo cai mês a mês nos dois perfis desde agosto, quando começamos a medir.
 
@@ -240,49 +278,7 @@ Ainda não há data para desligar o site antigo. A ideia é desligá-lo quando o
 
 ## Próximos passos
 
-Três frentes estão em desenvolvimento ou em definição: o Ctrl+F nativo, a gestão de destaques e a IA.
-
-### Desenhar para o Ctrl+F
-
-O Ctrl+F parecia o inimigo. Era o hábito que prendia os servidores ao site antigo, e no sistema novo ele simplesmente não funcionava: a paginação mostrava só 5 resultados por vez, e o Ctrl+F do navegador só enxerga o que está na tela. Para quem passou anos achando normas com um atalho de teclado, o sistema novo parecia esconder as coisas.
-
-Em vez de tentar mudar esse hábito, decidi desenhar a favor dele. A virada veio numa reunião com a área de negócio, numa sequência de decisões em que cada uma destravou a seguinte.
-
-1. **Mais resultados por página.** Propus passar de 5 para 50, e a proposta foi aceita: mais atos na tela significa mais coisas para o Ctrl+F encontrar. A mudança deve ir ao ar junto com o Ctrl+F nativo.
-2. **Cards no formato conhecido.** A área de negócio pediu cards mais parecidos com os do site antigo. Aceitei: era um pedido barato que reduzia o estranhamento.
-3. **O problema que isso criou.** Com 50 resultados e ementas longas, a página ficava enorme. Propus truncar as ementas com um "ver mais", e a proposta foi negada: o Ctrl+F não acharia o texto escondido.
-
-Esse era o impasse: a página precisava ficar mais limpa, mas qualquer texto escondido quebrava o hábito que eu tentava preservar. Em vez de discutir, fui testar. Com IA, prototipei em código uma ementa que se expande sozinha quando o Ctrl+F encontra o termo dentro dela. Funcionou, e o protótipo resolveu a discussão melhor do que qualquer argumento.
-
-Quando mostrei o protótipo ao tech lead de front, ele deu o passo seguinte: "por que não substituir o Ctrl+F do navegador por um nosso?". Assumimos o atalho, e desenvolvi, também com IA, um Ctrl+F do próprio site. Ele busca em todos os resultados, e não só na página aberta, e pula de página sozinho, mostrando em qual delas está cada ocorrência. O usuário também escolhe onde buscar: na epígrafe, na ementa ou nas duas.
-
-<Figure src={img06CtrlfCaixaDeBusca} alt="Ctrl+F nativo: caixa de busca com opção de buscar na epígrafe, na ementa ou nas duas" />
-
-<Figure src={img07CtrlfOcorrenciasDestacadas} alt="Ctrl+F nativo: ocorrências destacadas e ementas expandidas automaticamente" />
-
-<Figure src={img09CtrlfMultipaginaPagina4De43} alt="Ctrl+F nativo: em 1.061 resultados, a busca pula sozinha para a página 4 de 43" />
-
-A nova página de resultados também mostra os filtros aplicados como etiquetas acima da lista, como ementa, ano e situação. Assim, o usuário vê de relance o que está filtrando.
-
-<Figure src={img08FiltrosAplicadosEtiquetas} alt="Filtros aplicados como etiquetas acima da lista de resultados" />
-
-O que começou como o maior obstáculo à adoção virou funcionalidade: o usuário mantém o gesto que já conhecia, e o sistema novo faz o resto. Ainda falta validar com o time e com a área de negócio, mas todos que viram o protótipo ficaram empolgados.
-
-### Gestão de destaques
-
-Os dados mostraram que os destaques não refletiam o que as pessoas realmente procuravam. Por isso estou construindo uma forma de a área de negócio ajustá-los sozinha.
-
-O que o PostHog revelou:
-
-- 20 dos 37 destaques não aparecem entre os 30 atos mais acessados de nenhum perfil.
-- 8 atos estão entre os mais acessados desde agosto e nunca entraram nos destaques.
-- Normas novas sobem e saem rápido do ranking: uma portaria de 2026 teve 176 acessos em outubro e 3 nos primeiros dias de dezembro. Uma lista fixa não acompanha esse ritmo.
-- Alguns dos atos mais procurados ficavam escondidos sob o "ver mais" da seção de destaques. A Lei nº 6.182/1998, por exemplo, somou 368 cliques na lista expandida, mais do que qualquer uma das três leis exibidas por padrão.
-
-A resposta tem duas etapas:
-
-1. **Gestão de destaques na intranet:** a área de negócio escolhe e troca os destaques sem depender do time de desenvolvimento.
-2. **Painel de mais acessados:** integrado à API do PostHog, mostra os atos mais vistos por período, para que os destaques acompanhem a demanda real ou as prioridades da Secretaria. Assim, os destaques ficam dinâmicos, e os atos mais acessados sempre aparecem na frente, fora do "ver mais".
+Duas frentes estão em desenvolvimento ou em definição: a gestão de destaques, contada acima em Destaques, e a IA.
 
 ### IA com escopo controlado
 
@@ -295,9 +291,14 @@ Os dados reforçam essa direção. Os destaques, que entregam o ato sem exigir b
 
 ## Aprendizados
 
-- **Medir antes de discutir.** O PostHog transformou opiniões em números e mostrou que a resistência vinha de um grupo interno pequeno.
-- **Desenhar para o hábito, não contra ele.** O Ctrl+F parecia um problema; virou funcionalidade.
-- **Discovery tem prazo de validade.** Em 2024, buscar como no Google era o padrão. Dois anos depois, os usuários pediam uma busca "igual ao ChatGPT". Ninguém mais quer procurar como no Google, e os dados mostram isso: os destaques, que entregam o ato sem exigir busca, já levam quase tantos acessos quanto a própria busca. Os modelos mentais mudam rápido com as LLMs, e por isso o discovery precisa ser contínuo.
-- **Ceder também constrói.** Aceitar decisões das quais eu discordava, como a busca no modelo da PGE-PA e os cards no formato antigo, me ajudou a ganhar a confiança da área de negócio e do time, mesmo quando essas funcionalidades não moveram as métricas principais. Medir cada uma delas transformou a discordância em aprendizado.
-- **Prototipar em código com IA.** Algumas ideias, como o Ctrl+F nativo, só puderam ser validadas porque eu consegui construí-las, e não apenas desenhá-las.
-- **Construir no front tem custo.** Ajudar na esteira de desenvolvimento acelera entregas, mas também traz as dores de quem mexe em produção. Já enfrentei um deploy quebrado numa sexta-feira, no fim do expediente, que quase virou um problemão.
+<CardGrid
+  items={[
+    { icon: "chart", title: "Dado encerra discussão", text: "O PostHog trocou opinião por número. A resistência que parecia geral vinha de um grupo pequeno e interno." },
+    { icon: "keyboard", title: "Desenhe a favor do hábito", text: "Todo mundo apertava Ctrl+F. Em vez de brigar com isso, a gente transformou o atalho em funcionalidade." },
+    { icon: "clock", title: "Discovery vence", text: "Em 2024 o pessoal queria uma busca igual à do Google. Em 2026 já pedia uma igual à do ChatGPT. Com as LLMs, o modelo mental muda rápido, então o discovery não pode parar." },
+    { icon: "handshake", title: "Perder também conta", text: "Fui voto vencido algumas vezes. Ceder, e medir o que foi decidido, me rendeu a confiança do time e transformou discordância em aprendizado." },
+    { icon: "code", title: "Protótipo bom roda", text: "Algumas ideias só se provaram porque eu consegui construí-las com IA, e não só desenhá-las." },
+    { icon: "flame", title: "Produção cobra o preço", text: "Pôr a mão no front acelera a entrega, mas traz junto as dores de quem mexe em produção. Que o diga aquele deploy quebrado numa sexta à tarde." },
+  ]}
+/>
+

@@ -67,7 +67,8 @@ export function TipoAtoMenu({ data, value, onChange }: TipoAtoMenuProps) {
             onChange={(e) => setQ(e.target.value)}
             placeholder={ui.buscarTipo}
             aria-label={ui.buscarTipo}
-            autoFocus
+            // foco sem rolar a página (a demo abre o menu sozinha, fora da vista do leitor)
+            ref={(el) => el?.focus({ preventScroll: true })}
           />
           <div className={styles.tipoChips}>
             {ui.esferasFiltro.map((e) => (

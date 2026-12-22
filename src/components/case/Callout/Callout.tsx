@@ -13,7 +13,7 @@ export interface CalloutProps {
 
 export function Callout({ children, title, tone = 'note', role = 'note' }: CalloutProps) {
   return (
-    <aside className={styles.callout} data-tone={tone} role={role}>
+    <aside className={styles.callout} data-tone={tone} data-wide={tone === 'beige' || undefined} role={role}>
       {title && <Label>{title}</Label>}
       <div className={styles.body}>{children}</div>
     </aside>

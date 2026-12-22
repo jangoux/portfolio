@@ -1,13 +1,16 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
 import { Icon } from './Icon'
-import { Results } from './Results'
+import { ResultsAtual } from './ResultsAtual'
+import { DateField } from './DateField'
+import { AtoView } from './AtoView'
 import { ResultsSkeleton, SearchButton } from './Loading'
 import { TipoAtoMenu } from './TipoAtoMenu'
 import { OldSiteLink } from './OldSiteLink'
-import { applyFilters, emptyFilters, type BuscaClone, type Filters } from './types'
+import { HomeTabs } from './HomeTabs'
+import { applyFilters, emptyFilters, type BuscaClone, type CloneAto, type Filters } from './types'
 import styles from './BuscaClone.module.css'
 
 export interface BuscaModeloProps {
@@ -16,23 +19,41 @@ export interface BuscaModeloProps {
   searchOnly?: boolean
 }
 
+export interface BuscaModelo3Props extends BuscaModeloProps {
+  /** Já abre nos resultados destes filtros. */
+  initialFilters?: Filters
+  /** Abre os resultados com o Ctrl+F do site aberto. */
+  findOpen?: boolean
+}
+
 /**
  * Modelo 3: a home atual do Busca Legislação (menu "Tipo de ato", destaques, categorias e
  * últimas publicações) e a página de resultados, como estão no ar.
  */
-export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
+export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpen = false }: BuscaModelo3Props) {
   const { ui, atos } = data
   const reduced = useReducedMotion()
-  const [draft, setDraft] = useState<Filters>(emptyFilters)
-  const [applied, setApplied] = useState<Filters | null>(null)
-  const [tab, setTab] = useState(0)
-  const [more, setMore] = useState<string[]>([])
+  const [draft, setDraft] = useState<Filters>(initialFilters ?? emptyFilters)
+  const [applied, setApplied] = useState<Filters | null>(initialFilters ?? null)
   const set = (k: keyof Filters) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }))
   // Busca "de mentira" com um respiro: spinner no botão e esqueleto nos resultados
   const [loading, setLoading] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  // Ato aberto pela epígrafe: a tela troca para a visualização do ato
+  const [ato, setAto] = useState<CloneAto | null>(null)
+  // Favoritos da sessão: o marcador no resultado ou no ato; aparecem em "Meus Favoritos", no topo dos Destaques
+  const [favs, setFavs] = useState<string[]>([])
+  const toggleFav = (id: string) => setFavs((f) => (f.includes(id) ? f.filter((x) => x !== id) : [id, ...f]))
+  const openAto = (a: CloneAto) => {
+    setAto(a)
+    // a tela do ato começa do topo, mesmo dentro de uma janela recortada
+    root.current?.closest('[data-scroll-viewport]')?.scrollTo({ top: 0 })
+  }
   const search = (f: Filters) => {
     setDraft(f)
     setApplied(f)
+    // os resultados começam do topo, mesmo dentro de uma janela recortada
+    root.current?.closest('[data-scroll-viewport]')?.scrollTo({ top: 0 })
     if (reduced) return
     setLoading(true)
     window.setTimeout(() => setLoading(false), 650)
@@ -44,8 +65,27 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
     transition: { duration: 0.2, ease: ease.enter },
   } as const
 
+  if (ato) {
+    return (
+      <div ref={root} className={styles.page} lang="pt-BR">
+        <AtoView
+          data={data}
+          ato={ato}
+          saved={favs.includes(ato.id)}
+          onToggleSave={() => toggleFav(ato.id)}
+          onBack={() => setAto(null)}
+          onHome={() => {
+            setAto(null)
+            setApplied(null)
+            setDraft(emptyFilters)
+          }}
+        />
+      </div>
+    )
+  }
+
   return (
-    <div className={styles.page} data-search-only={searchOnly || undefined} lang="pt-BR">
+    <div ref={root} className={styles.page} data-search-only={searchOnly || undefined} lang="pt-BR">
       {applied && (
         <p className={styles.crumbs}>
           <b>{ui.resultadosMigalha}</b>
@@ -81,16 +121,16 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
         <p className={styles.tip}>
           <Icon name="info" size={14} /> {ui.dica}
         </p>
-        <div className={styles.row3}>
+        <div className={styles.grid5}>
           <div className={styles.group}>
             <TipoAtoMenu data={data} value={draft.tipo} onChange={(v) => setDraft((d) => ({ ...d, tipo: v }))} />
             <label className={styles.field}>
               <span className={styles.srOnly}>{ui.numeroAto}</span>
               <input value={draft.numero} onChange={set('numero')} placeholder={ui.numeroAto} />
             </label>
-            <label className={styles.field} data-float>
-              <span className={styles.floatLabel}>{ui.ano}</span>
-              <input value={draft.ano} onChange={set('ano')} placeholder={ui.anoEx} inputMode="numeric" />
+            <label className={styles.field}>
+              <span className={styles.srOnly}>{ui.ano}</span>
+              <input value={draft.ano} onChange={set('ano')} placeholder={ui.ano} inputMode="numeric" />
             </label>
           </div>
           <label className={styles.field}>
@@ -101,24 +141,19 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
             <span className={styles.srOnly}>{ui.texto}</span>
             <input value={draft.texto} onChange={set('texto')} placeholder={ui.texto} />
           </label>
-        </div>
-        <div className={styles.row3}>
-          <label className={styles.field} data-float data-select>
-            <span className={styles.floatLabel}>{ui.situacao}</span>
+          <label className={styles.field} data-select data-empty={draft.situacao ? undefined : ''}>
+            <span className={styles.srOnly}>{ui.situacao}</span>
             <select value={draft.situacao} onChange={set('situacao')}>
+              <option value="">{ui.situacaoPlaceholder}</option>
               {ui.situacoes.map((s) => (
-                <option key={s} value={s === 'Todas' ? '' : s}>
+                <option key={s} value={s === 'Todas' ? 'Todas' : s}>
                   {s}
                 </option>
               ))}
             </select>
           </label>
-          <label className={styles.field} data-date>
-            <input type="date" value={draft.inicio} onChange={set('inicio')} aria-label={ui.periodoInicio} />
-          </label>
-          <label className={styles.field} data-date>
-            <input type="date" value={draft.fim} onChange={set('fim')} aria-label={ui.periodoFim} />
-          </label>
+          <DateField value={draft.inicio} onChange={set('inicio')} label={ui.periodoInicio} />
+          <DateField value={draft.fim} onChange={set('fim')} label={ui.periodoFim} />
           <div className={styles.actions}>
             <button
               type="button"
@@ -139,104 +174,11 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
         {applied ? (
           <motion.div key="results" {...fade}>
             <div className={styles.divider} />
-            {loading ? <ResultsSkeleton /> : <Results data={data} list={applyFilters(atos, applied)} />}
+            {loading ? <ResultsSkeleton /> : <ResultsAtual data={data} list={applyFilters(atos, applied)} filters={applied} findOpen={findOpen} onOpen={openAto} saved={favs} onToggleSave={toggleFav} />}
           </motion.div>
         ) : (
           <motion.div key="home" className={searchOnly ? styles.outOfFocus : undefined} inert={searchOnly} aria-hidden={searchOnly || undefined} {...fade}>
-            <div className={styles.tabs} role="tablist">
-              {ui.abas3.map((a, i) => (
-                <button key={a} type="button" role="tab" aria-selected={tab === i} className={styles.tab} onClick={() => setTab(i)}>
-                  {a}
-                </button>
-              ))}
-            </div>
-
-            <div role="tabpanel">
-              {tab === 0 && (
-                <ul role="list" className={styles.highlightGrid}>
-                  {data.destaquesGrupos.map((g) => {
-                    const isMore = more.includes(g.titulo)
-                    return (
-                      <li key={g.titulo} className={styles.hlGroup}>
-                        <p className={styles.hlTitle}>
-                          {g.titulo} <span>({g.total})</span>
-                        </p>
-                        <ul role="list" className={styles.hlList}>
-                          {g.itens.map((it) => (
-                            <li key={it}>{it}</li>
-                          ))}
-                        </ul>
-                        <button
-                          type="button"
-                          className={styles.hlMore}
-                          aria-expanded={isMore}
-                          onClick={() => setMore((m) => (isMore ? m.filter((x) => x !== g.titulo) : [...m, g.titulo]))}
-                        >
-                          {isMore ? ui.verMenosItens : `${ui.verMaisItens} (${g.total - g.itens.length} ${ui.itens})`}{' '}
-                          <Icon name="chevron" size={14} />
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ul>
-              )}
-              {tab === 1 &&
-                data.esferas3.map((e) => (
-                  <div key={e.nome} className={styles.sphere}>
-                    <p className={styles.sphereName} data-color={e.cor}>
-                      {e.nome}
-                    </p>
-                    <ul role="list" className={styles.catGrid}>
-                      {e.itens.map(([nome, icon]) => (
-                        <li key={nome + icon}>
-                          <button
-                            type="button"
-                            className={styles.cat}
-                            onClick={() =>
-                              search({ ...emptyFilters, tipo: `${e.nome === 'CGIBS' ? 'CGIBS' : e.nome[0] + e.nome.slice(1).toLowerCase()}|${nome}|` })
-                            }
-                          >
-                            <span className={styles.catIcon}>
-                              <Icon name={icon} size={18} />
-                            </span>
-                            <span className={styles.catName}>{nome}</span>
-                            <Icon name="chevronRight" size={16} />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              {tab === 2 && (
-                <>
-                  <table className={styles.table}>
-                    <thead>
-                      <tr>
-                        <th>{ui.colData}</th>
-                        <th>{ui.colAto}</th>
-                        <th>{ui.colEsfera}</th>
-                        <th>{ui.colTipo}</th>
-                        <th>{ui.colSub}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data.ultimas.map(([d, ato, esf, tipo, sub]) => (
-                        <tr key={ato}>
-                          <td>{d}</td>
-                          <td className={styles.tableLink}>{ato}</td>
-                          <td>{esf}</td>
-                          <td>{tipo}</td>
-                          <td>{sub}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <p className={styles.seeAll}>
-                    <span>{ui.verTodas}</span>
-                  </p>
-                </>
-              )}
-            </div>
+            <HomeTabs data={data} onSearch={search} favoritos={atos.filter((a) => favs.includes(a.id)).map((a) => a.titulo)} />
           </motion.div>
         )}
       </AnimatePresence>

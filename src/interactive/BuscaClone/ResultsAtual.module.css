@@ -1,0 +1,300 @@
+/* Resultados como estão no ar (com etiquetas dos filtros e o Ctrl+F do site) */
+.results {
+  font-family: var(--busca-font);
+  color: var(--busca-text);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.count { font-size: 15px; font-weight: 600; margin-right: 2px; }
+.chip {
+  max-width: 200px;
+  overflow: hidden;
+  padding: 2px 10px;
+  border: 1px solid var(--busca-border);
+  border-radius: 999px;
+  background: var(--busca-bg);
+  font-size: 12px;
+  color: var(--busca-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+button.chip { font: inherit; font-size: 12px; font-weight: 600; color: var(--busca-text); cursor: pointer; }
+.chip b { color: var(--busca-text); font-weight: 600; }
+
+.sort {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--busca-muted);
+}
+.sort label { display: inline-flex; gap: 6px; align-items: center; }
+.select { position: relative; display: inline-flex; }
+.select select {
+  height: 30px;
+  padding: 0 26px 0 10px;
+  border: 1px solid var(--busca-border);
+  border-radius: 4px;
+  background: var(--busca-bg);
+  color: var(--busca-text);
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+.select::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  border: 4px solid transparent;
+  border-top-color: var(--busca-muted);
+  translate: 0 -2px;
+  pointer-events: none;
+}
+.empty { color: var(--busca-muted); }
+
+/* Card: favorito | epígrafe e etiquetas | PDF ┃ ementa */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+.cards > .card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.1fr) auto minmax(0, 1.3fr);
+  gap: 4px 10px;
+  align-items: start;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--busca-border);
+  border-radius: 4px;
+  background: var(--busca-bg);
+}
+.save {
+  display: grid;
+  place-items: center;
+  padding: 2px 0 0;
+  border: 0;
+  background: none;
+  color: var(--busca-text);
+  cursor: pointer;
+}
+.save[aria-pressed='true'] { color: var(--busca-dot-gold); }
+.head { display: grid; gap: 6px; min-width: 0; }
+.title {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--busca-link);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; }
+.meta > span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--busca-chip-soft);
+}
+.meta > .status { background: var(--busca-primary-soft); color: var(--busca-link); }
+.pdf {
+  /* como no print: tudo azul (borda, ícone e rótulo), pouco menor que a epígrafe */
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px 0 6px;
+  border: 1px solid var(--busca-link);
+  border-radius: 6px;
+  background: var(--busca-bg);
+  color: var(--busca-link);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pdf svg { width: 14px; height: 14px; }
+.ementa {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--busca-border);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.moreInline {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--busca-link);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hit {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--busca-find-hit);
+  color: inherit;
+}
+.hit[data-current] { background: var(--busca-find-current); }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+.pager button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--busca-border);
+  border-radius: 4px;
+  background: var(--busca-bg);
+  color: var(--busca-link);
+  font-size: 12px;
+  cursor: pointer;
+}
+.pager button:first-child { color: var(--busca-text); }
+.pager button:disabled { opacity: 0.5; cursor: default; }
+.pager button[aria-current='page'] {
+  border-color: var(--busca-link);
+  background: var(--busca-link);
+  color: var(--busca-on-primary);
+}
+
+/* Ctrl+F do site, preso no canto de cima da tela */
+.find {
+  position: absolute;
+  /* abaixo do selo da demonstração, que fica no canto */
+  top: 48px;
+  right: 10px;
+  z-index: 6;
+  width: min(300px, calc(100% - 20px));
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--busca-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+  font-family: var(--busca-font);
+}
+.findRow { display: flex; gap: 2px; align-items: center; }
+.findInput { position: relative; flex: 1; min-width: 0; }
+.findInput input {
+  width: 100%;
+  height: 32px;
+  padding: 0 44px 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--busca-chip-soft);
+  color: var(--busca-text);
+  font-size: 13px;
+}
+.findCount {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 11px;
+  color: var(--busca-muted);
+}
+.findBtn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--busca-text);
+  cursor: pointer;
+}
+.findBtn:disabled { color: var(--busca-border); cursor: default; }
+.findBtn:first-of-type svg { rotate: 180deg; }
+.findPage {
+  margin: 6px 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--busca-border);
+  font-size: 11px;
+  color: var(--busca-muted);
+}
+.findWhere {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--busca-muted);
+}
+.findWhere label { display: inline-flex; gap: 5px; align-items: center; color: var(--busca-text); cursor: pointer; }
+.findWhere input { accent-color: var(--busca-link); }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Quadro estreito: o card empilha */
+@container (max-width: 640px) {
+  .cards > .card { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ementa { grid-column: 2 / -1; padding: 6px 0 0; border-left: 0; border-top: 1px solid var(--busca-border); }
+  .sort { width: 100%; justify-content: space-between; }
+}
+
+/* "+N": as etiquetas que não couberam, num balão embaixo */
+.moreWrap { position: relative; display: inline-flex; }
+.morePop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--busca-border);
+  border-radius: 8px;
+  background: var(--busca-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+}
+.morePop .chip { max-width: 260px; }
+
+/* Ctrl+F achou o termo numa ementa recolhida: o "ver mais" pisca e ela abre sozinha */
+.moreInline[data-pending] {
+  border-radius: 3px;
+  background: var(--busca-find-hit);
+  animation: pendingPulse 0.45s ease-in-out 2 alternate;
+}
+@keyframes pendingPulse { to { background: var(--busca-find-current); } }
+.ementa[data-auto-open] { animation: autoOpen 0.5s ease-out; }
+@keyframes autoOpen { from { background: var(--busca-find-hit); } }
+@media (prefers-reduced-motion: reduce) {
+  .moreInline[data-pending],
+  .ementa[data-auto-open] { animation: none; }
+}

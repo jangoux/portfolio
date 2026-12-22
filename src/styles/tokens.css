@@ -28,6 +28,14 @@
 
   /* Paleta do produto Busca Legislação: só nas ilustrações desse case */
   --primitive-busca-blue-700: #1F4FA0;
+  --primitive-busca-find-yellow: #FFE873;
+  --primitive-busca-original-bg: #FDF0C4;
+  --primitive-busca-original-fg: #7A5B00;
+  --primitive-busca-viewer-bg: #333639;
+  --primitive-busca-viewer-field: #4A4D50;
+  --primitive-busca-viewer-fg: #F1F3F4;
+  --primitive-busca-viewer-accent: #8AB4F8;
+  --primitive-busca-find-orange: #FFB347;
   --primitive-busca-blue-100: #E3ECFA;
   --primitive-busca-blue-50: #F3F6FB;
   --primitive-busca-gray-200: #D5DBE5;
@@ -227,6 +235,7 @@
   --case-card-padding: var(--primitive-space-6);
   --case-card-radius: var(--radius-block);
   --case-card-bg: var(--color-surface);
+  --card-grid-title-size: clamp(20px, 1.6vw, 24px);
   --case-card-fg: var(--color-text);
   --case-card-bg-hover: var(--color-surface-hover);
 
@@ -265,8 +274,10 @@
   --chart-gap-sm: var(--primitive-space-2);
   --chart-gap-md: var(--primitive-space-3);
   --toc-top: calc(var(--header-height) + var(--primitive-space-6));
-  --timeline-year-size: 44px;  /* ano da seção (League Gothic) */
-  --timeline-date-size: 26px;  /* data do marco */
+  --timeline-year-size: 28px;  /* ano da seção (League Gothic) */
+  --timeline-date-size: 17px;  /* data do marco */
+  --timeline-label-size: 15px; /* nome da seção */
+  --timeline-title-size: 13px; /* texto do marco */
   --case-timeline-max-width: 280px;  /* coluna da timeline no case */
   --screen-stack-dot-size: 60px;  /* bolinha de feature nos prints empilhados */
   --screen-stack-dot-number: 38px;  /* número dentro da bolinha (League Gothic) */
@@ -279,6 +290,11 @@
   --screen-stack-doodle: var(--primitive-sky-500);
   --screen-stack-hint: var(--primitive-busca-blue-700);
   --decision-link: var(--primitive-busca-blue-700);
+  /* Fundo quadriculado das vitrines de produto (topo do case e funcionalidades) */
+  --case-card-bg: var(--primitive-white);
+  --case-hero-stage-height: 680px;
+  --case-hero-metric-size: 20px;
+  --case-hero-small-size: 15px;
 
   /* Bilhetes colados (case/StickyQuotes) */
   --sticky-tape-sheen: var(--primitive-white);
@@ -427,6 +443,15 @@
   --busca-tab-active-bg: var(--primitive-busca-tab-active);
   --busca-tab-active-fg: var(--primitive-busca-link-strong);
   --busca-chip-soft: var(--primitive-busca-gray-75);
+  --busca-original-bg: var(--primitive-busca-original-bg);
+  --busca-original-fg: var(--primitive-busca-original-fg);
+  --busca-viewer-bg: var(--primitive-busca-viewer-bg);
+  --busca-viewer-field: var(--primitive-busca-viewer-field);
+  --busca-viewer-fg: var(--primitive-busca-viewer-fg);
+  --busca-viewer-accent: var(--primitive-busca-viewer-accent);
+  --busca-doc-font: Arial, Helvetica, sans-serif;
+  --busca-find-hit: var(--primitive-busca-find-yellow);
+  --busca-find-current: var(--primitive-busca-find-orange);
 }
 
 /* Componentes que encolhem no celular (depois da camada 3 para valer) */
@@ -464,8 +489,8 @@
     --discovery-step-size: 19px;
     --bignum-size: 64px;
     --sticky-text-size: 15px;
-    --timeline-year-size: 32px;
-    --timeline-date-size: 20px;
+    --timeline-year-size: 24px;
+    --timeline-date-size: 15px;
     --about-side-title-size: 19px;
     --polaroid-caption-size: 14px;
     --client-strip-name-size: 15px;
