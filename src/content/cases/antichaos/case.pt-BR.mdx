@@ -21,8 +21,7 @@ metricas_destaque:
 ---
 import img01StorybookCapa from './imagens/01-storybook-capa.jpg'
 import img02StorybookContribuir from './imagens/02-storybook-contribuir-e-novidades.jpg'
-import img03StorybookCatalogo from './imagens/03-storybook-catalogo.jpg'
-import img04StorybookTokens from './imagens/04-storybook-tokens.jpg'
+import img04StorybookTokens from './imagens/04-storybook-tokens-recorte.jpg'
 import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
 import img06ModalDaePix from './imagens/06-modal-dae-pix.png'
 import { knowledgeStops } from './dados/knowledge-explorer'
@@ -61,21 +60,13 @@ Cada dev construía o mesmo componente do seu jeito, e o time perdia tempo refaz
 
 ### QA
 
-Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela, e muita coisa era testada na mão.
+Conversando com os QAs, descobri que eles tinham uma dor imensa com os IDs para testes automatizados. "Ajuda a gente", disse uma das QAs. A partir daí, comecei a matutar como poderia escalar o sistema para além do aspecto visual.
 
-### Cidadão
+### Uso da IA
 
-Os sites e serviços tinham muitos problemas de acessibilidade. E não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois.
+Nos últimos seis meses, começamos a observar um aumento de 38% nas tarefas reprovadas na revisão. Isso coincidiu com um aumento de cerca de 30% no uso de IA, segundo uma raspagem de dados do GitLab: assinaturas de ferramentas como Claude e Cursor nos commits, além de um ritmo de commits diferente do humano.
 
-<Callout title="Por que isso importa no Pará" tone="beige">
-  - **Deficiência:** cerca de 520 mil contribuintes adultos no Pará têm alguma deficiência, 9,6% da população de 20 anos ou mais.
-  - **Analfabetismo:** 9% dos paraenses de 18 anos ou mais não sabem ler e escrever. Entre os adultos com deficiência, são 23,6%.
-  - **Limitações de todo mundo:** além da deficiência oficial, há limitações temporárias e do momento, como um braço quebrado, a vista cansada, o sol na tela ou o celular numa mão só. Elas atingem qualquer pessoa.
-
-  No serviço público, isso pesa ainda mais: o cidadão não escolhe outro fornecedor. Se o serviço da SEFA não funciona para ele, ele fica sem atendimento.
-
-  <small>Fonte: IBGE, Censo Demográfico 2022, tabelas [10125](https://sidra.ibge.gov.br/tabela/10125) (deficiência por idade; o recorte mais próximo dos 18 anos começa aos 20) e [10135](https://sidra.ibge.gov.br/tabela/10135) (analfabetismo por existência de deficiência).</small>
-</Callout>
+Não dá para provar causa, mas a coincidência pesou. Se for para usar IA, que seja a partir de uma única fonte da verdade.
 
 ## A retomada: as soluções
 
@@ -87,16 +78,34 @@ Os sites e serviços tinham muitos problemas de acessibilidade. E não haveria t
 
 Estudei como construir os componentes e cheguei ao Angular CDK, o kit de componentes do Angular Material. O Antichaos mantém a mesma API do Material, com os mesmos inputs e outputs. Quem já usava troca o componente sem reaprender nada, e a transição acontece aos poucos, sem parar o produto.
 
-O CDK também traz a acessibilidade de fábrica, testada pelo time do Angular:
+Os sites e serviços tinham muitos problemas de acessibilidade, e não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois. Uma vantagem de usar o CDK é que ele tem, embutidas, funcionalidades de acessibilidade, permitindo que todo componente criado já saia do design system com esse suporte.
 
-- **Foco:** fica preso dentro de modais e volta ao lugar certo quando eles fecham.
-- **Teclado:** listas, menus e opções funcionam com as setas, o Enter e o Esc.
-- **Leitores de tela:** mensagens de erro e sucesso são anunciadas.
-- **Alto contraste:** os componentes respeitam o modo do sistema operacional.
+<Callout title="Por que isso importa no Pará" tone="beige">
+  - **Deficiência:** cerca de 520 mil contribuintes adultos no Pará têm alguma deficiência, 9,6% da população de 20 anos ou mais.
+  - **Analfabetismo:** 9% dos paraenses de 18 anos ou mais não sabem ler e escrever. Entre os adultos com deficiência, são 23,6%.
+  - **Limitações de todo mundo:** além da deficiência oficial, há limitações temporárias e do momento, como um braço quebrado, a vista cansada, o sol na tela ou o celular numa mão só. Elas atingem qualquer pessoa.
 
-### IDs de teste automáticos, para o QA
+  No serviço público, isso pesa ainda mais: o cidadão não escolhe outro fornecedor. Se o serviço da SEFA não funciona para ele, ele fica sem atendimento.
 
-Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Fiz duas coisas: um construtor no Storybook para montar as etiquetas num padrão só e, depois, um modo automático. Quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
+  <small>Fonte: IBGE, Censo Demográfico 2022, tabelas [10125](https://sidra.ibge.gov.br/tabela/10125) (deficiência por idade; o recorte mais próximo dos 18 anos começa aos 20) e [10135](https://sidra.ibge.gov.br/tabela/10135) (analfabetismo por existência de deficiência).</small>
+</Callout>
+
+### IDs de teste, para o QA
+
+Primeiro, pensei em construir um builder, seguindo a taxonomia e a nomenclatura dos principais padrões de campos e componentes. Depois, pensei numa alternativa automática, já que uma das dores era justamente depender de alguém lembrar de colocar os IDs à mão.
+
+No fim, são três caminhos, mas só um é a regra: o ID escrito no template. Ele é um contrato estável com o QA, porque não muda quando alguém refatora o formulário. O builder do Storybook e o comando do MCP só ajudam a montar esse nome. O automático é uma rede de segurança para quando o dev esquece.
+
+<TestIdPaths
+  title="Como o ID de teste chega à tela"
+  helpers={[
+    { title: "Builder no Storybook", text: "Monta o nome no padrão grupo-campo, pronto para copiar." },
+    { title: "Comando do MCP", text: "A IA varre os templates e propõe os IDs que faltam." },
+  ]}
+  main={{ title: "ID escrito no template (a regra)", text: "form-identificacao-cpf: um nome estável, que alguém revisou." }}
+  fallback={{ title: "Automático (rede de segurança)", text: "Se o dev esquece, o componente gera um ID a partir do campo ou do rótulo." }}
+  result="data-testid"
+/>
 
 Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
@@ -104,10 +113,15 @@ Com testes automáticos funcionando, dá para testar mais cenários, inclusive o
 
 Com o uso de IA crescendo, o design system precisava ser lido por agentes, não só por pessoas.
 
-- **Knowledge:** uma pasta com todo o conhecimento do design system: índice de componentes, como usar, quando não usar e restrições.
-- **design.md e skills:** as boas práticas alinhadas com os devs, nos papéis de desenvolvimento, tech lead e QA.
-- **Mapa de paridade:** para cada componente do Angular Material, o equivalente no Antichaos, com a API lado a lado.
-- **Templates de padrões:** formulário básico, formulário de CNPJ e outros. A partir deles, a IA gera telas novas já dentro do padrão, e os times ficam mais consistentes entre si.
+<CardGrid
+  compact
+  items={[
+    { icon: "book", title: "Knowledge", text: "Todo o conhecimento do design system: índice de componentes, como usar, quando não usar e restrições." },
+    { icon: "spark", title: "design.md e skills", text: "As boas práticas alinhadas com os devs, nos papéis de desenvolvimento, tech lead e QA." },
+    { icon: "swap", title: "Mapa de paridade", text: "Para cada componente do Angular Material, o equivalente no Antichaos, com a API lado a lado." },
+    { icon: "layout", title: "Templates de padrões", text: "Telas prontas a partir das quais a IA gera telas novas já dentro do padrão." },
+  ]}
+/>
 
 ### Conhecimento
 
@@ -129,7 +143,7 @@ Um princípio atravessa tudo: cada fato tem um único lugar onde é escrito. O r
 
 ### Skills: o time de design system dentro da IA
 
-As skills também são conhecimento: em vez de dizer o que existe, dizem como trabalhar com o design system. Não existe um time dedicado ao Antichaos. Quem contribui faz isso na esteira do próprio produto. Para a qualidade não depender de quem está disponível, cada papel de um time de design system virou uma skill: um conjunto de instruções que a IA carrega quando a tarefa pede.
+As skills também são conhecimento: em vez de dizer o que existe, dizem como trabalhar com o design system. Não existe um time dedicado ao Antichaos. Para a qualidade não depender de quem está disponível, cada papel de um time de design system virou uma skill: um conjunto de instruções que a IA carrega quando a tarefa pede. Estas são as principais:
 
 <SkillsFlow
   title="Do pedido ao merge"
@@ -140,30 +154,23 @@ As skills também são conhecimento: em vez de dizer o que existe, dizem como tr
     { role: "Dev de front", skill: "angular-frontend", text: "Herda a knowledge e as regras de design; parte dos padrões prontos." },
     { role: "Tech lead", skill: "angular-tech-lead", text: "Contrato, API e documentação coerentes; nada quebra quem já usa." },
     { role: "QA", skill: "angular-qa", text: "Testes, cobertura, acessibilidade WCAG 2.1 AA, lint e performance." },
+    { role: "Migração", skill: "angular-to-antichaos", text: "Troca telas do Angular Material pelos componentes do Antichaos." },
   ]}
 />
 
-Além delas, três skills de reforço: uma migra telas do Angular Material para o Antichaos, outra dá a nota de aderência ao design system, com mínimo de 70%, e a última compara os tokens com o Figma. Às vezes é o Figma que está errado.
-
-Dois agentes juntam essas skills: um que constrói, seguindo a skill de front, e outro que valida, seguindo a de QA. As mesmas skills vão para os produtos na instalação do pacote, então quem usa o Antichaos recebe junto o jeito certo de usar.
-
 ### Uma ferramenta para agentes
 
-Medi o Antichaos com o Design System AI Agent Readiness Checker, da zeroheight, que mede o quanto a documentação é legível para agentes de IA. A primeira nota foi 25%. Iterando na plataforma (arquivo LLMs.md, índices no claude.md e no design.md, mais detalhe na knowledge), cheguei a 80%.
+<AgentReadinessMeter vertical title="Legibilidade para agentes de IA" from={25} to={80} fromLabel="Antes" toLabel="Depois" toText="80%">
 
-<AgentReadinessMeter
-  title="Legibilidade para agentes de IA"
-  from={25}
-  to={80}
-  fromLabel="Antes"
-  toLabel="Depois"
-  toText="80%"
-  steps={["Arquivo LLMs.md", "Índices no claude.md e design.md", "Knowledge mais detalhada"]}
-/>
+Como a ferramenta era para agentes, não bastava rodar testes e mais testes para pegar erros. Era preciso saber se as IAs realmente conseguiam ler o design system.
+
+Para isso, usei o Design System AI Agent Readiness Checker, da zeroheight. A primeira nota foi 25%. Para melhorar, criei um arquivo llms.txt como porta de entrada, pus índices no CLAUDE.md e no design.md para a IA achar o trecho certo sem ler tudo, e detalhei mais a knowledge. A nota chegou a 80%.
+
+</AgentReadinessMeter>
 
 ### Um servidor MCP
 
-O servidor MCP vem dentro do pacote e é instalado junto com o `npm install`. Com ele, a IA do projeto (Claude Code, Copilot, Cursor ou Junie) consulta o design system em vez de chutar. Roda localmente, sem acessar a internet.
+Uma das coisas que o readiness checker propôs foi um servidor MCP. Ele vem dentro do pacote e é instalado junto com o `npm install`. Com ele, a IA do projeto (Claude Code, Copilot, Cursor ou Junie) consulta o design system em vez de chutar. Roda localmente, sem acessar a internet.
 
 Além de consultar componentes e tokens, adicionei comandos que facilitam a vida dos devs, inclusive para refatorar aplicações que já existem:
 
@@ -176,17 +183,11 @@ Além de consultar componentes e tokens, adicionei comandos que facilitam a vida
 
 <Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
 
-## Escala: um componente, vários produtos
+## Componentes em escala
 
-O maior ganho de um design system é a escala. Um componente é construído uma vez e usado em todos os produtos. Uma melhoria, uma correção de acessibilidade ou um ajuste visual chega a todos eles com uma atualização do pacote, sem que cada time refaça o trabalho.
+O próximo passo foi identificar padrões de design usados em várias aplicações e reproduzi-los no design system. Eles servem de base de conhecimento e alimentam o MCP, e ao mesmo tempo facilitam a vida de todos com a padronização.
 
-O mesmo vale para os tokens: como são em três camadas, dá para trocar o tema de todas as aplicações mudando uma folha de estilo só.
-
-Dois exemplos mostram essa escala na prática: um componente que levou uma funcionalidade nova a vários produtos, e padrões de tela encontrados no nosso próprio código.
-
-### Um componente: o pagamento do DAE
-
-<MediaSplit src={img06ModalDaePix} alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE">
+<MediaSplit src={img06ModalDaePix} caption="16 aplicações podem usar este modal." alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE">
 
 O melhor exemplo é o modal de pagamento do DAE, o documento de arrecadação da SEFA. Cada sistema tinha o seu, e alguns não ofereciam o pagamento por PIX. Com o modal no design system, o DAE com PIX passa a existir em todos os produtos que usam o componente.
 
@@ -194,41 +195,46 @@ O ganho é dos dois lados. O contribuinte paga do jeito mais fácil, pelo celula
 
 </MediaSplit>
 
-### Padrões prontos, a partir do que já existe
+### Padrões de tela, a partir do que já existe
 
-O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura em 65 repositórios do nosso GitLab, com as aplicações dos últimos quatro anos, para encontrar os padrões que mais se repetem, não só no visual, mas também no código.
-
-Cada padrão encontrado vira um modelo pronto na knowledge do design system, para ser usado tanto por pessoas quanto por agentes de IA. Em vez de cada time redesenhar a mesma tela, todos partem do mesmo ponto.
-
-A varredura cobriu 65 aplicações, 40 de intranet e 25 de extranet, e encontrou 15 padrões que se repetem.
+Além disso, raspei o nosso GitLab, com as aplicações dos últimos quatro anos, procurando padrões de design e de front. Isso me ajudou a encontrar os padrões abaixo:
 
 <PatternBars
-  title="15 padrões em 65 aplicações"
-  seriesA={{ label: "Intranet", total: 40 }}
-  seriesB={{ label: "Extranet", total: 25 }}
-  footnote="A ordem de grandeza é confiável; os números exatos são aproximados. Trecho mais claro: faixa estimada."
+  title="Padrões de tela em 65 aplicações"
+  seriesA={{ label: "Aplicações", total: 65 }}
+  footnote="A ordem de grandeza é confiável; os números exatos são aproximados."
   patterns={[
-    { group: "Página", name: "Páginas de erro (404, acesso negado)", a: 19, b: 10 },
-    { group: "Página", name: "Consulta: filtro e tabela paginada", a: 17, b: 8 },
-    { group: "Página", name: "Detalhe em seções", a: 14, b: 6 },
-    { group: "Página", name: "Fluxo em etapas com revisão", a: 11, b: 7 },
-    { group: "Página", name: "Resultado e confirmação de envio", a: 7, b: 8 },
-    { group: "Página", name: "Análise: detalhe e decisão", a: 13, b: 1 },
-    { group: "Seção", name: "Anexos: enviar, listar, remover", a: 29, b: 13 },
-    { group: "Seção", name: "Estado vazio ou de erro, com tentar novamente", a: 26, b: 13 },
-    { group: "Seção", name: "Bloco de dados rótulo: valor", a: 21, b: 16 },
-    { group: "Seção", name: "Painel de filtros com filtros ativos", a: [13, 24], b: [9, 14] },
-    { group: "Seção", name: "Barra de ações do formulário", a: 14, b: 8 },
-    { group: "Interação", name: "Diálogos: confirmar, excluir, informar, formulário", a: 40, b: 25 },
-    { group: "Interação", name: "Exportar e imprimir", a: 23, b: 14 },
-    { group: "Interação", name: "Menu de ações da linha", a: 23, b: 12 },
-    { group: "Interação", name: "Grupos de campos: período, contribuinte, endereço, contato, protocolo, decisão", a: 0, note: "De 5 a 13 aplicações, cada grupo" },
+    { group: "", name: "Páginas de erro (404, acesso negado)", a: 29 },
+    { group: "", name: "Consulta: filtro e tabela paginada", a: 25 },
+    { group: "", name: "Detalhe em seções", a: 20 },
+    { group: "", name: "Fluxo em etapas com revisão", a: 18 },
+    { group: "", name: "Resultado e confirmação de envio", a: 15 },
+    { group: "", name: "Análise: detalhe e decisão", a: 14 },
+    { group: "", name: "Anexos: enviar, listar, remover", a: 42 },
+    { group: "", name: "Estado vazio ou de erro, com tentar novamente", a: 39 },
+    { group: "", name: "Bloco de dados rótulo: valor", a: 37 },
+    { group: "", name: "Painel de filtros com filtros ativos", a: [22, 38] },
+    { group: "", name: "Barra de ações do formulário", a: 22 },
+    { group: "", name: "Diálogos: confirmar, excluir, informar, formulário", a: 65 },
+    { group: "", name: "Exportar e imprimir", a: 37 },
+    { group: "", name: "Menu de ações da linha", a: 35 },
   ]}
 />
 
-Os diálogos, por exemplo, aparecem em todas as 65 aplicações. É esse tipo de repetição que vira padrão pronto primeiro.
+### Padrões de código
 
-## Qualidade sem um time dedicado
+Também encontrei padrões no nível do código e da implementação de funcionalidades. Todos são opcionais e não mudam a API atual dos componentes:
+
+<CardGrid
+  items={[
+    { icon: "swap", title: "Ponte para a tabela paginada", text: "O backend Java devolve as listas no formato do Spring em cerca de 45 apps, e a mesma tabela feita em casa foi copiada em 23. Uma função de conversão leva a resposta direto à tabela e ao paginador do Antichaos." },
+    { icon: "layout", title: "Grupos de campos", text: "Período, identificação do contribuinte, endereço, contato, protocolo e decisão, com exemplo funcionando, código para copiar e os nomes de campo que o backend já espera." },
+    { icon: "book", title: "Modelos de referência", text: "Contribuinte (26 apps), Endereço (20), a lista paginada e o erro HTTP, como interfaces e dados fictícios, para o dev e a IA partirem do mesmo formato." },
+    { icon: "flame", title: "Tratamento de erro", text: "O backend devolve o erro no mesmo formato em 46 apps. Um exemplo lê esse erro e mostra do jeito do DS: toast para erro de ação; alerta com tentar novamente para erro de carregamento." },
+  ]}
+/>
+
+## Como validei tudo isso sem time dedicado
 
 Sem ninguém revisando tudo à mão, a qualidade vem de guardas automáticas, que rodam a cada build:
 
@@ -241,36 +247,22 @@ Sem ninguém revisando tudo à mão, a qualidade vem de guardas automáticas, qu
   ]}
 />
 
-## A virada: IA sem padrão
-
-Entre abril e outubro de 2026, os dados do GitLab e do Jira mostraram duas curvas subindo juntas: o uso de IA nas aplicações cresceu cerca de 30%, e as tarefas reprovadas na revisão aumentaram 38%. Campos sem rótulo, cores fora da paleta, componentes despadronizados.
-
-Não dá para provar causa, mas a coincidência pesou. A decisão foi direcionar a IA para o uso coletivo, por agentes: se for para vibecodar, que seja a partir de uma única fonte da verdade.
-
-## Aprovação
-
-Tech leads, gerente e agilistas aprovaram por volta de outubro de 2026. Sem time dedicado, quem colabora faz as tarefas na esteira do próprio produto, ligadas a um board do design system.
-
 ## O Storybook
 
 Um Storybook técnico demais afasta as pessoas. O nosso tem capa, botões para colaborar e reportar bugs, exemplos de todos os componentes, páginas de API e o mapa de paridade com o Angular Material.
 
-<Figure src={img03StorybookCatalogo} alt="Catálogo de componentes no Storybook" />
-
-<Figure src={img02StorybookContribuir} alt="Storybook: botões para contribuir e reportar bugs, e novidades" />
-
-<Figure src={img04StorybookTokens} alt="Storybook: página de tokens" />
+<ShotPair
+  back={{ src: img02StorybookContribuir, alt: "Storybook: atalhos para componentes, tokens, ícones e Figma, botões para contribuir e reportar bugs, e novidades" }}
+  front={{ src: img04StorybookTokens, alt: "Storybook: página de tokens, com as três camadas e as regras de ouro" }}
+/>
 
 ## Onde estamos
 
-Hoje são 48 componentes, em seis categorias, usados por duas aplicações. O impacto já aparece no tempo de desenvolvimento:
+Os dados iniciais do Jira já mostram resultados promissores sobre o desempenho do design system, usado hoje por duas aplicações.
 
-<BigNumbers
-  items={[
-    { value: 85, suffix: "%", label: "mais rápido para construir o front de uma aplicação", detail: "Migração completa de uma extranet, comparada à média de construção de fronts no projeto." },
-    { value: 72, suffix: "%", label: "mais rápidas, em média, as tarefas de front do mesmo produto", detail: "Comparadas a histórias de mesmo porte no board do produto, nos últimos dois meses. Ainda é um escopo pequeno, mas promissor." },
-  ]}
-/>
+<Stat value="85%" label="mais rápido que as aplicações dos últimos seis meses" />
+
+Construir um front com o Antichaos foi 85% mais rápido do que a média das aplicações desenvolvidas nos últimos seis meses. Dentro de um mesmo produto, as tarefas de front ficaram, em média, 72% mais rápidas. O escopo ainda é pequeno, mas o sinal é bom.
 
 ## Metas
 
@@ -296,3 +288,7 @@ Hoje são 48 componentes, em seis categorias, usados por duas aplicações. O im
     { icon: "chart", title: "Dado destrava aprovação", text: "Anos de conversa não fizeram o que duas curvas do Jira e do GitLab fizeram em meses." },
   ]}
 />
+
+## Aprovação
+
+Tech leads, gerente e agilistas aprovaram o Antichaos por volta de outubro de 2026. Sem time dedicado, quem colabora faz as tarefas na esteira do próprio produto, ligadas a um board do design system.

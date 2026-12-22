@@ -1,3 +1,5 @@
+import { ShotPair } from './ShotPair'
+import { TestIdPaths } from './TestIdPaths'
 import { MediaSplit } from './MediaSplit'
 import { PatternBars } from './PatternBars'
 import { SkillsFlow } from './SkillsFlow'
@@ -39,6 +41,8 @@ function textOf(node: ReactNode): string {
 /** Componentes disponíveis dentro dos MDX dos cases, sem precisar importar. */
 export const mdxComponents: MDXComponents = {
   MediaSplit,
+  ShotPair,
+  TestIdPaths,
   PatternBars,
   SkillsFlow,
   KnowledgeExplorer,
