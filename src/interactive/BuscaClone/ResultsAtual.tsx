@@ -73,16 +73,28 @@ const EMENTA_CUT = 120
  */
 function Ementa({ text, children, force, more, less }: { text: string; children: ReactNode; force: boolean; more: string; less: string }) {
   const [open, setOpen] = useState(false)
+  // O Ctrl+F achou o termo: mostra recolhida por um instante e abre sozinha, para dar pra ver
+  const [auto, setAuto] = useState(false)
+  useEffect(() => {
+    const id = window.setTimeout(() => setAuto(force), force ? 900 : 0)
+    return () => window.clearTimeout(id)
+  }, [force])
   const long = text.length > EMENTA_LIMIT
-  const expanded = !long || open || force
+  const expanded = !long || open || (force && auto)
   const cut = text.lastIndexOf(' ', EMENTA_CUT)
   return (
-    <p className={styles.ementa}>
+    <p className={styles.ementa} data-auto-open={force && auto && !open ? '' : undefined}>
       {expanded ? children : `${text.slice(0, cut)}… `}
-      {long && !force && (
+      {long && !(force && auto) && (
         <>
           {expanded && ' '}
-          <button type="button" className={styles.moreInline} aria-expanded={expanded} onClick={() => setOpen(!open)}>
+          <button
+            type="button"
+            className={styles.moreInline}
+            data-pending={force && !expanded ? '' : undefined}
+            aria-expanded={expanded}
+            onClick={() => setOpen(!open)}
+          >
             {expanded ? less : more}
           </button>
         </>
@@ -121,8 +133,9 @@ export function ResultsAtual({ data, list, filters, findOpen = false, perPage: i
   const shownPage = current ? Math.floor(current.ato / perPage) : Math.min(page, pages - 1)
   const shown = sorted.slice(shownPage * perPage, shownPage * perPage + perPage)
   const chips = filterChips(filters, ui)
-  const [allChips, setAllChips] = useState(false)
-  const visibleChips = allChips ? chips : chips.slice(0, CHIPS_VISIBLE)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const visibleChips = chips.slice(0, CHIPS_VISIBLE)
+  const hiddenChips = chips.slice(CHIPS_VISIBLE)
 
   // Ctrl+F (ou ⌘F) com o mouse ou o foco nos resultados abre o localizador do site
   useEffect(() => {
@@ -203,10 +216,21 @@ export function ResultsAtual({ data, list, filters, findOpen = false, perPage: i
               {k}: <b>{v}</b>
             </span>
           ))}
-          {chips.length > CHIPS_VISIBLE && !allChips && (
-            <button type="button" data-more-chips className={styles.chip} aria-expanded={false} onClick={() => setAllChips(true)}>
-              +{chips.length - CHIPS_VISIBLE}
-            </button>
+          {hiddenChips.length > 0 && (
+            <span className={styles.moreWrap}>
+              <button type="button" data-more-chips className={styles.chip} aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
+                +{hiddenChips.length}
+              </button>
+              {moreOpen && (
+                <span className={styles.morePop} role="dialog">
+                  {hiddenChips.map(([k, v]) => (
+                    <span key={k} className={styles.chip}>
+                      {k}: <b>{v}</b>
+                    </span>
+                  ))}
+                </span>
+              )}
+            </span>
           )}
         </div>
         <div className={styles.sort}>

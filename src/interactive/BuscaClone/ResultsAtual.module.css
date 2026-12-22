@@ -120,20 +120,21 @@ button.chip { font: inherit; font-size: 12px; font-weight: 600; color: var(--bus
 }
 .meta > .status { background: var(--busca-primary-soft); color: var(--busca-link); }
 .pdf {
+  /* como no print: tudo azul (borda, ícone e rótulo), pouco menor que a epígrafe */
   display: inline-flex;
-  gap: 6px;
+  gap: 4px;
   align-items: center;
-  height: 32px;
-  padding: 0 12px 0 10px;
-  border: 1px solid var(--busca-pdf-border);
-  border-radius: 8px;
-  background: var(--busca-pdf-bg);
-  color: var(--busca-pdf-fg);
-  font-size: 15px;
+  height: 24px;
+  padding: 0 8px 0 6px;
+  border: 1px solid var(--busca-link);
+  border-radius: 6px;
+  background: var(--busca-bg);
+  color: var(--busca-link);
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
 }
-.pdf svg { color: var(--busca-pdf-icon); }
+.pdf svg { width: 14px; height: 14px; }
 .ementa {
   margin: 0;
   padding-left: 14px;
@@ -263,4 +264,37 @@ button.chip { font: inherit; font-size: 12px; font-weight: 600; color: var(--bus
   .cards > .card { grid-template-columns: auto minmax(0, 1fr) auto; }
   .ementa { grid-column: 2 / -1; padding: 6px 0 0; border-left: 0; border-top: 1px solid var(--busca-border); }
   .sort { width: 100%; justify-content: space-between; }
+}
+
+/* "+N": as etiquetas que não couberam, num balão embaixo */
+.moreWrap { position: relative; display: inline-flex; }
+.morePop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--busca-border);
+  border-radius: 8px;
+  background: var(--busca-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+}
+.morePop .chip { max-width: 260px; }
+
+/* Ctrl+F achou o termo numa ementa recolhida: o "ver mais" pisca e ela abre sozinha */
+.moreInline[data-pending] {
+  border-radius: 3px;
+  background: var(--busca-find-hit);
+  animation: pendingPulse 0.45s ease-in-out 2 alternate;
+}
+@keyframes pendingPulse { to { background: var(--busca-find-current); } }
+.ementa[data-auto-open] { animation: autoOpen 0.5s ease-out; }
+@keyframes autoOpen { from { background: var(--busca-find-hit); } }
+@media (prefers-reduced-motion: reduce) {
+  .moreInline[data-pending],
+  .ementa[data-auto-open] { animation: none; }
 }
