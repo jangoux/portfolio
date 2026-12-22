@@ -1,0 +1,24 @@
+.stage {
+  display: grid;
+  margin: var(--space-stack-lg) 0;
+  padding: clamp(24px, 5vw, 72px);
+  border-radius: var(--screen-stack-radius);
+  background:
+    radial-gradient(color-mix(in srgb, var(--screen-stack-doodle) 35%, transparent) 1.5px, transparent 2px) 0 0 / 18px 18px,
+    var(--screen-stack-backdrop);
+}
+.back,
+.front {
+  grid-area: 1 / 1;
+  display: block;
+  height: auto;
+  border-radius: 12px;
+  border: var(--divider);
+  box-shadow: var(--polaroid-shadow-lift);
+}
+.back { width: 68%; justify-self: start; rotate: -1.5deg; }
+.front { width: 46%; justify-self: end; align-self: end; margin-top: 18%; rotate: 1.5deg; }
+@media (max-width: 720px) {
+  .back { width: 84%; }
+  .front { width: 62%; margin-top: 40%; }
+}

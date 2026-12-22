@@ -1,5 +1,5 @@
 import { animate, motion, useInView } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { duration, ease, inViewMargin, transition } from '../../motion/presets'
 import styles from './AgentReadinessMeter.module.css'
@@ -17,7 +17,11 @@ export interface AgentReadinessMeterProps {
   /** Texto do valor final, ex.: "80%+". */
   toText: string
   /** Ajustes que levaram a nota para cima, na ordem em que aparecem. */
-  steps: string[]
+  steps?: string[]
+  /** Colunas verticais com o texto ao lado (os ajustes vão no texto). */
+  vertical?: boolean
+  /** Texto ao lado das colunas, no modo vertical. */
+  children?: ReactNode
 }
 
 /**
@@ -25,7 +29,7 @@ export interface AgentReadinessMeterProps {
  * primeira nota e sobe até a final, enquanto os ajustes entram um a um.
  * Com prefers-reduced-motion, mostra o estado final direto.
  */
-export function AgentReadinessMeter({ title, from, to, fromLabel, toLabel, toText, steps }: AgentReadinessMeterProps) {
+export function AgentReadinessMeter({ title, from, to, fromLabel, toLabel, toText, steps = [], vertical, children }: AgentReadinessMeterProps) {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: inViewMargin })
   const reduced = useReducedMotion()
@@ -40,6 +44,33 @@ export function AgentReadinessMeter({ title, from, to, fromLabel, toLabel, toTex
 
   const shown = reduced ? to : value
   const finished = reduced || shown >= to
+
+  if (vertical) {
+    return (
+      <figure ref={ref} className={styles.split} data-wide>
+        <div className={styles.columnsBox}>
+          <figcaption className={styles.title}>{title}</figcaption>
+          <dl className={styles.columns} aria-label={`${fromLabel}: ${from}%. ${toLabel}: ${toText}.`}>
+            <div className={styles.column}>
+              <dd className={styles.colValue}>{from}%</dd>
+              <dd className={styles.colTrack}>
+                <span className={styles.fillBefore} style={{ height: `${from}%` }} />
+              </dd>
+              <dt className={styles.label}>{fromLabel}</dt>
+            </div>
+            <div className={styles.column}>
+              <dd className={`${styles.colValue} ${styles.valueAfter}`}>{finished ? toText : `${Math.round(shown)}%`}</dd>
+              <dd className={styles.colTrack}>
+                <span className={styles.fill} style={{ height: `${shown}%` }} />
+              </dd>
+              <dt className={styles.label}>{toLabel}</dt>
+            </div>
+          </dl>
+        </div>
+        <div className={styles.splitText}>{children}</div>
+      </figure>
+    )
+  }
 
   return (
     <figure ref={ref} className={styles.meter}>
@@ -66,7 +97,7 @@ export function AgentReadinessMeter({ title, from, to, fromLabel, toLabel, toTex
         </div>
       </dl>
 
-      <ol className={styles.steps}>
+      {steps.length > 0 && <ol className={styles.steps}>
         {steps.map((step, i) => (
           <motion.li
             key={step}
@@ -78,7 +109,7 @@ export function AgentReadinessMeter({ title, from, to, fromLabel, toLabel, toTex
             {step}
           </motion.li>
         ))}
-      </ol>
+      </ol>}
     </figure>
   )
 }

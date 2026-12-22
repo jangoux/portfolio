@@ -20,7 +20,7 @@ export interface PatternBarsProps {
   title: string
   /** Nome e total de cada série, ex.: Intranet, 40. */
   seriesA: { label: string; total: number }
-  seriesB: { label: string; total: number }
+  seriesB?: { label: string; total: number }
   patterns: readonly Pattern[]
   footnote?: string
 }
@@ -69,15 +69,17 @@ export function PatternBars({ title, seriesA, seriesB, patterns, footnote }: Pat
     <figure ref={ref} className={styles.chart} data-wide>
       <figcaption className={styles.head}>
         <span className={styles.title}>{title}</span>
-        <span className={styles.legend}>
-          <span data-tone="a">{seriesA.label}</span>
-          <span data-tone="b">{seriesB.label}</span>
-        </span>
+        {seriesB && (
+          <span className={styles.legend}>
+            <span data-tone="a">{seriesA.label}</span>
+            <span data-tone="b">{seriesB.label}</span>
+          </span>
+        )}
       </figcaption>
 
       {groups.map((g) => (
         <section key={g} className={styles.group}>
-          <h4 className={styles.groupTitle}>{g}</h4>
+          {g && <h4 className={styles.groupTitle}>{g}</h4>}
           <ol className={styles.list}>
             {patterns
               .filter((p) => p.group === g)
@@ -91,7 +93,7 @@ export function PatternBars({ title, seriesA, seriesB, patterns, footnote }: Pat
                     ) : (
                       <span className={styles.bars}>
                         {bar(p.a, seriesA.total, 'a', delay, seriesA.label)}
-                        {p.b !== undefined && bar(p.b, seriesB.total, 'b', delay + 0.05, seriesB.label)}
+                        {p.b !== undefined && seriesB && bar(p.b, seriesB.total, 'b', delay + 0.05, seriesB.label)}
                       </span>
                     )}
                   </li>

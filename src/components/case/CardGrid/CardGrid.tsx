@@ -8,6 +8,10 @@ const ICONS = {
   handshake: 'M3 12l4-4 4 3 3-3 7 7-4 4-3-3-2 2-3-3M7 8l-4 4 5 5',
   code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
   flame: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z',
+  book: 'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6M20 4v14h-6',
+  spark: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18',
+  swap: 'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',
+  layout: 'M3 4h18v16H3zM3 9h18M9 9v11',
 } as const
 
 export type CardIcon = keyof typeof ICONS
@@ -19,9 +23,10 @@ export interface CardGridItem {
 }
 
 /** Grade de cards brancos com borda cinza: um card por ideia (ex.: aprendizados). */
-export function CardGrid({ items }: { items: readonly CardGridItem[] }) {
+/** compact: cards menores, em até quatro colunas. */
+export function CardGrid({ items, compact }: { items: readonly CardGridItem[]; compact?: boolean }) {
   return (
-    <ul role="list" className={styles.grid} data-wide>
+    <ul role="list" className={styles.grid} data-compact={compact || undefined} data-wide>
       {items.map((it, i) => (
         <li key={it.title} className={styles.card}>
           <span className={styles.top}>
