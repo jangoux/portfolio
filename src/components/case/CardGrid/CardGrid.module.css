@@ -9,9 +9,12 @@
   list-style: none;
 }
 .grid > .card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-stack-sm);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--space-stack-sm);
+  row-gap: var(--space-stack-sm);
+  align-content: start;
   margin: 0;
   padding: var(--space-stack-md);
   border: var(--divider);
@@ -25,6 +28,7 @@
   line-height: 1.25;
 }
 .text {
+  grid-column: 1 / -1;
   margin: 0;
   font-size: var(--case-text-sm-size);
   line-height: var(--text-body-line);

@@ -31,7 +31,7 @@
   --pad: var(--chart-gap-sm);
   --dot: calc(var(--pad) + var(--timeline-year-size) * 0.5); /* centro da bolinha, na altura do ano */
 }
-.section[data-state='past'] { --pad: 2px; }
+.section[data-state='past'] { --pad: var(--chart-gap-sm); }
 .section[data-state='future'] { --pad: var(--space-stack-md); }
 
 .section::after {
@@ -54,7 +54,7 @@
     repeating-linear-gradient(to bottom, var(--color-text-muted) 0 2px, transparent 2px 7px);
 }
 /* o próximo trecho termina no centro da bolinha de baixo, cujo respiro depende do estado dela */
-.section:has(+ .section[data-state='past']) { --dot-next: calc(2px + var(--timeline-year-size) * 0.5); }
+.section:has(+ .section[data-state='past']) { --dot-next: calc(var(--chart-gap-sm) + var(--timeline-year-size) * 0.5); }
 .section:has(+ .section[data-state='future']) { --dot-next: calc(var(--space-stack-md) + var(--timeline-year-size) * 0.5); }
 
 .sectionLink {
