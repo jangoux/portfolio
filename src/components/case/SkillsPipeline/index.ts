@@ -1,1 +1,0 @@
-export { SkillsPipeline } from './SkillsPipeline'

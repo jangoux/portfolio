@@ -25,7 +25,7 @@ import img03StorybookCatalogo from './imagens/03-storybook-catalogo.jpg'
 import img04StorybookTokens from './imagens/04-storybook-tokens.jpg'
 import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
 import img06ModalDaePix from './imagens/06-modal-dae-pix.png'
-import { knowledgeFiles } from './dados/knowledge-explorer'
+import { knowledgeSteps } from './dados/knowledge-explorer'
 import { ScreenshotHero } from '../../../interactive/BuscaHero'
 
 export const hero = <ScreenshotHero title="Antichaos · Storybook" src={img01StorybookCapa} alt="Capa do Storybook do Antichaos" />
@@ -150,8 +150,11 @@ Por trás disso, a knowledge é feita para a IA navegar. Tudo começa no CLAUDE.
 Um princípio atravessa tudo: cada fato tem um único lugar onde é escrito. O resto é gerado a partir dele, e a documentação vem dentro do pacote, na mesma versão do código.
 
 <KnowledgeExplorer
-  title="O caminho da IA pela knowledge"
-  files={knowledgeFiles}
+  title="Como a IA pensa ao usar a knowledge"
+  request="Mostrar a quantidade de pendências ao lado do menu."
+  steps={knowledgeSteps}
+  moreLabel="E aí, pra onde vai?"
+  restartLabel="Ver de novo"
 />
 
 ### Um design system legível para agentes
@@ -187,23 +190,18 @@ Além de consultar componentes e tokens, adicionei comandos que facilitam a vida
 
 Não existe um time dedicado ao Antichaos. Quem contribui faz isso na esteira do próprio produto. Para a qualidade não depender de quem está disponível, cada papel de um time de design system virou uma skill: um conjunto de instruções que a IA carrega quando a tarefa pede.
 
-<SkillsPipeline
-  title="Os papéis de um time de DS, como skills"
-  steps={[
-    { who: "Dev ou agente constrói", skill: "angular-design-system", checks: ["Tem todo o conhecimento do design system: regras, o que fazer e o que evitar", "Qualidade de código e boas práticas do Angular", "Componentes na API do Material, só com tokens semânticos"] },
-    { who: "Telas nos produtos", skill: "angular-frontend", checks: ["Herda todo o conhecimento e as regras de design da knowledge", "Usa o Antichaos antes de criar algo", "Parte dos padrões prontos", "IDs de teste em todo controle"] },
-    { who: "Revisão de tech lead", skill: "angular-tech-lead", checks: ["Contrato e API coerentes", "Documentação completa no Storybook", "Nada quebra quem já usa"] },
-    { who: "Revisão de QA", skill: "angular-qa", checks: ["Testes e cobertura", "Acessibilidade WCAG 2.1 AA", "Lint e performance"] },
-    { who: "Build e Storybook", auto: true, checks: ["Contratos e docs regerados", "Verificação de docs desatualizadas", "Evals da IA"] },
-    { who: "Sonar e merge", auto: true, checks: ["Sonar nas linhas alteradas", "Pipeline com testes barra o que falhar"] },
-  ]}
-  extrasTitle="Skills de apoio"
-  extras={[
-    { skill: "material-to-antichaos", text: "Migra telas do Angular Material para o Antichaos, consultando o mapa de paridade." },
-    { skill: "design-system-audit", text: "Dá a nota de aderência de uma aplicação ao design system, com score mínimo de 70%." },
-    { skill: "design-token-sync", text: "Compara os tokens do código com o Figma, nos dois sentidos: às vezes o Figma é que está errado." },
+<SkillsFlow
+  title="Do pedido ao merge"
+  description="Fluxo: uma tarefa vai para o dev de design system ou para o dev de front. Os dois passam pela revisão de tech lead e depois pela de QA. Se não passar, volta para quem construiu. Se passar, segue para o build e o Storybook, depois o Sonar, e então o merge. A knowledge do design system alimenta as quatro skills."
+  legend={[
+    { role: "Dev de DS", skill: "angular-design-system", text: "Todo o conhecimento do design system, as regras, qualidade de código e boas práticas." },
+    { role: "Dev de front", skill: "angular-frontend", text: "Herda a knowledge e as regras de design; parte dos padrões prontos." },
+    { role: "Tech lead", skill: "angular-tech-lead", text: "Contrato, API e documentação coerentes; nada quebra quem já usa." },
+    { role: "QA", skill: "angular-qa", text: "Testes, cobertura, acessibilidade WCAG 2.1 AA, lint e performance." },
   ]}
 />
+
+Além delas, três skills de reforço: uma migra telas do Angular Material para o Antichaos, outra dá a nota de aderência ao design system, com mínimo de 70%, e a última compara os tokens com o Figma. Às vezes é o Figma que está errado.
 
 Dois agentes juntam essas skills: um que constrói, seguindo a skill de front, e outro que valida, seguindo a de QA. As mesmas skills vão para os produtos na instalação do pacote, então quem usa o Antichaos recebe junto o jeito certo de usar.
 

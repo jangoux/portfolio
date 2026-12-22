@@ -1,5 +1,5 @@
 import { PatternBars } from './PatternBars'
-import { SkillsPipeline } from './SkillsPipeline'
+import { SkillsFlow } from './SkillsFlow'
 import { KnowledgeExplorer } from '../../interactive/KnowledgeExplorer'
 import type { MDXComponents } from 'mdx/types'
 import { FeaturePair } from './FeaturePair'
@@ -38,7 +38,7 @@ function textOf(node: ReactNode): string {
 /** Componentes disponíveis dentro dos MDX dos cases, sem precisar importar. */
 export const mdxComponents: MDXComponents = {
   PatternBars,
-  SkillsPipeline,
+  SkillsFlow,
   KnowledgeExplorer,
   Figure,
   AgentReadinessMeter,

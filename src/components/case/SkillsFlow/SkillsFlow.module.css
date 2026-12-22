@@ -1,0 +1,66 @@
+.root {
+  display: grid;
+  gap: var(--space-stack-md);
+  margin: var(--space-stack-lg) 0;
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--paper-texture), var(--screen-stack-backdrop);
+  border-radius: var(--radius-block);
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+/* No celular o fluxo rola de lado, em vez de encolher até ficar ilegível */
+.scroll { overflow-x: auto; }
+.svg { display: block; width: 100%; min-width: 720px; height: auto; }
+
+.box rect {
+  fill: var(--chart-bg);
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+.box .shadow { fill: var(--color-text); stroke: none; }
+.box[data-kind='auto'] rect { fill: var(--color-surface); stroke-dasharray: 5 4; }
+.box[data-kind='pill'] rect { fill: var(--color-surface-inverse); stroke: none; }
+.box[data-kind='pill'] .label { fill: var(--color-text-on-inverse); }
+.box[data-kind='source'] rect { fill: var(--color-accent); }
+
+.decision path { fill: var(--color-accent); stroke: var(--color-text); stroke-width: 2; }
+
+.label {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--color-text);
+}
+.sub {
+  font-family: ui-monospace, monospace;
+  font-size: 12.5px;
+  fill: var(--color-text-muted);
+}
+.box[data-kind='source'] .sub { fill: var(--color-text); font-family: inherit; font-size: 14px; }
+
+.tag { font-size: 14px; font-style: italic; fill: var(--color-text-muted); }
+
+.line,
+.back,
+.feed { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.line { stroke: var(--color-text); }
+.back { stroke: var(--color-text-muted); stroke-dasharray: 2 6; }
+.feed { stroke: var(--chart-highlight); stroke-dasharray: 6 5; }
+.head { fill: var(--color-text); }
+.feedHead { fill: var(--chart-highlight); }
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+.legendItem { display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
+.legendItem dt { font-weight: var(--font-weight-semibold); }
+.legendItem dt span { display: block; font-weight: 400; font-size: 13px; color: var(--color-text-muted); }
+.legendItem dd { margin: 0; color: var(--color-text-muted); }

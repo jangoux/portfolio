@@ -1,100 +1,87 @@
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { transition } from '../../motion/presets'
 import styles from './KnowledgeExplorer.module.css'
 
-export interface KnowledgeFile {
-  /** Rótulo curto da aba, ex.: "1 · CLAUDE.md". */
-  label: string
-  /** Caminho mostrado na barra do editor. */
-  path: string
-  /** O que esse arquivo resolve, em uma ou duas frases. */
-  summary: string
-  /** O que tem dentro: título curto e uma linha de explicação. */
-  inside: readonly { title: string; text: string }[]
+export interface ReasoningStep {
+  /** Onde a IA está, ex.: "CLAUDE.md". */
+  where: string
+  /** O que ela pensa ao chegar ali, em primeira pessoa. */
+  thought: string
+  /** O que ela encontrou de útil. */
+  found: readonly string[]
+  /** Para onde vai depois, e por quê. */
+  next?: string
 }
 
 export interface KnowledgeExplorerProps {
   title: string
-  files: readonly KnowledgeFile[]
-  /** Aviso no rodapé, ex.: "Exemplos simplificados". */
-  note?: string
+  /** O pedido que dispara o raciocínio. */
+  request: string
+  steps: readonly ReasoningStep[]
+  moreLabel: string
+  restartLabel: string
 }
 
 /**
- * Caminho da IA pela knowledge: abas à esquerda; à direita, o que cada parada resolve
- * e o que tem dentro, em cartões curtos. Abas com setas do teclado (padrão de tablist).
+ * O raciocínio da IA pela knowledge, passo a passo: a cada clique, ela chega num arquivo,
+ * pensa sobre o que achou e decide para onde ir. Os passos se acumulam como uma trilha.
+ * Com movimento reduzido, os passos aparecem sem transição.
  */
-export function KnowledgeExplorer({ title, files, note }: KnowledgeExplorerProps) {
-  const [active, setActive] = useState(0)
+export function KnowledgeExplorer({ title, request, steps, moreLabel, restartLabel }: KnowledgeExplorerProps) {
+  const [shown, setShown] = useState(1)
   const reduced = useReducedMotion()
-  const base = useId()
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const file = files[active]
+  const last = useRef<HTMLLIElement>(null)
+  const done = shown >= steps.length
 
-  const onKey = (e: KeyboardEvent) => {
-    const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0
-    if (!step) return
-    e.preventDefault()
-    const next = (active + step + files.length) % files.length
-    setActive(next)
-    tabs.current[next]?.focus()
-  }
+  useEffect(() => {
+    if (shown > 1) last.current?.focus({ preventScroll: true })
+  }, [shown])
 
   return (
     <figure className={styles.root} data-wide>
       <figcaption className={styles.title}>{title}</figcaption>
-      <div className={styles.layout}>
-        <div role="tablist" aria-orientation="vertical" className={styles.tabs} onKeyDown={onKey}>
-          {files.map((f, i) => (
-            <button
-              key={f.path}
-              ref={(el) => {
-                tabs.current[i] = el
-              }}
-              role="tab"
-              id={`${base}-tab-${i}`}
-              aria-selected={i === active}
-              aria-controls={`${base}-panel`}
-              tabIndex={i === active ? 0 : -1}
-              className={styles.tab}
-              onClick={() => setActive(i)}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
+      <p className={styles.request}>
+        <span className={styles.requestLabel}>Pedido</span>
+        {request}
+      </p>
 
-        <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`} className={styles.panel}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={active}
-              className={styles.content}
-              initial={reduced ? false : { opacity: 0, y: 8 }}
+      <ol className={styles.trail} aria-live="polite">
+        <AnimatePresence initial={false}>
+          {steps.slice(0, shown).map((s, i) => (
+            <motion.li
+              key={s.where}
+              ref={i === shown - 1 ? last : undefined}
+              tabIndex={-1}
+              className={styles.step}
+              initial={reduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={reduced ? undefined : { opacity: 0, y: -6 }}
-              transition={reduced ? { duration: 0 } : transition.ui}
+              transition={reduced ? { duration: 0 } : transition.enter}
             >
-              <p className={styles.summary}>{file.summary}</p>
-              <dl className={styles.inside}>
-                {file.inside.map((it) => (
-                  <div key={it.title} className={styles.item}>
-                    <dt>{it.title}</dt>
-                    <dd>{it.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </motion.div>
-          </AnimatePresence>
-          {active < files.length - 1 && (
-            <button type="button" className={styles.next} onClick={() => setActive(active + 1)}>
-              Próximo: {files[active + 1].label} →
-            </button>
-          )}
-        </div>
+              <span className={styles.where}>{s.where}</span>
+              <p className={styles.thought}>{s.thought}</p>
+              <p className={styles.found}>
+                <span>Achou:</span> {s.found.join(' · ')}
+              </p>
+              {s.next && i < shown - 1 && <p className={styles.next}>↳ {s.next}</p>}
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ol>
+
+      <div className={styles.actions}>
+        {!done && steps[shown - 1].next && <p className={styles.pending}>↳ {steps[shown - 1].next}</p>}
+        {done ? (
+          <button type="button" className={styles.button} onClick={() => setShown(1)}>
+            {restartLabel}
+          </button>
+        ) : (
+          <button type="button" className={styles.button} data-primary onClick={() => setShown(shown + 1)}>
+            {moreLabel}
+          </button>
+        )}
       </div>
-      {note && <p className={styles.note}>{note}</p>}
     </figure>
   )
 }
