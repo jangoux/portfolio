@@ -24,9 +24,9 @@ import img02StorybookContribuir from './imagens/02-storybook-contribuir-e-novida
 import img03StorybookCatalogo from './imagens/03-storybook-catalogo.jpg'
 import img04StorybookTokens from './imagens/04-storybook-tokens.jpg'
 import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
-import { Figure } from '../../../components/case/Figure'
+import { ScreenshotHero } from '../../../interactive/BuscaHero'
 
-export const hero = <Figure src={img01StorybookCapa} alt="Capa do Storybook do Antichaos" size="wide" />
+export const hero = <ScreenshotHero title="Antichaos · Storybook" src={img01StorybookCapa} alt="Capa do Storybook do Antichaos" />
 
 {/* Pendente: prints do Storybook atualizados; aprendizados a revisar. */}
 
@@ -132,7 +132,7 @@ Hoje são 48 componentes, em seis categorias, usados por duas aplicações. O im
 <BigNumbers
   items={[
     { value: 85, suffix: "%", label: "mais rápido para construir o front de uma aplicação", detail: "Migração completa de uma extranet, comparada à média de construção de fronts no projeto." },
-    { value: 70, suffix: "%", label: "mais rápida uma história de front de mesma complexidade", detail: "Tabela completa com filtros e modal de cadastro, comparada à média de histórias de 3 pontos." },
+    { value: 70, suffix: "%", label: "mais rápida uma história de front de mesma complexidade", detail: "Tabela completa com filtros e modal de cadastro, comparada a histórias de mesma complexidade feitas só com IA, sem o design system." },
   ]}
 />
 

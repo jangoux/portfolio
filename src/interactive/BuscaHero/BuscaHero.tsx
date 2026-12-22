@@ -2,6 +2,7 @@ import { BuscaModelo3, type BuscaClone } from '../BuscaClone'
 import type { Filters } from '../BuscaClone/types'
 import { DemoStage, HERO_LOOP, ROTEIROS } from '../SearchRoadmap'
 import type { DemoStep } from '../SearchRoadmap/useSearchDemo'
+import { BrowserWindow } from './BrowserWindow'
 import styles from './BuscaHero.module.css'
 
 /**
@@ -26,19 +27,11 @@ export function BuscaHero({
   framed?: boolean
 }) {
   const window = (
-    <div className={styles.browser}>
-      <div className={styles.chrome} aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <b>{title}</b>
-      </div>
-      <div className={styles.viewport} data-scroll-viewport>
-        <DemoStage steps={steps} loop={framed ? undefined : HERO_LOOP} runKey={title} showEnd={framed}>
-          {() => <BuscaModelo3 data={data} initialFilters={initialFilters} findOpen={findOpen} />}
-        </DemoStage>
-      </div>
-    </div>
+    <BrowserWindow title={title}>
+      <DemoStage steps={steps} loop={framed ? undefined : HERO_LOOP} runKey={title} showEnd={framed}>
+        {() => <BuscaModelo3 data={data} initialFilters={initialFilters} findOpen={findOpen} />}
+      </DemoStage>
+    </BrowserWindow>
   )
   return framed ? (
     <div className={styles.frame} data-wide>
