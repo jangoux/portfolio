@@ -27,7 +27,7 @@ export function CardGrid({ items }: { items: readonly CardGridItem[] }) {
           <span className={styles.top}>
           {it.icon && (
             <span className={styles.icon}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={ICONS[it.icon]} />
               </svg>
             </span>
