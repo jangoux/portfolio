@@ -1,37 +1,66 @@
-import type { ReasoningStep } from '../../../../interactive/KnowledgeExplorer/KnowledgeExplorer'
+import type { KnowledgeStop } from '../../../../interactive/KnowledgeExplorer/KnowledgeExplorer'
 
-/**
- * Raciocínio da IA pela knowledge do Antichaos, a partir do exemplo ponta a ponta
- * da documentação de arquitetura. Pensamentos simplificados.
- */
-export const knowledgeSteps: ReasoningStep[] = [
+/** Paradas da knowledge do Antichaos, com exemplos, a partir da documentação de arquitetura. */
+export const knowledgeStops: KnowledgeStop[] = [
   {
-    where: 'CLAUDE.md',
-    thought: 'Cheguei no projeto. Opa, tem um bloco do Antichaos aqui: antes de criar qualquer tela, eu tenho que consultar o design system. E ele me diz por onde começar.',
-    found: ['a ordem de consulta', 'as regras que não se negociam', 'um índice com as linhas de cada assunto'],
-    next: 'Vai para o índice do design system, o llms.txt.',
+    label: 'CLAUDE.md e AGENTS.md',
+    summary: 'A porta de entrada, gravada no projeto quando o pacote é instalado. Serve para Claude Code, Copilot, Cursor e Junie.',
+    examples: [
+      'Antes de criar uma tela, consulte o design system.',
+      'Só tokens semânticos. Nunca cor ou medida escrita à mão.',
+      'Todo controle de formulário tem ID de teste.',
+      'Tokens estão no DESIGN.md, linhas 30 a 67.',
+    ],
+    next: 'Para saber o que existe, vai para',
   },
   {
-    where: 'llms.txt',
-    thought: 'Preciso mostrar uma contagem. Olhando a lista dos 48 componentes… antichaos-badge: "contagem ou status curto". Parece ser esse.',
-    found: ['uma linha por componente', 'o link para o contrato de cada um'],
-    next: 'Abre o contrato do badge, para ter certeza.',
+    label: 'llms.txt',
+    summary: 'O índice do design system, feito para IA. Uma linha por componente, com o link para o contrato.',
+    examples: [
+      'antichaos-badge: contagem ou status curto',
+      'antichaos-tag: rótulo de texto ou categoria',
+      'antichaos-dae-payment: pagamento do DAE, com PIX',
+    ],
+    next: 'Escolhido o componente, abre o',
   },
   {
-    where: 'Contrato do badge',
-    thought: 'Ele aceita só número, e tem um aviso: se o conteúdo for texto, não é badge, é tag. No meu caso é número. Então é badge mesmo.',
-    found: ['as entradas e os valores permitidos', 'quando usar e o que usar no lugar', 'as combinações inválidas'],
-    next: 'Antes de escrever, olha a knowledge: tem alguma regra que vale para todos os componentes?',
+    label: 'Contrato do componente',
+    summary: 'Tudo sobre um componente num lugar só, gerado do código. Nunca fica desatualizado.',
+    examples: [
+      'Badge aceita só número, de 0 a 99+.',
+      'Se o conteúdo é texto, não é Badge: use Tag.',
+      'Variantes: neutral, info, success, danger.',
+    ],
+    next: 'Para o que vale para todos os componentes, vai para a',
   },
   {
-    where: 'knowledge/',
-    thought: 'Tem a convenção de IDs de teste, marcada como validada: o badge no menu precisa de um. E tem uma lacuna marcada como pendente. Essa eu não invento, deixo anotado para o time.',
-    found: ['decisões, que são regra', 'mecanismos validados', 'lacunas, para não inventar'],
-    next: 'Escreve o código e pede para o MCP conferir.',
+    label: 'Knowledge',
+    summary: 'O conhecimento que atravessa vários componentes. Cada arquivo diz o tipo e o quanto confiar nele.',
+    examples: [
+      'Decisão: qual componente usar quando dois parecem servir.',
+      'Mecanismo: como o ID de teste é gerado quando falta.',
+      'Lacuna: ainda não decidido. A IA não deve inventar.',
+      'Auditoria: fotografia datada, pode estar velha.',
+    ],
+    next: 'Se duas fontes discordam, consulta as',
   },
   {
-    where: 'MCP antichaos',
-    thought: 'Usei variant="alert" e o MCP respondeu que isso não existe: as opções são neutral, info, success e danger. Corrigi. Pronto, dentro do padrão.',
-    found: ['validação do uso', 'sugestão de token no lugar de valor escrito à mão'],
+    label: 'Regras e desempate',
+    summary: 'Doze regras curtas e um guia de qual documento vence quando dois parecem dizer coisas diferentes.',
+    examples: [
+      'Obrigatório: prefira o Antichaos a um componente do Material.',
+      'Recomendado: comece pelos padrões prontos.',
+      'API de componente? Vence o contrato.',
+    ],
+    next: 'Para conferir o que escreveu, usa o',
+  },
+  {
+    label: 'MCP',
+    summary: 'Em vez de abrir arquivos, a IA pergunta direto ao design system. As respostas vêm dos mesmos arquivos da versão instalada.',
+    examples: [
+      '"Preciso mostrar uma contagem" → antichaos-badge',
+      'variant="alert" não existe. Use: neutral, info, success, danger.',
+      '16px → --space-md',
+    ],
   },
 ]

@@ -25,7 +25,7 @@ import img03StorybookCatalogo from './imagens/03-storybook-catalogo.jpg'
 import img04StorybookTokens from './imagens/04-storybook-tokens.jpg'
 import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
 import img06ModalDaePix from './imagens/06-modal-dae-pix.png'
-import { knowledgeSteps } from './dados/knowledge-explorer'
+import { knowledgeStops } from './dados/knowledge-explorer'
 import { ScreenshotHero } from '../../../interactive/BuscaHero'
 
 export const hero = <ScreenshotHero title="Antichaos · Storybook" src={img01StorybookCapa} alt="Capa do Storybook do Antichaos" />
@@ -150,11 +150,9 @@ Por trás disso, a knowledge é feita para a IA navegar. Tudo começa no CLAUDE.
 Um princípio atravessa tudo: cada fato tem um único lugar onde é escrito. O resto é gerado a partir dele, e a documentação vem dentro do pacote, na mesma versão do código.
 
 <KnowledgeExplorer
-  title="Como a IA pensa ao usar a knowledge"
-  request="Mostrar a quantidade de pendências ao lado do menu."
-  steps={knowledgeSteps}
-  moreLabel="E aí, pra onde vai?"
-  restartLabel="Ver de novo"
+  title="As paradas da knowledge"
+  stops={knowledgeStops}
+  examplesLabel="Exemplos"
 />
 
 ### Um design system legível para agentes

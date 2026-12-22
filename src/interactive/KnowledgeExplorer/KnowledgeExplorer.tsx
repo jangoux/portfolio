@@ -1,86 +1,98 @@
-import { useEffect, useRef, useState } from 'react'
+import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { transition } from '../../motion/presets'
 import styles from './KnowledgeExplorer.module.css'
 
-export interface ReasoningStep {
-  /** Onde a IA está, ex.: "CLAUDE.md". */
-  where: string
-  /** O que ela pensa ao chegar ali, em primeira pessoa. */
-  thought: string
-  /** O que ela encontrou de útil. */
-  found: readonly string[]
-  /** Para onde vai depois, e por quê. */
+export interface KnowledgeStop {
+  /** Nome da parada, ex.: "CLAUDE.md". */
+  label: string
+  /** O que é, em uma frase. */
+  summary: string
+  /** Exemplos concretos do que tem ali. */
+  examples: readonly string[]
+  /** Por que a IA segue para a próxima parada. */
   next?: string
 }
 
 export interface KnowledgeExplorerProps {
   title: string
-  /** O pedido que dispara o raciocínio. */
-  request: string
-  steps: readonly ReasoningStep[]
-  moreLabel: string
-  restartLabel: string
+  stops: readonly KnowledgeStop[]
+  examplesLabel: string
 }
 
 /**
- * O raciocínio da IA pela knowledge, passo a passo: a cada clique, ela chega num arquivo,
- * pensa sobre o que achou e decide para onde ir. Os passos se acumulam como uma trilha.
- * Com movimento reduzido, os passos aparecem sem transição.
+ * Paradas da knowledge: abas à esquerda; à direita, o que é cada parada e exemplos do que
+ * tem nela, com um atalho para a próxima. Abas com setas do teclado.
  */
-export function KnowledgeExplorer({ title, request, steps, moreLabel, restartLabel }: KnowledgeExplorerProps) {
-  const [shown, setShown] = useState(1)
+export function KnowledgeExplorer({ title, stops, examplesLabel }: KnowledgeExplorerProps) {
+  const [active, setActive] = useState(0)
   const reduced = useReducedMotion()
-  const last = useRef<HTMLLIElement>(null)
-  const done = shown >= steps.length
+  const base = useId()
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const stop = stops[active]
 
-  useEffect(() => {
-    if (shown > 1) last.current?.focus({ preventScroll: true })
-  }, [shown])
+  const go = (i: number, focus = false) => {
+    setActive(i)
+    if (focus) tabs.current[i]?.focus()
+  }
+
+  const onKey = (e: KeyboardEvent) => {
+    const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    go((active + step + stops.length) % stops.length, true)
+  }
 
   return (
     <figure className={styles.root} data-wide>
       <figcaption className={styles.title}>{title}</figcaption>
-      <p className={styles.request}>
-        <span className={styles.requestLabel}>Pedido</span>
-        {request}
-      </p>
-
-      <ol className={styles.trail} aria-live="polite">
-        <AnimatePresence initial={false}>
-          {steps.slice(0, shown).map((s, i) => (
-            <motion.li
-              key={s.where}
-              ref={i === shown - 1 ? last : undefined}
-              tabIndex={-1}
-              className={styles.step}
-              initial={reduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={reduced ? { duration: 0 } : transition.enter}
+      <div className={styles.layout}>
+        <div role="tablist" aria-orientation="vertical" className={styles.tabs} onKeyDown={onKey}>
+          {stops.map((s, i) => (
+            <button
+              key={s.label}
+              ref={(el) => {
+                tabs.current[i] = el
+              }}
+              role="tab"
+              id={`${base}-tab-${i}`}
+              aria-selected={i === active}
+              aria-controls={`${base}-panel`}
+              tabIndex={i === active ? 0 : -1}
+              className={styles.tab}
+              onClick={() => go(i)}
             >
-              <span className={styles.where}>{s.where}</span>
-              <p className={styles.thought}>{s.thought}</p>
-              <p className={styles.found}>
-                <span>Achou:</span> {s.found.join(' · ')}
-              </p>
-              {s.next && i < shown - 1 && <p className={styles.next}>↳ {s.next}</p>}
-            </motion.li>
+              {s.label}
+            </button>
           ))}
-        </AnimatePresence>
-      </ol>
+        </div>
 
-      <div className={styles.actions}>
-        {!done && steps[shown - 1].next && <p className={styles.pending}>↳ {steps[shown - 1].next}</p>}
-        {done ? (
-          <button type="button" className={styles.button} onClick={() => setShown(1)}>
-            {restartLabel}
-          </button>
-        ) : (
-          <button type="button" className={styles.button} data-primary onClick={() => setShown(shown + 1)}>
-            {moreLabel}
-          </button>
-        )}
+        <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`} className={styles.panel}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active}
+              className={styles.content}
+              initial={reduced ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -6 }}
+              transition={reduced ? { duration: 0 } : transition.ui}
+            >
+              <p className={styles.summary}>{stop.summary}</p>
+              <p className={styles.examplesLabel}>{examplesLabel}</p>
+              <ul role="list" className={styles.examples}>
+                {stop.examples.map((ex) => (
+                  <li key={ex}>{ex}</li>
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
+          {stop.next && active < stops.length - 1 && (
+            <button type="button" className={styles.next} onClick={() => go(active + 1)}>
+              {stop.next} <span aria-hidden="true">→</span> <strong>{stops[active + 1].label}</strong>
+            </button>
+          )}
+        </div>
       </div>
     </figure>
   )
