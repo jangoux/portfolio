@@ -108,9 +108,9 @@ export const HERO_LOOP = [ROTEIROS.hero, ROTEIROS.heroIcms]
 ROTEIROS.diretorio = [
   { kind: 'click', target: 'button[role="tab"]', label: 'Categorias' },
   { kind: 'wait', ms: 600 },
+  { kind: 'click', target: '[data-esfera="ESTADUAL"] button[data-cat]', label: 'Lei' },
+  { kind: 'wait', ms: 1400 },
   { kind: 'click', target: '[data-esfera="ESTADUAL"] button[data-cat]', label: 'Portaria' },
-  { kind: 'wait', ms: 1200 },
-  { kind: 'point', target: 'button[data-cat-sub]', label: 'Conjunta' },
-  { kind: 'wait', ms: 600 },
-  { kind: 'click', target: 'button[data-cat-sub]', label: 'SEFA' },
+  { kind: 'wait', ms: 1400 },
+  { kind: 'click', target: '[data-esfera="FEDERAL"] button[data-cat]', label: 'Resolução' },
 ]

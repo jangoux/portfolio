@@ -96,18 +96,16 @@ export function HomeTabs({ data, onSearch, favoritos = [] }: { data: BuscaClone;
                         </button>
                         {isOpen && (
                           <div className={styles.catPop} data-cat-pop role="dialog" aria-label={nome}>
-                            <button type="button" data-cat-sub className={styles.catSub} onClick={() => search({ ...emptyFilters, tipo: `${esfera}|${nome}|` })}>
-                              {ui.todas}
-                            </button>
-                            {subs.map((sub) => (
+                            {['', ...subs].map((sub) => (
                               <button
-                                key={sub}
+                                key={sub || 'todos'}
                                 type="button"
                                 data-cat-sub
-                                className={styles.catSub}
+                                className={styles.tipoOption}
                                 onClick={() => search({ ...emptyFilters, tipo: `${esfera}|${nome}|${sub}` })}
                               >
-                                {sub}
+                                <span className={styles.radio} />
+                                {sub || ui.todos}
                               </button>
                             ))}
                           </div>
