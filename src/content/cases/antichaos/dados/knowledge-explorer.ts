@@ -11,7 +11,6 @@ export const knowledgeStops: KnowledgeStop[] = [
       'Ícones só da biblioteca do Antichaos.',
       'Formulários? DESIGN.md, linhas 68 a 112.',
     ],
-    next: 'Para saber o que existe, vai para',
   },
   {
     label: 'llms.txt',
@@ -21,7 +20,6 @@ export const knowledgeStops: KnowledgeStop[] = [
       'antichaos-tag: rótulo de texto ou categoria',
       'antichaos-dae-payment: pagamento do DAE, com PIX',
     ],
-    next: 'Escolhido o componente, abre o',
   },
   {
     label: 'Contrato do componente',
@@ -31,7 +29,6 @@ export const knowledgeStops: KnowledgeStop[] = [
       'Se o conteúdo é texto, não é Badge: use Tag.',
       'Variantes: neutral, info, success, danger.',
     ],
-    next: 'Para o que vale para todos os componentes, vai para a',
   },
   {
     label: 'Knowledge',
@@ -42,7 +39,6 @@ export const knowledgeStops: KnowledgeStop[] = [
       'Lacuna: ainda não decidido. A IA não deve inventar.',
       'Auditoria: fotografia datada, pode estar velha.',
     ],
-    next: 'Se duas fontes discordam, consulta as',
   },
   {
     label: 'Regras e desempate',
@@ -52,7 +48,6 @@ export const knowledgeStops: KnowledgeStop[] = [
       'Recomendado: comece pelos padrões prontos.',
       'API de componente? Vence o contrato.',
     ],
-    next: 'Para conferir o que escreveu, usa o',
   },
   {
     label: 'MCP',
