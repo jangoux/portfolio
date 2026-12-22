@@ -63,6 +63,16 @@ Estudei como construir os componentes e cheguei ao Angular CDK, o kit de compone
 
 O Antichaos mantém a mesma API do Angular Material, com os mesmos inputs e outputs. Quem já usava o Material troca o componente sem reaprender nada, e a transição acontece aos poucos, sem parar o produto.
 
+### Dores de outras áreas
+
+Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de outras áreas também.
+
+Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela.
+
+Fiz duas coisas. Primeiro, um construtor no Storybook para montar essas etiquetas num padrão só. Depois, um modo automático: quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
+
+O impacto vai além do QA. Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
+
 ### Acessibilidade de fábrica
 
 Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois. Com o CDK, cada componente já nasce com o comportamento acessível, testado pelo time do Angular:
@@ -81,16 +91,6 @@ Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade
 
   <small>Fonte: IBGE, Censo Demográfico 2022, tabelas [10125](https://sidra.ibge.gov.br/tabela/10125) (deficiência por idade; o recorte mais próximo dos 18 anos começa aos 20) e [10135](https://sidra.ibge.gov.br/tabela/10135) (analfabetismo por existência de deficiência).</small>
 </Callout>
-
-## Dores de outras áreas
-
-Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de outras áreas também.
-
-Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela.
-
-Fiz duas coisas. Primeiro, um construtor no Storybook para montar essas etiquetas num padrão só. Depois, um modo automático: quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
-
-O impacto vai além do QA. Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
 ## Um componente, vários produtos
 
@@ -145,6 +145,8 @@ Com o uso de IA crescendo, o design system precisava ser lido por agentes, não 
 - **Mapa de paridade:** para cada componente do Angular Material, o equivalente no Antichaos, com a API lado a lado.
 - **Templates de padrões:** formulário básico, formulário de CNPJ e outros. A partir deles, a IA gera telas novas já dentro do padrão, e os times ficam mais consistentes entre si.
 
+### Conhecimento
+
 Por trás disso, a knowledge é feita para a IA navegar. Tudo começa no CLAUDE.md (ou no AGENTS.md, para as outras ferramentas), que a instalação do pacote já grava no projeto. De lá, a IA desce só até onde precisa, abrindo o trecho certo em vez de ler tudo.
 
 Um princípio atravessa tudo: cada fato tem um único lugar onde é escrito. O resto é gerado a partir dele, e a documentação vem dentro do pacote, na mesma versão do código.
@@ -161,7 +163,27 @@ Um princípio atravessa tudo: cada fato tem um único lugar onde é escrito. O r
   ]}
 />
 
-### Um design system legível para agentes
+### Skills: o time de design system dentro da IA
+
+As skills também são conhecimento: em vez de dizer o que existe, dizem como trabalhar com o design system. Não existe um time dedicado ao Antichaos. Quem contribui faz isso na esteira do próprio produto. Para a qualidade não depender de quem está disponível, cada papel de um time de design system virou uma skill: um conjunto de instruções que a IA carrega quando a tarefa pede.
+
+<SkillsFlow
+  title="Do pedido ao merge"
+  legendTitle="Papéis: quem faz o quê"
+  description="Fluxo: uma tarefa vai para o dev de design system ou para o dev de front. Os dois passam pela revisão de tech lead e depois pela de QA. Se não passar, volta para quem construiu. Se passar, segue para o build e o Storybook, depois o Sonar, e então o merge. A knowledge do design system alimenta as quatro skills."
+  legend={[
+    { role: "Dev de DS", skill: "angular-design-system", text: "Todo o conhecimento do design system, as regras, qualidade de código e boas práticas." },
+    { role: "Dev de front", skill: "angular-frontend", text: "Herda a knowledge e as regras de design; parte dos padrões prontos." },
+    { role: "Tech lead", skill: "angular-tech-lead", text: "Contrato, API e documentação coerentes; nada quebra quem já usa." },
+    { role: "QA", skill: "angular-qa", text: "Testes, cobertura, acessibilidade WCAG 2.1 AA, lint e performance." },
+  ]}
+/>
+
+Além delas, três skills de reforço: uma migra telas do Angular Material para o Antichaos, outra dá a nota de aderência ao design system, com mínimo de 70%, e a última compara os tokens com o Figma. Às vezes é o Figma que está errado.
+
+Dois agentes juntam essas skills: um que constrói, seguindo a skill de front, e outro que valida, seguindo a de QA. As mesmas skills vão para os produtos na instalação do pacote, então quem usa o Antichaos recebe junto o jeito certo de usar.
+
+### Uma ferramenta para agentes
 
 Medi o Antichaos com o Design System AI Agent Readiness Checker, da zeroheight, que mede o quanto a documentação é legível para agentes de IA. A primeira nota foi 25%. Iterando na plataforma (arquivo LLMs.md, índices no claude.md e no design.md, mais detalhe na knowledge), cheguei a 80%.
 
@@ -190,27 +212,7 @@ Além de consultar componentes e tokens, adicionei comandos que facilitam a vida
 
 <Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
 
-## Skills: o time de design system dentro da IA
-
-Não existe um time dedicado ao Antichaos. Quem contribui faz isso na esteira do próprio produto. Para a qualidade não depender de quem está disponível, cada papel de um time de design system virou uma skill: um conjunto de instruções que a IA carrega quando a tarefa pede.
-
-<SkillsFlow
-  title="Do pedido ao merge"
-  legendTitle="Papéis: quem faz o quê"
-  description="Fluxo: uma tarefa vai para o dev de design system ou para o dev de front. Os dois passam pela revisão de tech lead e depois pela de QA. Se não passar, volta para quem construiu. Se passar, segue para o build e o Storybook, depois o Sonar, e então o merge. A knowledge do design system alimenta as quatro skills."
-  legend={[
-    { role: "Dev de DS", skill: "angular-design-system", text: "Todo o conhecimento do design system, as regras, qualidade de código e boas práticas." },
-    { role: "Dev de front", skill: "angular-frontend", text: "Herda a knowledge e as regras de design; parte dos padrões prontos." },
-    { role: "Tech lead", skill: "angular-tech-lead", text: "Contrato, API e documentação coerentes; nada quebra quem já usa." },
-    { role: "QA", skill: "angular-qa", text: "Testes, cobertura, acessibilidade WCAG 2.1 AA, lint e performance." },
-  ]}
-/>
-
-Além delas, três skills de reforço: uma migra telas do Angular Material para o Antichaos, outra dá a nota de aderência ao design system, com mínimo de 70%, e a última compara os tokens com o Figma. Às vezes é o Figma que está errado.
-
-Dois agentes juntam essas skills: um que constrói, seguindo a skill de front, e outro que valida, seguindo a de QA. As mesmas skills vão para os produtos na instalação do pacote, então quem usa o Antichaos recebe junto o jeito certo de usar.
-
-### Qualidade sem um time dedicado
+## Qualidade sem um time dedicado
 
 Sem ninguém revisando tudo à mão, a qualidade vem de guardas automáticas, que rodam a cada build:
 
