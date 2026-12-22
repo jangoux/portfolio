@@ -11,12 +11,13 @@ export interface Pain {
   quote?: boolean
 }
 
-/** Dores lado a lado: quem sofre, um número (ou uma fala) e uma frase. */
+/** Dores em linhas: à esquerda quem sofre e o destaque, à direita o texto. quem sofre, um número (ou uma fala) e uma frase. */
 export function PainGrid({ items }: { items: readonly Pain[] }) {
   return (
     <ul role="list" className={styles.grid} data-wide>
       {items.map((p) => (
         <li key={p.title} className={styles.item}>
+          <div className={styles.head}>
           <h3 className={styles.title}>{p.title}</h3>
           {p.stat && (
             <p className={styles.stat} data-quote={p.quote || undefined} data-long={(!p.quote && p.stat.length > 6) || undefined}>
@@ -24,6 +25,7 @@ export function PainGrid({ items }: { items: readonly Pain[] }) {
             </p>
           )}
           <p className={styles.statLabel}>{p.statLabel}</p>
+          </div>
           <p className={styles.text}>{p.text}</p>
         </li>
       ))}
