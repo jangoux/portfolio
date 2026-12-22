@@ -35,7 +35,13 @@ export function CaseHero({ title, summary, metrics = [], metricsLabel, meta, sta
       <div className={styles.top}>
         <div className={styles.intro}>
           <h1 className={styles.title}>{title}</h1>
-          {summary && <p className={styles.summary}>{summary}</p>}
+          {summary && (
+            <p className={styles.summary}>
+              {summary.split(/([−-]?\d[\d.,]*\s?%)/).map((part, i) =>
+                i % 2 ? <strong key={i} className={styles.summaryMetric}>{part}</strong> : part,
+              )}
+            </p>
+          )}
           {metrics.length > 0 && (
             <ul role="list" className={styles.metrics} aria-label={metricsLabel}>
               {metrics.map((m) => (
