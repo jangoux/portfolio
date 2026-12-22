@@ -107,7 +107,7 @@ Primeiro, pensei em construir um builder, seguindo a taxonomia e a nomenclatura 
 Com o uso de IA crescendo, o design system precisava ser lido por agentes, não só por pessoas.
 
 <CardGrid
-  compact
+  columns={2}
   items={[
     { icon: "book", title: "Knowledge", text: "Todo o conhecimento do design system: índice de componentes, como usar, quando não usar e restrições." },
     { icon: "spark", title: "design.md e skills", text: "As boas práticas alinhadas com os devs, nos papéis de desenvolvimento, tech lead e QA." },
@@ -246,7 +246,7 @@ Os dados iniciais do Jira já mostram resultados promissores sobre o desempenho 
 ## Metas
 
 <CardGrid
-  compact
+  columns={3}
   items={[
     { icon: "target", title: "−25% de reprovações na validação", text: "Diminuir em 25% as tarefas reprovadas na validação em 2027, revertendo a alta de 38% que veio com o uso de IA sem padrão." },
     { icon: "puzzle", title: "10 produtos em 2027", text: "Ter ao menos 10 produtos usando o Antichaos até o fim de 2027. Hoje são dois." },
@@ -260,6 +260,7 @@ Os dados iniciais do Jira já mostram resultados promissores sobre o desempenho 
 ## Aprendizados
 
 <CardGrid
+  columns={2}
   items={[
     { icon: "users", title: "Experiência do usuário também para devs", text: "Usar a mesma API do Angular Material facilitou a transição para os devs." },
     { icon: "handshake", title: "Outras áreas são aliadas", text: "Resolver a dor do QA com os IDs de teste trouxe apoio que o visual sozinho não traria." },

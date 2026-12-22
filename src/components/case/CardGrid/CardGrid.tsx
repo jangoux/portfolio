@@ -28,10 +28,10 @@ export interface CardGridItem {
 }
 
 /** Grade de cards brancos com borda cinza: um card por ideia (ex.: aprendizados). */
-/** compact: cards menores, em até quatro colunas. */
-export function CardGrid({ items, compact }: { items: readonly CardGridItem[]; compact?: boolean }) {
+/** columns: número fixo de colunas no desktop (no celular, sempre uma). */
+export function CardGrid({ items, columns }: { items: readonly CardGridItem[]; columns?: 2 | 3 }) {
   return (
-    <ul role="list" className={styles.grid} data-compact={compact || undefined} data-wide>
+    <ul role="list" className={styles.grid} data-columns={columns} data-wide>
       {items.map((it, i) => (
         <li key={it.title} className={styles.card}>
           <span className={styles.top}>
