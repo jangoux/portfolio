@@ -56,3 +56,4 @@
   .grid > .item:last-child { padding-inline: 0; }
   .grid > .item + .item { border-left: 0; border-top: var(--divider); }
 }
+.stat[data-long] { font-size: calc(var(--bignum-size) * 0.5); line-height: 1; min-height: calc(var(--bignum-size) * 0.9); display: flex; align-items: flex-end; }

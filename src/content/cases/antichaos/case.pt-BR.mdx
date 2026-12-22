@@ -54,13 +54,11 @@ Design system não resolve só problema visual. Resolve problemas de negócio e 
 
 <PainGrid
   items={[
-    { title: "Devs", stat: "23", statLabel: "aplicações com a mesma tabela feita em casa", text: "Cada dev construía o mesmo componente do seu jeito, sobre um Angular Material difícil de customizar. Cada ajuste visual virava uma gambiarra diferente." },
+    { title: "Devs", text: "Cada dev construía o mesmo componente do seu jeito, e o time perdia tempo refazendo o que já existia em outra aplicação. A biblioteca era o Angular Material, difícil de customizar: cada ajuste visual virava uma gambiarra diferente." },
     { title: "QA", stat: "Ajuda a gente", quote: true, statLabel: "disse uma das QAs", text: "Os IDs para testes automatizados eram uma dor imensa. Foi aí que comecei a pensar em escalar o sistema para além do visual." },
-    { title: "Uso da IA", stat: "+38%", statLabel: "tarefas reprovadas na revisão, em seis meses", text: "No mesmo período, o uso de IA cresceu cerca de 30%, segundo uma raspagem do GitLab: assinaturas de ferramentas como Claude e Cursor e um ritmo de commits diferente do humano." },
+    { title: "Uso da IA", stat: "+30% · +38%", statLabel: "uso de IA e tarefas reprovadas na revisão, subindo juntos em seis meses", text: "O uso de IA veio de uma raspagem do GitLab: assinaturas de ferramentas como Claude e Cursor e um ritmo de commits diferente do humano. Não dá para provar causa, mas a coincidência pesou: se for para usar IA, que seja a partir de uma única fonte da verdade." },
   ]}
 />
-
-Não dá para provar causa, mas a coincidência pesou. Se for para usar IA, que seja a partir de uma única fonte da verdade.
 
 ## A retomada: as soluções
 
@@ -74,17 +72,8 @@ Estudei como construir os componentes e cheguei ao Angular CDK, o kit de compone
 
 <p data-weight="semibold">Design system também é experiência do usuário, e aqui os usuários são os devs. Se usar o Antichaos desse mais trabalho do que fazer o componente na mão, ninguém ia adotar.</p>
 
-Uma vantagem de usar o CDK é que ele tem, embutidas, funcionalidades de acessibilidade, permitindo que todo componente criado já saia do design system com esse suporte.
+Com mais de 500 mil contribuintes com algum tipo de deficiência no Pará, fica impossível não ter um design system acessível. Uma vantagem de usar o CDK é que ele tem, embutidas, funcionalidades de acessibilidade, permitindo que todo componente criado já saia do design system com esse suporte.
 
-<Callout title="Por que isso importa no Pará" tone="beige">
-  - **Deficiência:** cerca de 520 mil contribuintes adultos no Pará têm alguma deficiência, 9,6% da população de 20 anos ou mais.
-  - **Analfabetismo:** 9% dos paraenses de 18 anos ou mais não sabem ler e escrever. Entre os adultos com deficiência, são 23,6%.
-  - **Limitações de todo mundo:** além da deficiência oficial, há limitações temporárias e do momento, como um braço quebrado, a vista cansada, o sol na tela ou o celular numa mão só. Elas atingem qualquer pessoa.
-
-  No serviço público, isso pesa ainda mais: o cidadão não escolhe outro fornecedor. Se o serviço da SEFA não funciona para ele, ele fica sem atendimento.
-
-  <small>Fonte: IBGE, Censo Demográfico 2022, tabelas [10125](https://sidra.ibge.gov.br/tabela/10125) (deficiência por idade; o recorte mais próximo dos 18 anos começa aos 20) e [10135](https://sidra.ibge.gov.br/tabela/10135) (analfabetismo por existência de deficiência).</small>
-</Callout>
 
 ### IDs de teste, para o QA
 

@@ -3,9 +3,9 @@ import styles from './PainGrid.module.css'
 export interface Pain {
   title: string
   /** Número ou citação em destaque. */
-  stat: string
+  stat?: string
   /** Linha curta abaixo do destaque. */
-  statLabel: string
+  statLabel?: string
   text: string
   /** O destaque é uma fala, não um número. */
   quote?: boolean
@@ -18,10 +18,12 @@ export function PainGrid({ items }: { items: readonly Pain[] }) {
       {items.map((p) => (
         <li key={p.title} className={styles.item}>
           <h3 className={styles.title}>{p.title}</h3>
-          <p className={styles.stat} data-quote={p.quote || undefined}>
-            {p.quote ? `“${p.stat}”` : p.stat}
-          </p>
-          <p className={styles.statLabel}>{p.statLabel}</p>
+          {p.stat && (
+            <p className={styles.stat} data-quote={p.quote || undefined} data-long={(!p.quote && p.stat.length > 6) || undefined}>
+              {p.quote ? `“${p.stat}”` : p.stat}
+            </p>
+          )}
+          {p.statLabel && <p className={styles.statLabel}>{p.statLabel}</p>}
           <p className={styles.text}>{p.text}</p>
         </li>
       ))}
