@@ -28,6 +28,8 @@
 
   /* Paleta do produto Busca Legislação: só nas ilustrações desse case */
   --primitive-busca-blue-700: #1F4FA0;
+  --primitive-busca-find-yellow: #FFE873;
+  --primitive-busca-find-orange: #FFB347;
   --primitive-busca-blue-100: #E3ECFA;
   --primitive-busca-blue-50: #F3F6FB;
   --primitive-busca-gray-200: #D5DBE5;
@@ -282,9 +284,9 @@
   --screen-stack-hint: var(--primitive-busca-blue-700);
   --decision-link: var(--primitive-busca-blue-700);
   /* Fundo quadriculado das vitrines de produto (topo do case e funcionalidades) */
-  --case-hero-stage-height: 560px;
+  --case-hero-stage-height: 680px;
   --case-hero-metric-size: 20px;
-  --case-hero-small-size: 13px;
+  --case-hero-small-size: 15px;
 
   /* Bilhetes colados (case/StickyQuotes) */
   --sticky-tape-sheen: var(--primitive-white);
@@ -433,6 +435,8 @@
   --busca-tab-active-bg: var(--primitive-busca-tab-active);
   --busca-tab-active-fg: var(--primitive-busca-link-strong);
   --busca-chip-soft: var(--primitive-busca-gray-75);
+  --busca-find-hit: var(--primitive-busca-find-yellow);
+  --busca-find-current: var(--primitive-busca-find-orange);
 }
 
 /* Componentes que encolhem no celular (depois da camada 3 para valer) */

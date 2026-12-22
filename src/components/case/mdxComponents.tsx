@@ -1,4 +1,5 @@
 import type { MDXComponents } from 'mdx/types'
+import { FeaturePair } from './FeaturePair'
 import { Children, isValidElement, type ReactNode } from 'react'
 import { AgentReadinessMeter } from '../../interactive/AgentReadinessMeter'
 import { ScreenStack } from './ScreenStack'
@@ -36,6 +37,7 @@ export const mdxComponents: MDXComponents = {
   Quote,
   Callout,
   DecisionNote,
+  FeaturePair,
   Stat,
   ScreenStack,
   StickyQuotes,

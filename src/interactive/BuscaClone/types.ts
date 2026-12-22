@@ -98,9 +98,25 @@ export function matchTipo(a: CloneAto, value: string) {
   return (!esfera || a.esfera === esfera) && (!tipo || a.tipo === tipo) && (!sub || a.subcategoria === sub)
 }
 
-/** Rótulo curto do valor do menu: "Lei | Lei Ordinária". */
+/** Rótulo do valor do menu, como no site: "Estadual > Lei > Lei Ordinária". */
 export function tipoLabel(value: string) {
   if (!value.includes('|')) return value
-  const [, tipo, sub] = value.split('|')
-  return sub ? `${tipo} | ${sub}` : tipo
+  return value.split('|').filter(Boolean).join(' > ')
+}
+
+/** Os filtros aplicados viram etiquetas ("Ementa: nacionalidade") na barra de resultados. */
+export function filterChips(f: Filters, ui: Record<string, string>): [string, string][] {
+  const [esfera, tipo, sub] = f.tipo.includes('|') ? f.tipo.split('|') : ['', f.tipo, '']
+  const chips: [string, string | undefined][] = [
+    [ui.chipTipo, sub || tipo],
+    [ui.chipEsfera, esfera],
+    [ui.numero, f.numero],
+    [ui.ano, f.ano],
+    [ui.ementa, f.ementa],
+    [ui.texto, f.texto],
+    [ui.situacao, f.situacao],
+    [ui.chipInicio, f.inicio && brDate(f.inicio)],
+    [ui.chipFim, f.fim && brDate(f.fim)],
+  ]
+  return chips.filter((c): c is [string, string] => Boolean(c[1]))
 }

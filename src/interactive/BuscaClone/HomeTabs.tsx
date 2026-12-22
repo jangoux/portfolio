@@ -1,32 +1,20 @@
-import { useState } from "react";
-import { Icon } from "./Icon";
-import { emptyFilters, type BuscaClone, type Filters } from "./types";
-import styles from "./BuscaClone.module.css";
+import { useState } from 'react'
+import { Icon } from './Icon'
+import { FavoritosGroup } from './FavoritosGroup'
+import { emptyFilters, type BuscaClone, type Filters } from './types'
+import styles from './BuscaClone.module.css'
 
 /** As abas da home como estão no ar: Destaques, Categorias e Últimas publicações. */
-export function HomeTabs({
-  data,
-  onSearch,
-}: {
-  data: BuscaClone;
-  onSearch?: (f: Filters) => void;
-}) {
-  const { ui } = data;
-  const [tab, setTab] = useState(0);
-  const [more, setMore] = useState<string[]>([]);
-  const search = (f: Filters) => onSearch?.(f);
+export function HomeTabs({ data, onSearch, favoritos = [] }: { data: BuscaClone; onSearch?: (f: Filters) => void; favoritos?: string[] }) {
+  const { ui } = data
+  const [tab, setTab] = useState(0)
+  const [more, setMore] = useState<string[]>([])
+  const search = (f: Filters) => onSearch?.(f)
   return (
     <>
       <div className={styles.tabs} role="tablist">
         {ui.abas3.map((a, i) => (
-          <button
-            key={a}
-            type="button"
-            role="tab"
-            aria-selected={tab === i}
-            className={styles.tab}
-            onClick={() => setTab(i)}
-          >
+          <button key={a} type="button" role="tab" aria-selected={tab === i} className={styles.tab} onClick={() => setTab(i)}>
             {a}
           </button>
         ))}
@@ -35,8 +23,13 @@ export function HomeTabs({
       <div role="tabpanel">
         {tab === 0 && (
           <ul role="list" className={styles.highlightGrid}>
+              {favoritos.length > 0 && (
+                <li className={styles.hlGroup}>
+                  <FavoritosGroup ui={ui} itens={favoritos} />
+                </li>
+              )}
             {data.destaquesGrupos.map((g) => {
-              const isMore = more.includes(g.titulo);
+              const isMore = more.includes(g.titulo)
               return (
                 <li key={g.titulo} className={styles.hlGroup}>
                   <p className={styles.hlTitle}>
@@ -52,22 +45,14 @@ export function HomeTabs({
                       type="button"
                       className={styles.hlMore}
                       aria-expanded={isMore}
-                      onClick={() =>
-                        setMore((m) =>
-                          isMore
-                            ? m.filter((x) => x !== g.titulo)
-                            : [...m, g.titulo],
-                        )
-                      }
+                      onClick={() => setMore((m) => (isMore ? m.filter((x) => x !== g.titulo) : [...m, g.titulo]))}
                     >
-                      {isMore
-                        ? ui.verMenosItens
-                        : `${ui.verMaisItens} (${g.total - g.itens.length} ${ui.itens})`}{" "}
+                      {isMore ? ui.verMenosItens : `${ui.verMaisItens} (${g.total - g.itens.length} ${ui.itens})`}{' '}
                       <Icon name="chevron" size={14} />
                     </button>
                   )}
                 </li>
-              );
+              )
             })}
           </ul>
         )}
@@ -86,7 +71,7 @@ export function HomeTabs({
                       onClick={() =>
                         search({
                           ...emptyFilters,
-                          tipo: `${e.nome === "CGIBS" ? "CGIBS" : e.nome[0] + e.nome.slice(1).toLowerCase()}|${nome}|`,
+                          tipo: `${e.nome === 'CGIBS' ? 'CGIBS' : e.nome[0] + e.nome.slice(1).toLowerCase()}|${nome}|`,
                         })
                       }
                     >
@@ -132,5 +117,5 @@ export function HomeTabs({
         )}
       </div>
     </>
-  );
+  )
 }

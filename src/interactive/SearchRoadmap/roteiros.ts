@@ -21,5 +21,24 @@ export const ROTEIROS: Record<string, DemoStep[]> = {
     { kind: 'click', target: 'button[data-sub]', label: 'Lei Ordinária' },
     { kind: 'click', target: 'button[type="submit"]' },
   ],
+  /** Ctrl+F do site: procura "Poder Executivo" e pula de ocorrência em ocorrência, de página em página,
+   *  até a ementa recolhida que se abre sozinha. */
+  ctrlf: [
+    { kind: 'type', target: 'input[data-find]', text: 'Poder Executivo' },
+    { kind: 'wait', ms: 900 },
+    { kind: 'click', target: 'button[data-find-next]' },
+    { kind: 'wait', ms: 450 },
+    { kind: 'click', target: 'button[data-find-next]' },
+    { kind: 'wait', ms: 450 },
+    { kind: 'click', target: 'button[data-find-next]' },
+    { kind: 'wait', ms: 450 },
+    { kind: 'click', target: 'button[data-find-next]' },
+    { kind: 'wait', ms: 450 },
+    { kind: 'click', target: 'button[data-find-next]' },
+    { kind: 'wait', ms: 450 },
+    { kind: 'click', target: 'button[data-find-next]' },
+    { kind: 'wait', ms: 450 },
+    { kind: 'click', target: 'button[data-find-next]' },
+    { kind: 'wait', ms: 450 },
+  ],
 }
-

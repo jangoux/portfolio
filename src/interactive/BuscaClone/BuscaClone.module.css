@@ -31,6 +31,7 @@
 }
 
 .page {
+  position: relative;
   min-height: 560px;
   padding: 18px clamp(16px, 3vw, 40px) 32px;
   color: var(--busca-text);
@@ -838,3 +839,60 @@
   .skelLine,
   .skelBlock { animation: none; }
 }
+
+/* Modelo 3: um grid de 5 colunas, como no site. Linha 1: grupo (3) | Ementa | Texto;
+   linha 2: Situação | Início | Fim | ações (2), com as bordas alinhadas às de cima. */
+.grid5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 8px;
+  align-items: stretch;
+}
+.grid5 > .group { grid-column: span 3; grid-template-columns: 2fr 1fr 1fr; }
+.grid5 > .actions { grid-column: span 2; }
+.grid5 .field { height: 40px; }
+.field[data-empty] select { color: var(--busca-muted); }
+.field[data-date] input::-webkit-calendar-picker-indicator { opacity: 0.6; }
+.dateIcon { position: absolute; right: 12px; color: var(--busca-muted); pointer-events: none; display: grid; }
+@container (max-width: 560px) {
+  .grid5 { grid-template-columns: 1fr; }
+  .grid5 > .group,
+  .grid5 > .actions { grid-column: 1; }
+}
+
+/* Meus Favoritos: ícone dourado, itens em caixa alta, sem marcador */
+.hlTitle[data-fav] { display: flex; gap: 6px; align-items: center; }
+.favIcon { display: grid; color: var(--busca-dot-gold); }
+.favInfo { display: grid; margin-left: auto; color: var(--busca-muted); }
+.favList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 8px !important;
+  list-style: none;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.favList li { margin: 0 !important; }
+
+.scaled { position: relative; overflow: hidden; }
+/* fora do fluxo: a largura de verdade não estica a coluna */
+.scaled > div { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+/* Favoritos: o resultado atrás e o grupo "Meus Favoritos" ampliado por cima */
+.favStage { position: relative; padding-bottom: 72px; }
+.favZoom {
+  position: absolute;
+  right: -12px;
+  bottom: 0;
+  width: min(340px, 82%);
+  padding: 12px 14px 14px;
+  border-radius: 10px;
+  background: var(--busca-bg);
+  box-shadow: var(--polaroid-shadow-lift);
+  color: var(--busca-text);
+  font-family: var(--busca-font);
+}
+.favZoom .hlTitle { margin-bottom: 10px; font-size: 15px; }
+.favZoom .favList { font-size: 11px; line-height: 1.35; }
+.scaled { width: 100%; min-width: 0; }

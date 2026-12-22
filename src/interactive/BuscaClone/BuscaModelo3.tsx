@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ease } from '../../motion/presets'
 import { Icon } from './Icon'
-import { Results } from './Results'
+import { ResultsAtual } from './ResultsAtual'
+import { DateField } from './DateField'
 import { ResultsSkeleton, SearchButton } from './Loading'
 import { TipoAtoMenu } from './TipoAtoMenu'
 import { OldSiteLink } from './OldSiteLink'
@@ -17,15 +18,22 @@ export interface BuscaModeloProps {
   searchOnly?: boolean
 }
 
+export interface BuscaModelo3Props extends BuscaModeloProps {
+  /** Já abre nos resultados destes filtros. */
+  initialFilters?: Filters
+  /** Abre os resultados com o Ctrl+F do site aberto. */
+  findOpen?: boolean
+}
+
 /**
  * Modelo 3: a home atual do Busca Legislação (menu "Tipo de ato", destaques, categorias e
  * últimas publicações) e a página de resultados, como estão no ar.
  */
-export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
+export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpen = false }: BuscaModelo3Props) {
   const { ui, atos } = data
   const reduced = useReducedMotion()
-  const [draft, setDraft] = useState<Filters>(emptyFilters)
-  const [applied, setApplied] = useState<Filters | null>(null)
+  const [draft, setDraft] = useState<Filters>(initialFilters ?? emptyFilters)
+  const [applied, setApplied] = useState<Filters | null>(initialFilters ?? null)
   const set = (k: keyof Filters) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }))
   // Busca "de mentira" com um respiro: spinner no botão e esqueleto nos resultados
   const [loading, setLoading] = useState(false)
@@ -80,16 +88,16 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
         <p className={styles.tip}>
           <Icon name="info" size={14} /> {ui.dica}
         </p>
-        <div className={styles.row3}>
+        <div className={styles.grid5}>
           <div className={styles.group}>
             <TipoAtoMenu data={data} value={draft.tipo} onChange={(v) => setDraft((d) => ({ ...d, tipo: v }))} />
             <label className={styles.field}>
               <span className={styles.srOnly}>{ui.numeroAto}</span>
               <input value={draft.numero} onChange={set('numero')} placeholder={ui.numeroAto} />
             </label>
-            <label className={styles.field} data-float>
-              <span className={styles.floatLabel}>{ui.ano}</span>
-              <input value={draft.ano} onChange={set('ano')} placeholder={ui.anoEx} inputMode="numeric" />
+            <label className={styles.field}>
+              <span className={styles.srOnly}>{ui.ano}</span>
+              <input value={draft.ano} onChange={set('ano')} placeholder={ui.ano} inputMode="numeric" />
             </label>
           </div>
           <label className={styles.field}>
@@ -100,24 +108,19 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
             <span className={styles.srOnly}>{ui.texto}</span>
             <input value={draft.texto} onChange={set('texto')} placeholder={ui.texto} />
           </label>
-        </div>
-        <div className={styles.row3}>
-          <label className={styles.field} data-float data-select>
-            <span className={styles.floatLabel}>{ui.situacao}</span>
+          <label className={styles.field} data-select data-empty={draft.situacao ? undefined : ''}>
+            <span className={styles.srOnly}>{ui.situacao}</span>
             <select value={draft.situacao} onChange={set('situacao')}>
+              <option value="">{ui.situacaoPlaceholder}</option>
               {ui.situacoes.map((s) => (
-                <option key={s} value={s === 'Todas' ? '' : s}>
+                <option key={s} value={s === 'Todas' ? 'Todas' : s}>
                   {s}
                 </option>
               ))}
             </select>
           </label>
-          <label className={styles.field} data-date>
-            <input type="date" value={draft.inicio} onChange={set('inicio')} aria-label={ui.periodoInicio} />
-          </label>
-          <label className={styles.field} data-date>
-            <input type="date" value={draft.fim} onChange={set('fim')} aria-label={ui.periodoFim} />
-          </label>
+          <DateField value={draft.inicio} onChange={set('inicio')} label={ui.periodoInicio} />
+          <DateField value={draft.fim} onChange={set('fim')} label={ui.periodoFim} />
           <div className={styles.actions}>
             <button
               type="button"
@@ -138,7 +141,7 @@ export function BuscaModelo3({ data, searchOnly = false }: BuscaModeloProps) {
         {applied ? (
           <motion.div key="results" {...fade}>
             <div className={styles.divider} />
-            {loading ? <ResultsSkeleton /> : <Results data={data} list={applyFilters(atos, applied)} />}
+            {loading ? <ResultsSkeleton /> : <ResultsAtual data={data} list={applyFilters(atos, applied)} filters={applied} findOpen={findOpen} />}
           </motion.div>
         ) : (
           <motion.div key="home" className={searchOnly ? styles.outOfFocus : undefined} inert={searchOnly} aria-hidden={searchOnly || undefined} {...fade}>

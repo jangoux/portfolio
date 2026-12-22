@@ -53,8 +53,6 @@ function CaseArticle({ source, slug }: { source: CaseSource; slug: string }) {
       <CaseHero
         title={fm.titulo}
         summary={fm.resumo}
-        metrics={fm.metricas_destaque?.map((m) => ({ value: m.valor.replace('-', '\u2212'), label: m.rotulo }))}
-        metricsLabel={t('case.metrics')}
         meta={meta}
         stage={hero}
       />
