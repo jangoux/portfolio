@@ -1,3 +1,5 @@
+import { ScreenGrid } from './ScreenGrid'
+import { TimeCompare } from './TimeCompare'
 import { ShotPair } from './ShotPair'
 import { TestIdPaths } from './TestIdPaths'
 import { MediaSplit } from './MediaSplit'
@@ -41,6 +43,8 @@ function textOf(node: ReactNode): string {
 /** Componentes disponíveis dentro dos MDX dos cases, sem precisar importar. */
 export const mdxComponents: MDXComponents = {
   MediaSplit,
+  ScreenGrid,
+  TimeCompare,
   ShotPair,
   TestIdPaths,
   PatternBars,

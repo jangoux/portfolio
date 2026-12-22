@@ -24,6 +24,10 @@ import img02StorybookContribuir from './imagens/02-storybook-contribuir-e-novida
 import img04StorybookTokens from './imagens/04-storybook-tokens-recorte.jpg'
 import img05StorybookServidorMcp from './imagens/05-storybook-servidor-mcp.jpg'
 import img06ModalDaePix from './imagens/06-modal-dae-pix.png'
+import img07Confirmacao from './imagens/07-padrao-confirmacao.webp'
+import img08Etapas from './imagens/08-padrao-etapas.webp'
+import img09Analise from './imagens/09-padrao-analise.webp'
+import img10Consulta from './imagens/10-padrao-consulta.webp'
 import { knowledgeStops } from './dados/knowledge-explorer'
 import { ScreenshotHero } from '../../../interactive/BuscaHero'
 
@@ -180,39 +184,24 @@ Além de consultar componentes e tokens, adicionei comandos que facilitam a vida
 
 ## Componentes em escala
 
-O próximo passo foi identificar padrões de design usados em várias aplicações e reproduzi-los no design system. Eles servem de base de conhecimento e alimentam o MCP, e ao mesmo tempo facilitam a vida de todos com a padronização.
+<MediaSplit src={img06ModalDaePix} caption="Modal do DAE PIX" alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE">
 
-<MediaSplit src={img06ModalDaePix} caption="16 aplicações podem usar este modal." alt="Modal de pagamento do DAE no Antichaos: valor e vencimento no topo, QR Code do PIX com botão para copiar o código, código de barras com botão para copiar, botão Baixar DAE e a opção Veja onde pagar o DAE">
+O próximo passo foi identificar padrões de design usados em várias aplicações e reproduzi-los no design system: o design atômico colocado na prática. Esses padrões servem de base de conhecimento e alimentam o MCP e, ao mesmo tempo, facilitam a vida de todos com a padronização.
 
-O melhor exemplo é o modal de pagamento do DAE, o documento de arrecadação da SEFA. Cada sistema tinha o seu, e alguns não ofereciam o pagamento por PIX. Com o modal no design system, o DAE com PIX passa a existir em todos os produtos que usam o componente.
-
-O ganho é dos dois lados. O contribuinte paga do jeito mais fácil, pelo celular, na hora. E nenhum time precisa construir o PIX por conta própria.
+Um exemplo disso é o **modal de pagamento do DAE**. Hoje, 16 sistemas geram DAE, mas poucos têm suporte ao DAE PIX, uma forma mais fácil de o contribuinte pagar as suas obrigações e que teve grande impacto na arrecadação.
 
 </MediaSplit>
 
-### Padrões de tela, a partir do que já existe
+### Padrões de tela
 
-Além disso, raspei o nosso GitLab, com as aplicações dos últimos quatro anos, procurando padrões de design e de front. Isso me ajudou a encontrar os padrões abaixo:
+Fui além: com base em dados do nosso Git, defini os 15 padrões de tela mais usados nos últimos quatro anos, para criar templates para eles. E não só padrões de tela, mas também grupos de campos que costumam vir juntos e até modelos de dados e dados mockados que alimentam as aplicações. A ideia é iterar esses padrões com os PDs para encontrar pontos de melhoria e impactar todos os produtos.
 
-<PatternBars
-  title="Padrões de tela em 65 aplicações"
-  seriesA={{ label: "Aplicações", total: 65 }}
-  footnote="A ordem de grandeza é confiável; os números exatos são aproximados."
-  patterns={[
-    { group: "", name: "Páginas de erro (404, acesso negado)", a: 29 },
-    { group: "", name: "Consulta: filtro e tabela paginada", a: 25 },
-    { group: "", name: "Detalhe em seções", a: 20 },
-    { group: "", name: "Fluxo em etapas com revisão", a: 18 },
-    { group: "", name: "Resultado e confirmação de envio", a: 15 },
-    { group: "", name: "Análise: detalhe e decisão", a: 14 },
-    { group: "", name: "Anexos: enviar, listar, remover", a: 42 },
-    { group: "", name: "Estado vazio ou de erro, com tentar novamente", a: 39 },
-    { group: "", name: "Bloco de dados rótulo: valor", a: 37 },
-    { group: "", name: "Painel de filtros com filtros ativos", a: [22, 38] },
-    { group: "", name: "Barra de ações do formulário", a: 22 },
-    { group: "", name: "Diálogos: confirmar, excluir, informar, formulário", a: 65 },
-    { group: "", name: "Exportar e imprimir", a: 37 },
-    { group: "", name: "Menu de ações da linha", a: 35 },
+<ScreenGrid
+  screens={[
+    { src: img10Consulta, type: "Consulta: filtro e tabela paginada", note: "Encontrado em 25 de 65 aplicações", alt: "Template de consulta de contribuintes: filtros por documento, período, situação e município, filtros ativos, tabela com situação e menu de ações, e paginação" },
+    { src: img08Etapas, type: "Fluxo em etapas com revisão", note: "Encontrado em 18 de 65 aplicações", alt: "Template de atualização cadastral na etapa de revisão: identificação, endereço e contato com botão Editar, aviso, declaração e botão Enviar atualização" },
+    { src: img09Analise, type: "Análise: detalhe e decisão", note: "Encontrado em 13 de 65 aplicações", alt: "Template de análise de pedido de restituição: dados do contribuinte, anexos, tramitação e decisão com justificativa" },
+    { src: img07Confirmacao, type: "Resultado e confirmação de envio", note: "Encontrado em 15 de 65 aplicações", alt: "Template de confirmação: atualização enviada, com protocolo, data, prazo de resposta, próximos passos e botões para baixar comprovante e acompanhar o pedido" },
   ]}
 />
 
@@ -242,7 +231,7 @@ Sem ninguém revisando tudo à mão, a qualidade vem de guardas automáticas, qu
   ]}
 />
 
-## O Storybook
+## O Storybook: só é lembrado quem é visto
 
 Um Storybook técnico demais afasta as pessoas. O nosso tem capa, botões para colaborar e reportar bugs, exemplos de todos os componentes, páginas de API e o mapa de paridade com o Angular Material.
 
@@ -255,19 +244,27 @@ Um Storybook técnico demais afasta as pessoas. O nosso tem capa, botões para c
 
 Os dados iniciais do Jira já mostram resultados promissores sobre o desempenho do design system, usado hoje por duas aplicações.
 
-<Stat value="85%" label="mais rápido que as aplicações dos últimos seis meses" />
-
-Construir um front com o Antichaos foi 85% mais rápido do que a média das aplicações desenvolvidas nos últimos seis meses. Dentro de um mesmo produto, as tarefas de front ficaram, em média, 72% mais rápidas. O escopo ainda é pequeno, mas o sinal é bom.
+<TimeCompare
+  title="Tempo para construir o front"
+  rows={[
+    { label: "Aplicações dos últimos seis meses, sem o Antichaos", value: 100, text: "referência" },
+    { label: "Tarefas do mesmo produto, com o Antichaos", value: 28, text: "72% mais rápido", highlight: true },
+    { label: "Front de uma extranet, com o Antichaos", value: 15, text: "85% mais rápido", highlight: true },
+  ]}
+  footnote="Dados iniciais do Jira, em duas aplicações. O escopo ainda é pequeno."
+/>
 
 ## Metas
 
 <CardGrid
+  compact
   items={[
-    { icon: "chart", title: "−25% de reprovações na validação", text: "Diminuir em 25% as tarefas reprovadas na validação em 2027, revertendo a alta de 38% que veio com o uso de IA sem padrão." },
-    { icon: "code", title: "10 produtos em 2027", text: "Ter ao menos 10 produtos usando o Antichaos até o fim de 2027. Hoje são dois." },
+    { icon: "target", title: "−25% de reprovações na validação", text: "Diminuir em 25% as tarefas reprovadas na validação em 2027, revertendo a alta de 38% que veio com o uso de IA sem padrão." },
+    { icon: "puzzle", title: "10 produtos em 2027", text: "Ter ao menos 10 produtos usando o Antichaos até o fim de 2027. Hoje são dois." },
     { icon: "clock", title: "−20% no tempo de front", text: "Reduzir em 20% o tempo médio das tarefas de front no Jira, nos produtos que adotarem o design system." },
-    { icon: "handshake", title: "Ouvir os devs", text: "Coletar a opinião sobre o Storybook e a API dos componentes." },
-    { icon: "flame", title: "Erros visíveis", text: "Registrar no PostHog alertas, toasts e mensagens de erro dos componentes, para saber quais aplicações têm mais erros, e por quê." },
+    { icon: "users", title: "Ouvir os devs", text: "Coletar a opinião sobre o Storybook e a API dos componentes." },
+    { icon: "bug", title: "Erros visíveis", text: "Registrar no PostHog alertas, toasts e mensagens de erro dos componentes, para saber quais aplicações têm mais erros, e por quê." },
+    { icon: "layout", title: "15 templates com os PDs", text: "Iterar os padrões de tela com os product designers e publicar os templates, para que uma melhoria chegue a todos os produtos de uma vez." },
   ]}
 />
 
@@ -275,14 +272,13 @@ Construir um front com o Antichaos foi 85% mais rápido do que a média das apli
 
 <CardGrid
   items={[
-    { icon: "code", title: "Experiência do usuário também para devs", text: "Usar a mesma API do Angular Material facilitou a transição para os devs." },
+    { icon: "users", title: "Experiência do usuário também para devs", text: "Usar a mesma API do Angular Material facilitou a transição para os devs." },
     { icon: "handshake", title: "Outras áreas são aliadas", text: "Resolver a dor do QA com os IDs de teste trouxe apoio que o visual sozinho não traria." },
-    { icon: "keyboard", title: "Escreva para agentes", text: "Documentação legível para IA virou parte do design system, e não um extra." },
-    { icon: "chart", title: "Resolva o negócio, não só a UI", text: "Design system não serve só para deixar a interface bonita. Ele precisa resolver problemas do negócio: retrabalho, testes travados, revisões reprovadas." },
-    { icon: "chart", title: "Dado destrava aprovação", text: "Anos de conversa não fizeram o que duas curvas do Jira e do GitLab fizeram em meses." },
+    { icon: "spark", title: "Escreva para agentes", text: "Documentação legível para IA virou parte do design system, e não um extra." },
+    { icon: "target", title: "Resolva o negócio, não só a UI", text: "Design system não serve só para deixar a interface bonita. Ele precisa resolver problemas do negócio: retrabalho, testes travados, revisões reprovadas." },
+    { icon: "chart", title: "Dado convence", text: "Anos de conversa não fizeram o que duas curvas do Jira e do GitLab fizeram em meses." },
+    { icon: "eye", title: "Comece pelo que já existe", text: "O código das aplicações antigas mostrou quais padrões valiam a pena, antes de desenhar qualquer coisa nova." },
+    { icon: "keyboard", title: "Sem time dedicado, automatize", text: "Lint, verificadores e skills seguram a qualidade quando não há ninguém revisando tudo à mão." },
   ]}
 />
 
-## Aprovação
-
-Tech leads, gerente e agilistas aprovaram o Antichaos por volta de outubro de 2026. Sem time dedicado, quem colabora faz as tarefas na esteira do próprio produto, ligadas a um board do design system.
