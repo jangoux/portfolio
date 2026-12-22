@@ -29,6 +29,10 @@
   /* Paleta do produto Busca Legislação: só nas ilustrações desse case */
   --primitive-busca-blue-700: #1F4FA0;
   --primitive-busca-find-yellow: #FFE873;
+  --primitive-busca-pdf-text: #3B3F40;
+  --primitive-busca-pdf-icon: #5D6061;
+  --primitive-busca-pdf-border: #E3E4E3;
+  --primitive-busca-pdf-bg: #FEFEFD;
   --primitive-busca-find-orange: #FFB347;
   --primitive-busca-blue-100: #E3ECFA;
   --primitive-busca-blue-50: #F3F6FB;
@@ -435,6 +439,10 @@
   --busca-tab-active-bg: var(--primitive-busca-tab-active);
   --busca-tab-active-fg: var(--primitive-busca-link-strong);
   --busca-chip-soft: var(--primitive-busca-gray-75);
+  --busca-pdf-fg: var(--primitive-busca-pdf-text);
+  --busca-pdf-icon: var(--primitive-busca-pdf-icon);
+  --busca-pdf-border: var(--primitive-busca-pdf-border);
+  --busca-pdf-bg: var(--primitive-busca-pdf-bg);
   --busca-find-hit: var(--primitive-busca-find-yellow);
   --busca-find-current: var(--primitive-busca-find-orange);
 }

@@ -8,7 +8,7 @@
 }
 .item {
   display: grid;
-  grid-row: span 3;
+  grid-row: span 4;
   grid-template-rows: subgrid;
   row-gap: 0;
   min-width: 0;
@@ -28,6 +28,8 @@
   font-size: var(--text-heading-sm-size);
   font-weight: var(--font-weight-semibold);
 }
+.action { margin-top: var(--space-stack-sm); }
+.action:empty { display: none; }
 .subtitle {
   margin: 2px 0 0;
   font-size: var(--case-text-sm-size);

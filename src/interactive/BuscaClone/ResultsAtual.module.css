@@ -118,14 +118,15 @@
   align-items: center;
   height: 30px;
   padding: 0 10px;
-  border: 1px solid var(--busca-border);
+  border: 1px solid var(--busca-pdf-border);
   border-radius: 6px;
-  background: var(--busca-bg);
-  color: var(--busca-text);
+  background: var(--busca-pdf-bg);
+  color: var(--busca-pdf-fg);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
+.pdf svg { color: var(--busca-pdf-icon); }
 .ementaBox {
   position: relative;
   padding-left: 14px;
