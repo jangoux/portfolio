@@ -93,15 +93,24 @@ Medi o Antichaos com o Design System AI Agent Readiness Checker, da zeroheight, 
   title="Legibilidade para agentes de IA"
   from={25}
   to={80}
-  fromLabel="Primeira medição"
-  toLabel="Depois das iterações"
+  fromLabel="Antes"
+  toLabel="Depois"
   toText="80%"
   steps={["Arquivo LLMs.md", "Índices no claude.md e design.md", "Knowledge mais detalhada"]}
 />
 
 ### Um servidor MCP
 
-O servidor MCP vem dentro do pacote. Com ele, a IA do projeto (Claude Code, Copilot, Cursor ou Junie) consulta o design system em vez de chutar: contratos dos componentes, tokens, qual componente escolher entre parecidos, IDs de teste, nota de conformidade e de acessibilidade. Roda localmente e é instalado junto com o `npm install`.
+O servidor MCP vem dentro do pacote e é instalado junto com o `npm install`. Com ele, a IA do projeto (Claude Code, Copilot, Cursor ou Junie) consulta o design system em vez de chutar. Roda localmente, sem acessar a internet.
+
+Além de consultar componentes e tokens, adicionei comandos que facilitam a vida dos devs, inclusive para refatorar aplicações que já existem:
+
+- **Tokenização:** encontra cores, espaçamentos e tamanhos escritos à mão e troca pelo token certo.
+- **IDs de teste:** aplica os `data-testid` que faltam, seguindo o mesmo padrão do QA.
+- **Migração:** troca componentes do Angular Material pelos equivalentes do Antichaos, usando o mapa de paridade.
+- **Conformidade:** dá a nota de aderência da aplicação ao design system.
+- **Acessibilidade:** dá a nota no WCAG 2.1 AA e aponta as correções.
+- **Escolha de componente:** diz qual usar quando vários parecem servir.
 
 <Figure src={img05StorybookServidorMcp} alt="Página do servidor MCP no Storybook" />
 
