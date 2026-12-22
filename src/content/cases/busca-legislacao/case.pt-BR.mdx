@@ -255,7 +255,7 @@ Até ali, as melhorias pediam que o usuário se adaptasse à ferramenta. Faltava
 
 Também descobrimos que parte dos usuários achava complexo usar filtros de pesquisa. Por isso, as categorias ganharam balões com as subcategorias disponíveis, para uma navegação parecida com a do site antigo, no estilo de diretório.
 
-<BuscaHero data={buscaClone} title="Categorias como diretório" steps={roteiroDiretorio} framed />
+<BuscaHero data={buscaClone} title="Categorias como diretório" steps={roteiroDiretorio} framed replay={false} />
 
 ## Resultados
 
@@ -280,14 +280,14 @@ Ainda não há data para desligar o site antigo. A ideia é desligá-lo quando o
 
 Duas frentes estão em desenvolvimento ou em definição: a gestão de destaques, contada acima em Destaques, e a IA.
 
-### IA com escopo controlado
+### Trazer a IA para o Busca Legislação
 
-A chave da IA chegou agora e a área de negócio já aprovou a funcionalidade. Falta fechar o escopo.
+A chave da IA chegou agora e a área de negócio já aprovou a funcionalidade. Os dados reforçam essa direção: os destaques, que entregam o ato sem exigir busca, já levam quase tantos acessos quanto a própria busca. As pessoas querem chegar ao ato e entendê-lo, e não procurar por ele.
 
-Os dados reforçam essa direção. Os destaques, que entregam o ato sem exigir busca, já levam quase tantos acessos quanto a própria busca: as pessoas querem chegar ao ato, e não procurar por ele. A IA leva essa lógica um passo adiante.
+São duas frentes:
 
-- **Minha proposta:** começar com a IA dentro do ato, resumindo e explicando o documento aberto. É um escopo pequeno e testável.
-- **A outra visão:** uma IA que responda sobre todo o acervo. Atende ao pedido de "ser igual ao ChatGPT", mas é muito mais difícil de validar.
+1. **Textos em linguagem simples:** uma versão de cada ato em linguagem simples, para dar mais transparência e acessibilidade a quem não lê texto jurídico todo dia.
+2. **Assistente de IA:** um assistente para tirar dúvidas sobre os atos.
 
 ## Aprendizados
 
