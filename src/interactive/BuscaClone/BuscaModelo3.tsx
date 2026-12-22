@@ -40,6 +40,9 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
   const [loading, setLoading] = useState(false)
   // Ato aberto pela epígrafe: a tela troca para a visualização do ato
   const [ato, setAto] = useState<CloneAto | null>(null)
+  // Favoritos da sessão: o marcador no resultado ou no ato; aparecem em "Meus Favoritos", no topo dos Destaques
+  const [favs, setFavs] = useState<string[]>([])
+  const toggleFav = (id: string) => setFavs((f) => (f.includes(id) ? f.filter((x) => x !== id) : [id, ...f]))
   const openAto = (a: CloneAto) => {
     setAto(a)
     // a tela do ato começa do topo, mesmo dentro de uma janela recortada
@@ -62,7 +65,18 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
   if (ato) {
     return (
       <div className={styles.page} lang="pt-BR">
-        <AtoView data={data} ato={ato} saved={false} onBack={() => setAto(null)} />
+        <AtoView
+          data={data}
+          ato={ato}
+          saved={favs.includes(ato.id)}
+          onToggleSave={() => toggleFav(ato.id)}
+          onBack={() => setAto(null)}
+          onHome={() => {
+            setAto(null)
+            setApplied(null)
+            setDraft(emptyFilters)
+          }}
+        />
       </div>
     )
   }
@@ -157,11 +171,11 @@ export function BuscaModelo3({ data, searchOnly = false, initialFilters, findOpe
         {applied ? (
           <motion.div key="results" {...fade}>
             <div className={styles.divider} />
-            {loading ? <ResultsSkeleton /> : <ResultsAtual data={data} list={applyFilters(atos, applied)} filters={applied} findOpen={findOpen} onOpen={openAto} />}
+            {loading ? <ResultsSkeleton /> : <ResultsAtual data={data} list={applyFilters(atos, applied)} filters={applied} findOpen={findOpen} onOpen={openAto} saved={favs} onToggleSave={toggleFav} />}
           </motion.div>
         ) : (
           <motion.div key="home" className={searchOnly ? styles.outOfFocus : undefined} inert={searchOnly} aria-hidden={searchOnly || undefined} {...fade}>
-            <HomeTabs data={data} onSearch={search} />
+            <HomeTabs data={data} onSearch={search} favoritos={atos.filter((a) => favs.includes(a.id)).map((a) => a.titulo)} />
           </motion.div>
         )}
       </AnimatePresence>

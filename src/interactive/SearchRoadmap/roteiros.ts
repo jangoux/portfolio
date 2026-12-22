@@ -45,6 +45,16 @@ export const ROTEIROS: Record<string, DemoStep[]> = {
   hero: [] as DemoStep[],
 }
 
+/** No ato aberto: marca como favorito e volta para a home, onde ele aparece em "Meus Favoritos". */
+const FAVORITAR: DemoStep[] = [
+  { kind: 'wait', ms: 1200 },
+  { kind: 'click', target: 'button[data-ato-save]' },
+  { kind: 'wait', ms: 900 },
+  { kind: 'click', target: 'button[data-home]' },
+  { kind: 'wait', ms: 600 },
+  { kind: 'point', target: '[data-fav]' },
+]
+
 ROTEIROS.hero = [
   ...ROTEIROS['3'].slice(0, -1),
   // mais filtros: viram 5 etiquetas (3 + "+2") nos resultados
@@ -70,6 +80,7 @@ ROTEIROS.hero = [
   { kind: 'wait', ms: 1200 },
   // e abre o ato da ocorrência
   { kind: 'click', target: 'li:has(mark[data-current]) button[data-ato-title]' },
+  ...FAVORITAR,
 ]
 
 /** Segunda busca do topo: por ementa, com o Ctrl+F achando o termo numa ementa recolhida. */
@@ -87,6 +98,7 @@ ROTEIROS.heroIcms = [
   { kind: 'type', target: 'input[data-find]', text: 'diretrizes' },
   { kind: 'wait', ms: 1600 },
   { kind: 'click', target: 'li:has(mark[data-current]) button[data-ato-title]' },
+  ...FAVORITAR,
 ]
 
 /** O topo do case reveza estas buscas, sem parar. */

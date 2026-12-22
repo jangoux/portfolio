@@ -3,12 +3,31 @@ import { type BuscaClone, type CloneAto } from './types'
 import styles from './AtoView.module.css'
 
 /** O ato aberto, como no site: migalhas, título com etiquetas, "Salvar em PDF", aviso do DOU e o visualizador do PDF. */
-export function AtoView({ data, ato, saved, onBack }: { data: BuscaClone; ato: CloneAto; saved: boolean; onBack: () => void }) {
+export function AtoView({
+  data,
+  ato,
+  saved,
+  onBack,
+  onHome,
+  onToggleSave,
+}: {
+  data: BuscaClone
+  ato: CloneAto
+  saved: boolean
+  onBack: () => void
+  /** "Início" nas migalhas: volta para a home. */
+  onHome: () => void
+  onToggleSave: () => void
+}) {
   const { ui } = data
   return (
     <div className={styles.ato}>
       <p className={styles.crumbs}>
-        {[ui.inicio, ato.esfera, ato.tipo, ato.subcategoria].filter(Boolean).map((c) => (
+        <button type="button" data-home className={styles.home} onClick={onHome}>
+          {ui.inicio}
+        </button>
+        <span>/</span>
+        {[ato.esfera, ato.tipo, ato.subcategoria].filter(Boolean).map((c) => (
           <span key={c}>{c} /</span>
         ))}
         <b>{ato.titulo}</b>
@@ -24,9 +43,17 @@ export function AtoView({ data, ato, saved, onBack }: { data: BuscaClone; ato: C
               <Icon name="calendar" size={11} /> {ato.data.split('-').reverse().join('/')}
             </span>
             <span className={styles.original}>{ui.textoOriginal}</span>
-            <span className={styles.mark} data-on={saved || undefined}>
-              <Icon name="bookmark" size={14} filled={saved} />
-            </span>
+            <button
+              type="button"
+              data-ato-save
+              className={styles.mark}
+              data-on={saved || undefined}
+              aria-pressed={saved}
+              aria-label={`${ui.salvar}: ${ato.titulo}`}
+              onClick={onToggleSave}
+            >
+              <Icon name="bookmark" size={16} filled={saved} />
+            </button>
           </p>
         </div>
         <span className={styles.info}>

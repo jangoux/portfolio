@@ -72,7 +72,8 @@ const EMENTA_CUT = 120
  * Se o Ctrl+F achar o termo nela (`force`), ela se abre sozinha.
  */
 function Ementa({ text, children, force, more, less }: { text: string; children: ReactNode; force: boolean; more: string; less: string }) {
-  const [open, setOpen] = useState(false)
+  // null: segue o Ctrl+F; true/false: o visitante abriu ou fechou na mão
+  const [open, setOpen] = useState<boolean | null>(null)
   // O Ctrl+F achou o termo: mostra recolhida por um instante e abre sozinha, para dar pra ver
   const [auto, setAuto] = useState(false)
   useEffect(() => {
@@ -80,12 +81,12 @@ function Ementa({ text, children, force, more, less }: { text: string; children:
     return () => window.clearTimeout(id)
   }, [force])
   const long = text.length > EMENTA_LIMIT
-  const expanded = !long || open || (force && auto)
+  const expanded = !long || (open ?? (force && auto))
   const cut = text.lastIndexOf(' ', EMENTA_CUT)
   return (
-    <p className={styles.ementa} data-auto-open={force && auto && !open ? '' : undefined}>
+    <p className={styles.ementa} data-auto-open={force && auto && open === null ? '' : undefined}>
       {expanded ? children : `${text.slice(0, cut)}… `}
-      {long && !(force && auto) && (
+      {long && (
         <>
           {expanded && ' '}
           <button
@@ -93,7 +94,7 @@ function Ementa({ text, children, force, more, less }: { text: string; children:
             className={styles.moreInline}
             data-pending={force && !expanded ? '' : undefined}
             aria-expanded={expanded}
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen(!expanded)}
           >
             {expanded ? less : more}
           </button>
@@ -108,7 +109,7 @@ function Ementa({ text, children, force, more, less }: { text: string; children:
  * cards com epígrafe, PDF e ementa ao lado, paginação numerada e o Ctrl+F do próprio site,
  * que procura em todas as páginas e pula para a página da ocorrência.
  */
-export function ResultsAtual({ data, list, filters, findOpen = false, perPage: initialPerPage = 5, saved: savedProp, onToggleSave, onOpen }: ResultsAtualProps) {
+export function ResultsAtual({ data, list, filters, findOpen = false, perPage: initialPerPage = 10, saved: savedProp, onToggleSave, onOpen }: ResultsAtualProps) {
   const { ui } = data
   const [perPage, setPerPage] = useState(initialPerPage)
   const [page, setPage] = useState(0)

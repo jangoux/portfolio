@@ -9,7 +9,8 @@
 .tags { display: flex; gap: 6px; align-items: center; margin: 0; font-size: 10px; }
 .date { display: inline-flex; gap: 3px; align-items: center; padding: 1px 5px; border-radius: 3px; background: var(--busca-chip-soft); }
 .original { padding: 1px 6px; border-radius: 3px; background: var(--busca-original-bg); color: var(--busca-original-fg); }
-.mark { display: grid; color: var(--busca-muted); }
+.mark { display: grid; padding: 0; border: 0; background: none; color: var(--busca-muted); cursor: pointer; }
+.home { padding: 0; border: 0; background: none; color: var(--busca-link); font: inherit; cursor: pointer; }
 .mark[data-on] { color: var(--busca-dot-gold); }
 .info { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--busca-border); border-radius: 4px; color: var(--busca-link); }
 .save { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 4px; background: var(--busca-link); color: var(--busca-on-primary); font-size: 12px; font-weight: 600; }
