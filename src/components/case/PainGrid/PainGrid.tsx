@@ -20,7 +20,7 @@ export function PainGrid({ items }: { items: readonly Pain[] }) {
           <h3 className={styles.title}>{p.title}</h3>
           {p.stat && (
             <p className={styles.stat} data-quote={p.quote || undefined} data-long={(!p.quote && p.stat.length > 6) || undefined}>
-              {p.quote ? `“${p.stat}”` : p.stat}
+              {p.stat}
             </p>
           )}
           {p.statLabel && <p className={styles.statLabel}>{p.statLabel}</p>}
