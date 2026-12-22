@@ -302,6 +302,9 @@
   --sticky-inset: 40px;  /* respiro entre os bilhetes e a borda direita */
   --sticky-lift: 16px;  /* sobe a pilha de bilhetes na margem */
 
+  /* Destaques das dores (case/PainGrid): azul, complementar ao pêssego; AA sobre o fundo */
+  --pain-stat: var(--primitive-busca-blue-700);
+
   /* Barras de tempo (case/TimeCompare): uma cor por linha */
   --time-compare-1: var(--color-text-muted);
   --time-compare-2: var(--primitive-sky-500);
