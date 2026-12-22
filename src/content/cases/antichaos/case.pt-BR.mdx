@@ -103,7 +103,7 @@ O ganho é dos dois lados. O contribuinte paga do jeito mais fácil, pelo celula
 
 ### Padrões prontos, a partir do que já existe
 
-O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura no nosso Git com as aplicações dos últimos quatro anos para encontrar os padrões que mais se repetem, não só no visual, mas também no código.
+O mesmo raciocínio vale para telas inteiras. Estou fazendo uma varredura em 65 repositórios do nosso GitLab, com as aplicações dos últimos quatro anos, para encontrar os padrões que mais se repetem, não só no visual, mas também no código.
 
 Cada padrão encontrado vira um modelo pronto na knowledge do design system, para ser usado tanto por pessoas quanto por agentes de IA. Em vez de cada time redesenhar a mesma tela, todos partem do mesmo ponto.
 
@@ -116,7 +116,22 @@ Com o uso de IA crescendo, o design system precisava ser lido por agentes, não 
 - **Mapa de paridade:** para cada componente do Angular Material, o equivalente no Antichaos, com a API lado a lado.
 - **Templates de padrões:** formulário básico, formulário de CNPJ e outros. A partir deles, a IA gera telas novas já dentro do padrão, e os times ficam mais consistentes entre si.
 
-{/* Pendente: gráfico da arquitetura da knowledge (o Ivan vai mandar a estrutura). */}
+Por trás disso, a knowledge é organizada em camadas, com um princípio que atravessa tudo: cada fato tem um único lugar onde é escrito. O resto é gerado a partir dele, e quando aparecem duas cópias, um verificador acusa. A documentação viaja dentro do pacote, junto com o código, então o projeto que instala uma versão lê a documentação daquela versão.
+
+<LayerStack
+  title="Arquitetura da knowledge"
+  highlight={1}
+  layers={[
+    { title: "Fontes", items: ["Figma DS SEFA 2026", "zeroheight", "Decisões do time", "Mineração de 65 repositórios do GitLab"] },
+    { title: "Fonte única", note: "escrita à mão", items: ["Código (.ts, .html, .scss)", "_tokens.scss", "Guia <componente>.md", "knowledge/*.md"] },
+    { title: "Gerado", note: "scripts de build", items: ["docs/api/<seletor>.md e .json", "custom-elements.json", "llms.txt", "llms-full.txt", "tokens-reference.md", "Páginas do Storybook", "Changelog", "Índices"] },
+    { title: "Guardas", note: "antes do build", items: ["Verificação de docs desatualizadas", "ESLint, Stylelint, Sonar", "Evals com e sem os docs", "Testes do MCP"] },
+    { title: "Instruções para agentes", items: ["AGENTS.md", "CLAUDE.md", "Skills", "Agentes ds-frontend-dev e ds-qa"] },
+    { title: "Pacote npm", items: ["Código", "Estilos", "Docs", "Knowledge", "Skills", "MCP", "Regras de ESLint e Stylelint"] },
+    { title: "Consumidor", note: "ao instalar", items: ["Skills", "CLAUDE.md e AGENTS.md", "Copilot, Cursor, Junie", ".mcp.json"] },
+    { title: "Uso", items: ["Pessoas, no Storybook", "IA, lendo os arquivos e chamando o MCP"] },
+  ]}
+/>
 
 ### Um design system legível para agentes
 
