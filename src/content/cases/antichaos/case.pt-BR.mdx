@@ -155,10 +155,16 @@ Hoje são 48 componentes, em seis categorias, usados por duas aplicações. O im
 
 ## Metas
 
+<BigNumbers
+  items={[
+    { value: -25, suffix: "%", label: "de tarefas reprovadas na validação em 2027", detail: "Reverter a alta de 38% que veio com o uso de IA sem padrão." },
+    { value: 10, label: "produtos usando o Antichaos até o fim de 2027", detail: "Hoje são dois." },
+    { value: -20, suffix: "%", label: "no tempo médio das tarefas de front no Jira", detail: "Medido nos produtos que adotarem o design system." },
+  ]}
+/>
+
 <CardGrid
   items={[
-    { icon: "chart", title: "Menos reprovação na revisão", text: "Reverter a alta de 38% nas tarefas reprovadas nos produtos que usam o Antichaos." },
-    { icon: "clock", title: "Desenvolvimento mais curto", text: "Reduzir em 20% o tempo médio das tarefas de front no Jira." },
     { icon: "handshake", title: "Ouvir os devs", text: "Coletar a opinião sobre o Storybook e a API dos componentes." },
     { icon: "flame", title: "Erros visíveis", text: "Registrar no PostHog alertas, toasts e mensagens de erro dos componentes, para saber quais aplicações têm mais erros, e por quê." },
   ]}
