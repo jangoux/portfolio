@@ -51,13 +51,19 @@ Levei o problema à tech lead e, com o apoio de IA, comecei a tocar o design sys
 
 ## A retomada: Angular CDK
 
+Estudei como construir os componentes e cheguei ao Angular CDK, o kit de componentes do Angular Material. Ele resolveu duas coisas de uma vez: a transição para os devs e a acessibilidade.
+
+### Facilidade para os devs
+
 <Quote aside cite="Dev de um dos produtos piloto">
   Não tive nenhuma dificuldade em usar. Super tranquilo, e o Claude implementou tudo certinho. Com MCP foi super tranquilo.
 </Quote>
 
-Estudei como construir os componentes pensando numa transição suave para os devs. A solução foi o Angular CDK, o kit de componentes do Angular Material. Com ele, mantemos a API que os devs já conhecem e herdamos o comportamento de acessibilidade que a ferramenta já traz.
+O Antichaos mantém a mesma API do Angular Material, com os mesmos inputs e outputs. Quem já usava o Material troca o componente sem reaprender nada, e a transição acontece aos poucos, sem parar o produto.
 
-A acessibilidade pesou muito: não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois.
+### Acessibilidade de fábrica
+
+Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois. Com o CDK, cada componente já nasce com o comportamento acessível, testado pelo time do Angular:
 
 - **Foco:** fica preso dentro de modais e volta ao lugar certo quando eles fecham.
 - **Teclado:** listas, menus e opções funcionam com as setas, o Enter e o Esc.
