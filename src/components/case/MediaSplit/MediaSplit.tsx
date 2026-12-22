@@ -8,14 +8,14 @@ export interface MediaSplitProps {
   children: ReactNode
 }
 
-/** Imagem num quadro com o fundo do case e o texto ao lado, em grade. No celular, empilha. */
+/** Texto à esquerda e a imagem à direita, num quadro com o fundo do case. No celular, empilha. */
 export function MediaSplit({ src, alt, children }: MediaSplitProps) {
   return (
     <div className={styles.split} data-wide>
+      <div className={styles.text}>{children}</div>
       <div className={styles.stage}>
         <img src={src} alt={alt} className={styles.image} />
       </div>
-      <div className={styles.text}>{children}</div>
     </div>
   )
 }
