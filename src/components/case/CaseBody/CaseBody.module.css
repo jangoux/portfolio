@@ -104,6 +104,13 @@
   margin-right: calc(-1 * (var(--aside-width) + var(--aside-gap)));
 }
 
+/* Texto corrido também ocupa a margem, até ~70 caracteres por linha.
+   Onde há um <Stat> ou citação flutuando, as linhas contornam o elemento e o texto continua estreito. */
+.body > :is(p, ul, ol, h2, h3) {
+  max-width: 70ch;
+  margin-right: calc(-1 * (var(--aside-width) + var(--aside-gap)));
+}
+
 .body h2,
 .body h3 {
   scroll-margin-top: var(--space-stack-lg);
@@ -131,6 +138,7 @@
     margin-right: 0;
     margin-left: 0;
   }
+  .body > :is(p, ul, ol, h2, h3),
   .body > figure,
   .body > table,
   .body > [data-wide],
