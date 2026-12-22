@@ -1,4 +1,4 @@
-import { ChatFeedback } from './ChatFeedback'
+import { MangaQuote } from './MangaQuote'
 import type { MDXComponents } from 'mdx/types'
 import { FeaturePair } from './FeaturePair'
 import { ModalLink } from './ModalLink'
@@ -35,7 +35,7 @@ function textOf(node: ReactNode): string {
 
 /** Componentes disponíveis dentro dos MDX dos cases, sem precisar importar. */
 export const mdxComponents: MDXComponents = {
-  ChatFeedback,
+  MangaQuote,
   Figure,
   AgentReadinessMeter,
   Quote,

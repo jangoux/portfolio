@@ -1,0 +1,102 @@
+/* Quadro de mangá: moldura grossa, fundo claro, linhas de ação */
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(110px, 200px) 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: var(--space-stack-md);
+  margin: var(--space-stack-lg) 0;
+  padding: var(--space-stack-md) var(--space-stack-md) 0;
+  overflow: hidden;
+  background: var(--chart-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--color-text);
+}
+
+.rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--color-text);
+  stroke-width: 0.6;
+  opacity: 0.18;
+}
+
+.person {
+  position: relative;
+  grid-row: 1 / 3;
+  width: 100%;
+  height: auto;
+  fill: var(--chart-bg);
+  stroke: var(--color-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Cabelo cheio, como silhueta de anime; o rosto fica só no contorno */
+.hair { fill: var(--color-text); }
+
+/* Balão de fala com cauda apontando para a personagem */
+.balloon {
+  position: relative;
+  align-self: center;
+  justify-self: start;
+  margin-bottom: var(--space-stack-md);
+  padding: 20px 26px;
+  max-width: 38ch;
+  background: var(--chart-bg);
+  border: 3px solid var(--color-text);
+  border-radius: 50% / 40%;
+  transform-origin: left bottom;
+}
+
+.balloon::before,
+.balloon::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  bottom: 18%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+.balloon::before {
+  transform: translateX(-100%);
+  border-width: 12px 26px 12px 0;
+  border-color: transparent var(--color-text) transparent transparent;
+}
+.balloon::after {
+  left: 2px;
+  transform: translateX(-100%);
+  border-width: 8px 18px 8px 0;
+  border-color: transparent var(--chart-bg) transparent transparent;
+}
+
+.text {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-text);
+}
+.text p { margin: 0; }
+.text p + p { margin-top: 0.3em; }
+
+.cite {
+  position: relative;
+  justify-self: end;
+  margin-bottom: 10px;
+  padding: 2px 10px;
+  font-size: var(--case-card-text-size);
+  color: var(--color-text-muted);
+  background: var(--chart-bg);
+}
+
+@media (max-width: 720px) {
+  .panel { grid-template-columns: 80px 1fr; }
+  .balloon { padding: 14px 18px; }
+}

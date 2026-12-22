@@ -1,0 +1,1 @@
+export { MangaQuote } from './MangaQuote'
