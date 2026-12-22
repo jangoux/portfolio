@@ -38,19 +38,17 @@ export function SkillsPipeline({ title, steps, extras, extrasTitle }: SkillsPipe
           <motion.li
             key={s.who}
             className={styles.step}
-            data-auto={s.auto || undefined}
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            animate={show ? { opacity: 1, y: 0 } : undefined}
-            transition={{ ...transition.enter, delay: reduced ? 0 : i * 0.1 }}
+            initial={reduced ? false : { opacity: 0 }}
+            animate={show ? { opacity: 1 } : undefined}
+            transition={{ ...transition.enter, delay: reduced ? 0 : i * 0.08 }}
           >
             <span className={styles.index}>{i + 1}</span>
-            <span className={styles.who}>{s.who}</span>
-            {s.skill && <code className={styles.skill}>{s.skill}</code>}
-            <ul role="list" className={styles.checks}>
-              {s.checks.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
+            <span className={styles.who}>
+              {s.who}
+              {s.skill && <span className={styles.skill}>{s.skill}</span>}
+              {s.auto && <span className={styles.skill}>automático</span>}
+            </span>
+            <span className={styles.checks}>{s.checks.join(' · ')}</span>
           </motion.li>
         ))}
       </ol>
@@ -60,8 +58,8 @@ export function SkillsPipeline({ title, steps, extras, extrasTitle }: SkillsPipe
           <ul role="list" className={styles.extrasList}>
             {extras.map((e) => (
               <li key={e.skill}>
-                <code className={styles.skill}>{e.skill}</code>
-                <span>{e.text}</span>
+                <span className={styles.extraName}>{e.skill}</span>
+                <span className={styles.extraText}>{e.text}</span>
               </li>
             ))}
           </ul>
