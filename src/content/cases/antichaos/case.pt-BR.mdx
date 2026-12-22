@@ -84,11 +84,11 @@ Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade
 
 Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de outras áreas também.
 
-Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda: os devs não aderiam aos IDs de teste (`data-testid`), e isso travava os testes automatizados. Criei no Storybook um construtor de IDs e, depois, um modo automático que o QA testou e aprovou:
+Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela.
 
-- **ID explícito primeiro:** quando o dev passa o ID, ele vale. É o único contrato estável com o QA.
-- **ID gerado quando falta:** campos usam o caminho do controle (`endereco.cep` vira `endereco-cep`); botões usam componente e rótulo (`button-salvar`). Mudar o layout não quebra o teste.
-- **Listas seguras:** em tabelas, a linha recebe a chave do registro, e não a posição, para o teste não clicar no registro errado depois de ordenar.
+Fiz duas coisas. Primeiro, um construtor no Storybook para montar essas etiquetas num padrão só. Depois, um modo automático: quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
+
+O impacto vai além do QA. Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
 ## Da biblioteca visual para base de conhecimento
 
