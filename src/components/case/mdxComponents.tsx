@@ -9,8 +9,6 @@ import { SearchRoadmap } from '../../interactive/SearchRoadmap'
 import { BarChart } from './BarChart'
 import { Callout } from './Callout'
 import { DecisionNote } from './DecisionNote'
-import { FeatureGrid } from './FeatureGrid'
-import { MiniList } from '../../interactive/BuscaClone'
 import { sectionId } from './CaseTimeline'
 import { DiscoveryStep, DiscoverySteps } from './DiscoverySteps'
 import { Figure } from './Figure'
@@ -38,8 +36,6 @@ export const mdxComponents: MDXComponents = {
   Quote,
   Callout,
   DecisionNote,
-  FeatureGrid,
-  MiniList,
   Stat,
   ScreenStack,
   StickyQuotes,

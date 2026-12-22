@@ -21,33 +21,32 @@ export interface CaseHeroProps {
   metricsLabel?: string
   /** Ficha técnica: cliente, papel, time, período, ferramentas. */
   meta: readonly CaseMetaItem[]
-  /** Vitrine embaixo: o produto funcionando sobre um fundo quadriculado. */
+  /** Vitrine embaixo: o produto funcionando, de ponta a ponta da janela. */
   stage?: ReactNode
 }
 
 /**
- * Abertura do case: título e resumo centralizados, a ficha técnica compacta logo abaixo
- * (números + metadados) e, se houver, a vitrine do produto numa faixa quadriculada.
+ * Abertura do case: título, resumo e os números compactos à esquerda, a ficha técnica à
+ * direita e, se houver, a vitrine do produto numa faixa de ponta a ponta da janela.
  */
 export function CaseHero({ title, summary, metrics = [], metricsLabel, meta, stage }: CaseHeroProps) {
   return (
     <header className={styles.hero}>
-      <div className={styles.intro}>
-        <h1 className={styles.title}>{title}</h1>
-        {summary && <p className={styles.summary}>{summary}</p>}
-      </div>
-
-      <div className={styles.facts}>
-        {metrics.length > 0 && (
-          <ul role="list" className={styles.metrics} aria-label={metricsLabel}>
-            {metrics.map((m) => (
-              <li key={m.label} className={styles.metric}>
-                <span className={styles.metricValue}>{m.value}</span>
-                <span className={styles.metricLabel}>{m.label}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+      <div className={styles.top}>
+        <div className={styles.intro}>
+          <h1 className={styles.title}>{title}</h1>
+          {summary && <p className={styles.summary}>{summary}</p>}
+          {metrics.length > 0 && (
+            <ul role="list" className={styles.metrics} aria-label={metricsLabel}>
+              {metrics.map((m) => (
+                <li key={m.label} className={styles.metric}>
+                  <span className={styles.metricValue}>{m.value}</span>
+                  <span className={styles.metricLabel}>{m.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         {meta.length > 0 && (
           <dl className={styles.meta}>
             {meta.map((m) => (
@@ -64,8 +63,6 @@ export function CaseHero({ title, summary, metrics = [], metricsLabel, meta, sta
 
       {stage && (
         <div className={styles.band}>
-          <span className={styles.pixels} data-side="left" aria-hidden="true" />
-          <span className={styles.pixels} data-side="right" aria-hidden="true" />
           <div className={styles.stage}>{stage}</div>
         </div>
       )}

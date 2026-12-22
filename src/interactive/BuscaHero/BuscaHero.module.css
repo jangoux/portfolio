@@ -1,8 +1,7 @@
 .browser {
   position: relative;
   overflow: hidden;
-  border-left: 5px solid var(--busca-link);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--busca-bg);
   box-shadow: var(--polaroid-shadow-lift);
 }

@@ -27,6 +27,7 @@ import imgTestePapel from './imagens/discovery-teste-papel.jpg'
 import buscaClone from './dados/busca-clone.json'
 import evolucaoBusca from './dados/evolucao-busca.json'
 import { BuscaHero } from '../../../interactive/BuscaHero'
+import { BuscaDestaques } from '../../../interactive/BuscaClone'
 
 export const hero = <BuscaHero data={buscaClone} title="Busca Legislação · SEFA/PA" />
 
@@ -204,20 +205,11 @@ Os dados deram razão aos dois lados. Só 9% dos cliques iam para a busca avanç
 
 Por volta de maio de 2026, adicionamos também funcionalidades para encurtar o caminho até os atos que cada usuário mais acessa.
 
-<FeatureGrid
-  items={[
-    {
-      title: "Destaques",
-      subtitle: "Os atos de interesse geral, logo na home. Já levam 29% dos acessos aos atos.",
-      visual: <MiniList data={buscaClone} mark="destaque" heading="Destaques" note="Escolhidos pela SEFA/PA" foot="29% dos acessos aos atos começam aqui" />,
-    },
-    {
-      title: "Favoritos",
-      subtitle: "Cada pessoa monta os próprios destaques, a um clique.",
-      visual: <MiniList data={buscaClone} mark="favorito" heading="Meus favoritos" note="Os atos que você consulta no dia a dia" ids={["r1", "p1", "d2"]} />,
-    },
-  ]}
-/>
+<BuscaDestaques data={buscaClone} hint="A aba Destaques, como está no ar" />
+
+### Atingindo o problema na fonte
+
+As melhorias de 2026 tinham um foco: ajudar os usuários a se adaptarem à ferramenta. Mas ainda não tínhamos atacado a maior resistência a ela: o uso do Ctrl+F. Para isso, desenvolvemos um Ctrl+F do próprio site. Ele assume o atalho do navegador e permite procurar um termo em todas as páginas de resultados, e não só na que está aberta.
 
 ## Resultados
 

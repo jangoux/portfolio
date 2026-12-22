@@ -282,13 +282,9 @@
   --screen-stack-hint: var(--primitive-busca-blue-700);
   --decision-link: var(--primitive-busca-blue-700);
   /* Fundo quadriculado das vitrines de produto (topo do case e funcionalidades) */
-  --grid-backdrop-bg: var(--color-surface);
-  --grid-backdrop-line: color-mix(in srgb, var(--color-text) 7%, transparent);
-  --grid-backdrop-cell: 16px;
   --case-hero-stage-height: 560px;
-  --case-hero-title-size: clamp(44px, 7vw, 96px);
-  --case-hero-metric-size: 26px;
-  --case-hero-small-size: 14px;
+  --case-hero-metric-size: 20px;
+  --case-hero-small-size: 13px;
 
   /* Bilhetes colados (case/StickyQuotes) */
   --sticky-tape-sheen: var(--primitive-white);
