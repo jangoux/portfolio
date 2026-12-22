@@ -2,9 +2,6 @@
   display: grid;
   gap: var(--space-stack-md);
   margin: var(--space-stack-lg) 0;
-  padding: clamp(20px, 3vw, 40px);
-  border-radius: var(--screen-stack-radius);
-  background: var(--paper-texture), var(--screen-stack-backdrop);
 }
 .title {
   font-size: var(--case-card-text-size);
