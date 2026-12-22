@@ -51,36 +51,21 @@ Cerca de um ano e meio depois, comecei a ouvir conversas de vários devs: cada u
 
 Levei o problema à tech lead e, com o apoio de IA, comecei a tocar o design system.
 
-## A retomada: Angular CDK
+## Dores
 
-Estudei como construir os componentes e cheguei ao Angular CDK, o kit de componentes do Angular Material. Ele resolveu duas coisas de uma vez: a transição para os devs e a acessibilidade.
+Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de várias áreas.
 
-### Facilidade para os devs
+### Devs
 
-<Quote aside cite="Dev de um dos produtos piloto">
-  Não tive nenhuma dificuldade em usar. Super tranquilo, e o Claude implementou tudo certinho. Com MCP foi super tranquilo.
-</Quote>
+Cada dev construía o mesmo componente do seu jeito, e o time perdia tempo refazendo o que já existia em outra aplicação. A biblioteca de interface era o Angular Material, que é muito difícil de customizar: cada ajuste visual virava uma gambiarra diferente.
 
-O Antichaos mantém a mesma API do Angular Material, com os mesmos inputs e outputs. Quem já usava o Material troca o componente sem reaprender nada, e a transição acontece aos poucos, sem parar o produto.
+### QA
 
-### Dores de outras áreas
+Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela, e muita coisa era testada na mão.
 
-Design system não resolve só problema visual. Resolve problemas de negócio e de eficiência de outras áreas também.
+### Cidadão
 
-Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Para os testes automáticos funcionarem, cada botão e cada campo precisa de uma etiqueta de identificação, e os devs esqueciam de colocar. Sem ela, os testes não achavam os elementos da tela.
-
-Fiz duas coisas. Primeiro, um construtor no Storybook para montar essas etiquetas num padrão só. Depois, um modo automático: quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
-
-O impacto vai além do QA. Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
-
-### Acessibilidade de fábrica
-
-Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois. Com o CDK, cada componente já nasce com o comportamento acessível, testado pelo time do Angular:
-
-- **Foco:** fica preso dentro de modais e volta ao lugar certo quando eles fecham.
-- **Teclado:** listas, menus e opções funcionam com as setas, o Enter e o Esc.
-- **Leitores de tela:** mensagens de erro e sucesso são anunciadas.
-- **Alto contraste:** os componentes respeitam o modo do sistema operacional.
+Os sites e serviços tinham muitos problemas de acessibilidade. E não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade depois.
 
 <Callout title="Por que isso importa no Pará" tone="beige">
   - **Deficiência:** cerca de 520 mil contribuintes adultos no Pará têm alguma deficiência, 9,6% da população de 20 anos ou mais.
@@ -91,6 +76,29 @@ Não haveria tempo para fazer os componentes primeiro e pensar em acessibilidade
 
   <small>Fonte: IBGE, Censo Demográfico 2022, tabelas [10125](https://sidra.ibge.gov.br/tabela/10125) (deficiência por idade; o recorte mais próximo dos 18 anos começa aos 20) e [10135](https://sidra.ibge.gov.br/tabela/10135) (analfabetismo por existência de deficiência).</small>
 </Callout>
+
+## A retomada: as soluções
+
+### Angular CDK, para os devs e para o cidadão
+
+<Quote aside cite="Dev de um dos produtos piloto">
+  Não tive nenhuma dificuldade em usar. Super tranquilo, e o Claude implementou tudo certinho. Com MCP foi super tranquilo.
+</Quote>
+
+Estudei como construir os componentes e cheguei ao Angular CDK, o kit de componentes do Angular Material. O Antichaos mantém a mesma API do Material, com os mesmos inputs e outputs. Quem já usava troca o componente sem reaprender nada, e a transição acontece aos poucos, sem parar o produto.
+
+O CDK também traz a acessibilidade de fábrica, testada pelo time do Angular:
+
+- **Foco:** fica preso dentro de modais e volta ao lugar certo quando eles fecham.
+- **Teclado:** listas, menus e opções funcionam com as setas, o Enter e o Esc.
+- **Leitores de tela:** mensagens de erro e sucesso são anunciadas.
+- **Alto contraste:** os componentes respeitam o modo do sistema operacional.
+
+### IDs de teste automáticos, para o QA
+
+Uma pessoa de QA ouviu uma conversa sobre o design system e pediu ajuda. Fiz duas coisas: um construtor no Storybook para montar as etiquetas num padrão só e, depois, um modo automático. Quando o dev esquece, o próprio componente cria a etiqueta, de um jeito que não quebra quando a tela muda. O QA testou e aprovou.
+
+Com testes automáticos funcionando, dá para testar mais cenários, inclusive os casos raros, e pegar os bugs antes de chegarem à produção. E o time ganha produtividade, porque não precisa testar cada funcionalidade na mão a cada entrega.
 
 ## Um componente, vários produtos
 
